@@ -483,6 +483,9 @@ const ownerCovers: Record<string, { src: string; alt: string }> = {
   // Owner, 2026-10-29: ThePapare frame (2fccf70b). The top 136px repeats the
   // photo's own fence rows (no blur) so the head lines up with SZN 4 and 6.
   "szn-5": { src: "/pages/gallery-szn-5.webp", alt: "A player in an orange bib controls the ball at 4 x 4 Series SZN 5; photograph by Ashan Senevirathne for ThePapare" },
+  // Owner, 2026-11-02: ThePapare frame a7250da5 (Milinda Deshan), cropped 4:5
+  // from the top so the ball, feet and watermark stay whole.
+  "frontier-futsal": { src: "/pages/gallery-ground-zero.webp", alt: "A player in white stretches to win the ball from number 80 at Ground Zero; photograph by Milinda Deshan for ThePapare" },
   // Owner, 2026-10-29: DSC_8533, zoomed on the keeper and the ball.
   "szn-6": { src: "/pages/gallery-szn-6.webp", alt: "The goalkeeper winds up to kick the ball at 4 x 4 Series SZN 6" },
 };

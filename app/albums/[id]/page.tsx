@@ -73,7 +73,6 @@ export default async function AlbumPage({ params }: { params: Promise<{ id: stri
       {next ? (
         <section data-tone="bone" data-chapter="Next album" className="canvas-ink border-t border-bone/15">
           <Link href={`/albums/${next.id}`} className="frame group flex flex-col gap-4 py-[clamp(4rem,14vh,9rem)]">
-            <span className="micro text-yellow">Next album · {next.count.toLocaleString("en")} photos</span>
             <span className="flex items-end justify-between gap-6 font-display text-display-xl leading-[0.85] font-bold uppercase">
               <Roll>{next.short ?? next.title}</Roll>
               <span aria-hidden="true" className="shrink-0 transition-transform duration-300 group-hover:translate-x-3">

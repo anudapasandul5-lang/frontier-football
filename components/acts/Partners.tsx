@@ -1,6 +1,16 @@
 import raw from "@/content.js";
 import { parseContent, partners } from "@/lib/content-data";
 import { Marquee } from "@/components/primitives/Marquee";
+import path from "node:path";
+import sharp from "sharp";
+
+/* Equal visual weight (owner, 2026-11-02: "fix the logos properly"): a fixed
+   height made wide marks (ThePapare, Reignite) tiny next to square ones, so
+   each logo gets a height that gives every mark about the same area. */
+async function logoHeight(src: string) {
+  const { width = 1, height = 1 } = await sharp(path.join(process.cwd(), "public", src)).metadata();
+  return `${(Math.min(1, Math.sqrt(1.6 / (width / height))) * 100).toFixed(0)}%`;
+}
 
 // Logo and text-fallback share one height band so the strip keeps one rhythm.
 const item = "mr-[clamp(2.5rem,6vw,6rem)] flex h-[clamp(3.5rem,7vw,6.5rem)] shrink-0 items-center";
@@ -15,12 +25,13 @@ const type = "font-display text-display-m leading-none font-bold whitespace-nowr
    2026-09-23, owner: smaller section, and the brand logos from the v1 site
    back in (public/partners/, traced from each brand's own marks, content.js).
    A partner with no logo file stays as its name, set small to sit with them. */
-export function Partners() {
+export async function Partners() {
   const data = parseContent(raw);
   // Logos only (plan, 2026-10-28: some partners come off the home strip): names
   // with no logo file yet stay in content.js and on the Collaborate page.
   const names = partners(data).filter((p) => p.logo);
   if (names.length === 0) return null;
+  const heights = new Map(await Promise.all(names.map(async (p) => [p.logo!, await logoHeight(p.logo!)] as const)));
 
   return (
     <section aria-labelledby="partners-heading" data-tone="ink" data-chapter="Collaborate" className="canvas-bone flex flex-col gap-[clamp(2.5rem,8vh,5rem)] py-[clamp(4rem,14vh,9rem)]">
@@ -32,7 +43,7 @@ export function Partners() {
       <Marquee label="Frontier partners" seconds={45}>
         {names.map((p) => {
           const mark = p.logo ? (
-            <img src={p.logo} alt={p.brand ?? p.name ?? ""} loading="lazy" decoding="async" className="h-full w-auto max-w-[clamp(8rem,13vw,11rem)] object-contain" />
+            <img src={p.logo} alt={p.brand ?? p.name ?? ""} loading="lazy" decoding="async" style={{ height: heights.get(p.logo) }} className="w-auto object-contain" />
           ) : (
             <span className={type}>{p.brand ?? p.name?.replace(/^@/, "")}</span>
           );
