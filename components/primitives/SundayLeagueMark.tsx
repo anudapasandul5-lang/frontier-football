@@ -4,7 +4,7 @@
    green bar under LEAGUE. The accessible name is the full league name, since
    the wordmark alone is not the name. */
 export function SundayLeagueMark({ size = "lg" }: { size?: "lg" | "sm" }) {
-  const word = size === "lg" ? "text-[clamp(4rem,22cqw,10rem)]" : "text-[clamp(3rem,10vw,5.5rem)]";
+  const word = size === "lg" ? "text-[calc(clamp(4rem,22cqw,10rem)*0.9)]" : "text-[calc(clamp(3rem,10vw,5.5rem)*0.9)]";
   return (
     <div role="img" aria-label="Frontier Sunday Football League" className="inline-flex w-full flex-col items-start">
       <div className="mb-3 flex items-center gap-3">

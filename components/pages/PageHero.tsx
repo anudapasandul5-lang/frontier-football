@@ -86,7 +86,7 @@ export function PageHero({
           lines={lines}
           lineClassName="last:text-yellow"
           smallStop
-          className="flex flex-wrap gap-x-[0.22em] font-display text-[clamp(2.5rem,calc(7.4vw+36px),9.375rem)] leading-[0.84] font-bold uppercase"
+          className="flex flex-wrap gap-x-[0.22em] font-display text-[calc(clamp(2.5rem,calc(7.4vw+36px),9.375rem)*0.9)] leading-[0.84] font-bold uppercase"
         />
         {children ? (
           <div className={`mt-6 ml-[calc(clamp(1rem,6.5vw,5rem)-clamp(1rem,2.5vw,3rem))] max-w-[46ch] text-lead leading-[1.45] text-bone/90 ${paragraphClassName}`}>

@@ -53,7 +53,7 @@ export function Hero() {
             2026-10-07: yellow on bone read as yellow on yellow, 1.45:1). */}
         {/* No eyebrow: "Football. Community. Culture." repeated the headline
             word for word (owner, 2026-10-27). */}
-        <h1 className="pointer-events-none flex w-full flex-col items-center gap-[clamp(8rem,14vh,11rem)] hero-weave text-center font-display text-[clamp(1rem,5.9vw,7rem)] leading-[0.86] font-bold whitespace-nowrap text-bone uppercase max-sm:text-[clamp(1.9rem,10vw,2.75rem)] max-sm:text-balance max-sm:whitespace-normal">
+        <h1 className="pointer-events-none flex w-full flex-col items-center gap-[clamp(8rem,14vh,11rem)] hero-weave text-center font-display text-[calc(clamp(1rem,5.9vw,7rem)*0.9)] leading-[0.86] font-bold whitespace-nowrap text-bone uppercase max-sm:text-[calc(clamp(1.9rem,10vw,2.75rem)*0.9)] max-sm:text-balance max-sm:whitespace-normal">
           <span className="relative z-[3]">Football, community and <span className="text-yellow">culture.</span></span>
           <span className="relative z-[3]">Giving Sri Lanka’s football a <span className="text-yellow">platform.</span></span>
         </h1>

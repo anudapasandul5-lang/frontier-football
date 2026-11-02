@@ -70,9 +70,9 @@ export default function EventsPage() {
           <SplitReveal
             id="results-heading"
             lines={["Hall of Fame"]}
-            className="mb-4 font-display text-[clamp(3rem,min(9vw,15svh),7.5rem)] leading-[0.88] font-bold uppercase"
+            className="mb-4 font-display text-[calc(clamp(3rem,min(9vw,15svh),7.5rem)*0.9)] leading-[0.88] font-bold uppercase"
           />
-          <p className="mb-[clamp(2rem,6vh,4rem)] max-w-[58ch] text-[clamp(1.125rem,1rem+0.4vw,1.375rem)] leading-relaxed">The winners of every Frontier event, and the stats behind them.</p>
+          <p className="mb-[clamp(2rem,6vh,4rem)] max-w-[58ch] text-[calc(clamp(1.125rem,1rem+0.4vw,1.375rem)*0.9)] leading-relaxed">The winners of every Frontier event, and the stats behind them.</p>
           <ol aria-labelledby="results-heading" className="border-t border-bone/25">
             {results.map((row, i) => {
               const meta = [row.venue, row.date, row.runnerUp ? `Runner-up ${row.runnerUp}` : null].filter(Boolean).join("  ·  ");
@@ -108,13 +108,13 @@ export default function EventsPage() {
                     <span className="absolute top-0 left-0 bg-yellow px-1.5 py-0.5 font-display text-xs font-bold text-ink tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                   </div>
                   <div className="min-w-0">
-                    <h3 className="font-display text-[clamp(1.125rem,1rem+1vw,1.875rem)] leading-none uppercase">{row.name}</h3>
+                    <h3 className="font-display text-[calc(clamp(1.125rem,1rem+1vw,1.875rem)*0.9)] leading-none uppercase">{row.name}</h3>
                     {meta ? <p className="micro mt-2">{meta}</p> : null}
                   </div>
                   <div className="col-start-2 min-w-0 md:col-start-3">
                     <p className="micro">Champion</p>
                     {row.champion ? (
-                      <p className="hof-champ mt-1 font-display text-[clamp(1.5rem,1.1rem+2.4vw,3.5rem)] leading-[0.9] font-bold text-yellow uppercase transition-transform duration-500 ease-[var(--ease-out)] group-hover:translate-x-1.5">
+                      <p className="hof-champ mt-1 font-display text-[calc(clamp(1.5rem,1.1rem+2.4vw,3.5rem)*0.9)] leading-[0.9] font-bold text-yellow uppercase transition-transform duration-500 ease-[var(--ease-out)] group-hover:translate-x-1.5">
                         {row.champion}
                       </p>
                     ) : (

@@ -16,7 +16,7 @@ export default function NotFound() {
         {/* The text column lines up with the nav and footer frame (1170px, centred) rather than the column edge. */}
         <div className="frame flex flex-col justify-end py-12 md:py-20 min-[1170px]:pl-[calc((100vw-1170px)/2+32px)]">
           <p className="micro">404 / Page not found</p>
-          <h1 className="mt-5 font-display text-[clamp(4rem,18vw,12rem)] leading-[0.84] font-bold uppercase">
+          <h1 className="mt-5 font-display text-[calc(clamp(4rem,18vw,12rem)*0.9)] leading-[0.84] font-bold uppercase">
             Offside<span className="text-yellow">.</span>
           </h1>
           <p className="mt-6 max-w-[34ch] text-lead leading-snug">

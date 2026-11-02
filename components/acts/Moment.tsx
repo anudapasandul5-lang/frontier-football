@@ -60,10 +60,10 @@ function Ghost({ text }: { text: string }) {
 function Headline() {
   return (
     <div className="moment-copy pointer-events-none absolute inset-0 z-20 grid place-content-center px-4 text-center">
-      <p className="moment-label mb-5 font-display text-[clamp(1.1rem,2.4vw,2.25rem)] leading-[1] font-bold tracking-[0.04em] text-yellow uppercase">
+      <p className="moment-label mb-5 font-display text-[calc(clamp(1.1rem,2.4vw,2.25rem)*0.9)] leading-[1] font-bold tracking-[0.04em] text-yellow uppercase">
         <Ghost text="Built by football. Powered by community." />
       </p>
-      <h2 id="moment-heading" className="font-serif text-[clamp(2.6rem,7vw,6.5rem)] leading-[0.92] text-bone uppercase text-balance">
+      <h2 id="moment-heading" className="font-serif text-[calc(clamp(2.6rem,7vw,6.5rem)*0.9)] leading-[0.92] text-bone uppercase text-balance">
         <span className="moment-line block">
           <Ghost text="Talent was never missing." />
         </span>

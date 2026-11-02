@@ -57,7 +57,7 @@ export default function Collaborate() {
               {figures.map((row) => (
                 <div key={row.label} className="flex flex-col gap-2 border-t border-bone/40 pt-4">
                   <dt className="micro">{row.label}</dt>
-                  <dd className="font-display text-[clamp(2.75rem,min(7vw,9svh),6rem)] leading-[0.85] font-bold text-yellow uppercase tabular-nums">
+                  <dd className="font-display text-[calc(clamp(2.75rem,min(7vw,9svh),6rem)*0.9)] leading-[0.85] font-bold text-yellow uppercase tabular-nums">
                     <CountUpFigure figure={row.figure} />
                   </dd>
                 </div>

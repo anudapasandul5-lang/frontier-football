@@ -27,14 +27,14 @@ export default function Styleguide() {
       <div className="canvas-bone pb-16">
         <Nav />
         <div className="frame flex flex-col gap-10 pt-16">
-          <h1 className="font-serif text-[clamp(2.5rem,6vw,4rem)] leading-[0.95]">Styleguide.</h1>
+          <h1 className="font-serif text-[calc(clamp(2.5rem,6vw,4rem)*0.9)] leading-[0.95]">Styleguide.</h1>
           <TickRule />
           <section className="flex flex-col gap-4">
             <MicroLabel>Micro label on bone</MicroLabel>
-            <p className="font-display text-[clamp(3rem,9vw,7.5rem)] leading-[0.88] font-bold uppercase">
+            <p className="font-display text-[calc(clamp(3rem,9vw,7.5rem)*0.9)] leading-[0.88] font-bold uppercase">
               Collision.
             </p>
-            <p className="font-serif text-[clamp(1.75rem,4vw,2.5rem)] leading-[1.05]">
+            <p className="font-serif text-[calc(clamp(1.75rem,4vw,2.5rem)*0.9)] leading-[1.05]">
               Instrument Serif carries the accent line. Bricolage Grotesque carries the headlines.
             </p>
             <p className="max-w-[52ch] text-[15px] leading-relaxed">
@@ -98,7 +98,7 @@ export default function Styleguide() {
         </Marquee>
         <Marquee label="Partners" seconds={50}>
           {partners(data).map((p) => (
-            <span key={p.name} className="font-display px-6 text-[clamp(2rem,5vw,4rem)] leading-none uppercase">
+            <span key={p.name} className="font-display px-6 text-[calc(clamp(2rem,5vw,4rem)*0.9)] leading-none uppercase">
               {p.name}
             </span>
           ))}
@@ -109,7 +109,7 @@ export default function Styleguide() {
         <ColourField key={tone} tone={tone}>
           <div className="frame flex flex-1 flex-col justify-end gap-4 pb-16">
             <MicroLabel>Colour field</MicroLabel>
-            <p className="font-display text-[clamp(3rem,10vw,8rem)] leading-[0.88] font-bold uppercase">{tone}.</p>
+            <p className="font-display text-[calc(clamp(3rem,10vw,8rem)*0.9)] leading-[0.88] font-bold uppercase">{tone}.</p>
           </div>
         </ColourField>
       ))}

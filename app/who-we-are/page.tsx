@@ -77,15 +77,15 @@ export default function WhoWeAre() {
           </div>
           <blockquote className="story-quote relative mx-auto my-[clamp(1.5rem,5vh,3rem)] w-fit py-[clamp(1.5rem,4vh,2.5rem)]">
             <PitchLines />
-            <span aria-hidden="true" className="story-mark pointer-events-none absolute -top-[0.38em] left-0 font-serif text-[clamp(6rem,14vw,12rem)] leading-none text-yellow select-none">
+            <span aria-hidden="true" className="story-mark pointer-events-none absolute -top-[0.38em] left-0 font-serif text-[calc(clamp(6rem,14vw,12rem)*0.9)] leading-none text-yellow select-none">
               &ldquo;
             </span>
             {/* The closing mark mirrors the opening one: same size, at the
                 bottom right, so the pair bookends the line. */}
-            <span aria-hidden="true" className="story-mark pointer-events-none absolute right-0 -bottom-[0.62em] font-serif text-[clamp(6rem,14vw,12rem)] leading-none text-yellow select-none">
+            <span aria-hidden="true" className="story-mark pointer-events-none absolute right-0 -bottom-[0.62em] font-serif text-[calc(clamp(6rem,14vw,12rem)*0.9)] leading-none text-yellow select-none">
               &rdquo;
             </span>
-            <p className="relative font-serif text-[clamp(2.5rem,7vw,6.5rem)] leading-[0.98] text-ink">
+            <p className="relative font-serif text-[calc(clamp(2.5rem,7vw,6.5rem)*0.9)] leading-[0.98] text-ink">
               <span className="story-line block">Talent was never missing.</span>{" "}
               <em className="story-line block italic md:pl-[2em]">The platform was.</em>
             </p>
