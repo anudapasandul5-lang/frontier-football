@@ -825,11 +825,11 @@ export default {
   // buttons appear. Nothing else needs changing.
   // ==========================================================================
   contact: {
-    // Supplied by the owner on 2026-09-04 as 0763431469, the way it is dialled
-    // inside Sri Lanka. Written here in international form because wa.me needs
-    // the country code: without it the link does not error, it opens a chat
-    // with nobody. Leading 0 dropped, +94 added, which is the same number.
-    whatsapp: "+94 76 343 1469",
+    // Supplied by the owner on 2026-11-02 as +94 77 442 6120, replacing the
+    // 2026-09-04 number (0763431469). Written in international form because
+    // wa.me needs the country code: without it the link does not error, it
+    // opens a chat with nobody.
+    whatsapp: "+94 77 442 6120",
     // Supplied by the owner on 2026-09-22, replacing the pre-rebrand
     // frontierfutsal@gmail.com. That old account still owns Frontier's Google
     // Drive; only the address printed on the site changed.

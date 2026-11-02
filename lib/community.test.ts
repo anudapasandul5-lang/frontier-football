@@ -9,7 +9,7 @@ const content = {
     { name: "Division 0", note: "PS5 FC26 tournament", albumId: "division-0" },
   ],
   watchAlongs: [{ name: "Final: Spain vs Argentina", albumId: "wa-final-esp-arg" }],
-  contact: { whatsapp: "+94 76 343 1469", email: "Info.frontierfootball@gmail.com" },
+  contact: { whatsapp: "+94 77 442 6120", email: "Info.frontierfootball@gmail.com" },
   league: {
     teamMessage: "Hi Frontier, I'd like to register a team for the Sunday Football League.",
     freeAgentMessage: "Hi Frontier, I'd like to join the Sunday Football League as a free agent.",
@@ -21,11 +21,11 @@ describe("registrations", () => {
     const [team, freeAgent] = registrations(content);
     expect(team).toEqual({
       label: "Register team",
-      href: `https://wa.me/94763431469?text=${encodeURIComponent(content.league.teamMessage)}`,
+      href: `https://wa.me/94774426120?text=${encodeURIComponent(content.league.teamMessage)}`,
     });
     expect(freeAgent).toEqual({
       label: "Join as a solo player",
-      href: `https://wa.me/94763431469?text=${encodeURIComponent(content.league.freeAgentMessage)}`,
+      href: `https://wa.me/94774426120?text=${encodeURIComponent(content.league.freeAgentMessage)}`,
     });
     expect(team.href).not.toBe(freeAgent.href);
   });
