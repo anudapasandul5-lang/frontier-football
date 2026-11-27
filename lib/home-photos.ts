@@ -1,39 +1,41 @@
 /* Photo refresh, 2026-10-20: cropped exports from the owner's photo folder, none repeated.
    sourceUrl records provenance. The home hero is reserved for video. */
 export type HomePhoto = { id: string; src: string; sourceUrl: string; w: number; h: number; alt: string };
-/* The big frames that pan across the Moment act. */
+/* The big frames that pan across the Moment act. The three -night files are the
+   owner's daytime photos relit as night with ChatGPT image editing (owner chose this
+   over a colour filter or other photos, 2026-11-28); the originals stay beside them. */
 export const marqueePhotos: HomePhoto[] = [
   {
-    "id": "DSC_9274",
-    "src": "/home/moment-celebration.webp",
-    "sourceUrl": "https://drive.google.com/file/d/18Vgu3L3WfNXMgatH-uKyeyKUjSSEBjOG/view",
+    "id": "DSC_9019",
+    "src": "/home/moment-night.webp",
+    "sourceUrl": "DSC_9019.jpg",
     "w": 1600,
-    "h": 1066,
-    "alt": "The SZN 6 champions lift their trophies under the tent after the final"
+    "h": 1067,
+    "alt": "A defender slides in to block a shot under the floodlights at SZN 6"
   },
   {
     "id": "b622f2e49f1c4e3b7d6804f1fd28fc0b",
-    "src": "/home/moment-dusk.webp",
+    "src": "/home/moment-dusk-night.webp",
     "sourceUrl": "C:/Users/anuda/Desktop/Photos/b622f2e49f1c4e3b7d6804f1fd28fc0b.jpg",
-    "w": 1280,
-    "h": 853,
+    "w": 1536,
+    "h": 1024,
     "alt": "A player in a grey shirt dribbles the ball past players in red and black kits as the referee watches"
   },
 
   {
     "id": "fcc31e87c59d4c3e2bc18b197272b756",
-    "src": "/home/moment-goal.webp",
+    "src": "/home/moment-goal-night.webp",
     "sourceUrl": "C:/Users/anuda/Desktop/Photos/fcc31e87c59d4c3e2bc18b197272b756.jpg",
-    "w": 1280,
-    "h": 853,
+    "w": 1536,
+    "h": 1024,
     "alt": "A player in blue shoots at goal as the goalkeeper in orange crouches to save"
   },
   {
     "id": "ashan-kick",
-    "src": "/home/moment-kick.webp",
+    "src": "/home/moment-kick-night.webp",
     "sourceUrl": "C:/Users/anuda/Desktop/frontier web/d05d95133834959444de4fa14c36e37f.jpg",
-    "w": 1280,
-    "h": 853,
+    "w": 1536,
+    "h": 1024,
     "alt": "A player in a grey shirt winds up to strike the ball while three players in red and white shirts watch"
   }
 ];

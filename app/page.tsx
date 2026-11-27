@@ -9,6 +9,7 @@ import { Numbers } from "@/components/acts/Numbers";
 import { Partners } from "@/components/acts/Partners";
 import { WhoWeAre } from "@/components/acts/WhoWeAre";
 import { CanvasBlend } from "@/components/motion/CanvasBlend";
+import { HeroHandoff } from "@/components/motion/HeroHandoff";
 import { Interactions } from "@/components/motion/Interactions";
 import { Intro } from "@/components/motion/Intro";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
@@ -22,10 +23,12 @@ export default function Home() {
       <Intro />
       <SmoothScroll />
       <main>
-        {/* Home */}
-        <Hero />
-        {/* Who We Are, with the Sunday League line (merged 2026-11-27) */}
-        <WhoWeAre />
+        {/* Home, handing off to Who We Are through the ball (owner pick, 2026-11-28) */}
+        <HeroHandoff>
+          <Hero />
+          {/* Who We Are, with the Sunday League line (merged 2026-11-27) */}
+          <WhoWeAre />
+        </HeroHandoff>
         <Moment />
         <Numbers />
         {/* Events */}

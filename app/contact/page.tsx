@@ -26,10 +26,10 @@ export default function Contact() {
     <PageShell
       hero={
         <PageHero
-          layout="split"
           chapter="Contact"
           lines={["Get in", "touch."]}
-          photo={{ src: "/heroes/contact.webp", alt: "Four players smile with their arms around each other at a Frontier event" }}
+          photo={{ src: "/heroes/contact.webp", alt: "Four players smile with their arms around each other at a Frontier event", position: "center 40%" }}
+          paragraphClassName="lg:-translate-y-[2px]"
           actions={
             <>
               {email ? (

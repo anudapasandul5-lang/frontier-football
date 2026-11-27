@@ -11,6 +11,16 @@ import { liftIntroAfter } from "@/lib/intro";
 // so the poster hands over to the live arena sooner (owner, 2026-11-27).
 const arenaModule = typeof window === "undefined" ? null : import("@/lib/arena/arena.js");
 
+export type Arena = {
+  dispose(): void;
+  setProgress(value: number): void;
+  setOffstage(value: boolean): void;
+  setPush(push: number): void;
+  ballScreen(): { x: number; y: number };
+};
+/* The mounted Home arena, for scroll hand-offs that drive the ball (HeroHandoff). */
+export const heroArena: { current: Arena | null } = { current: null };
+
 export function HeroArena() {
   const host = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
@@ -25,12 +35,13 @@ export function HeroArena() {
 
   useEffect(() => {
     const controller = new AbortController();
-    let arena: { dispose(): void; setProgress(value: number): void } | null = null;
+    let arena: Arena | null = null;
     (arenaModule ?? import("@/lib/arena/arena.js"))
       .then(({ mountArena }) => mountArena(host.current!, controller.signal, setReady, { location: "home" }))
       .then((mounted) => {
         if (controller.signal.aborted) return mounted?.dispose();
         arena = mounted ?? null;
+        heroArena.current = arena;
         if (!arena) lift(); // no WebGL: the poster stays, so stop waiting
         arena?.setProgress(0);
       })
@@ -38,6 +49,7 @@ export function HeroArena() {
     return () => {
       controller.abort();
       arena?.dispose();
+      heroArena.current = null;
     };
   }, []);
 
