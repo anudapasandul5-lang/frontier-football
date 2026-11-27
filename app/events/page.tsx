@@ -46,14 +46,6 @@ export default function EventsPage() {
         ]}
       />
 
-      {/* Owner's line from the Sunday Socials deck (2026-10-28), sitting
-          between the photos and the listings. */}
-      <section aria-label="About Frontier events" className="frame pb-[clamp(2.5rem,8vh,5rem)]">
-        <p className="max-w-[52ch] text-lead-l leading-snug text-bone">
-          Over our journey, we have consistently packed venues, drawn over a thousand active football players, and thrown legendary, sold-out events that Colombo’s sports community looks forward to week after week.
-        </p>
-      </section>
-
       <Upcoming events={upcomingEvents(data)} />
       {results.length > 0 ? (
         /* Hall of Fame: a trophy wall, not a spreadsheet (owner, 2026-10-07:
@@ -80,11 +72,11 @@ export default function EventsPage() {
                 <li
                   key={row.id}
                   data-reveal
-                  className="hof-row group relative grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-4 gap-y-3 border-b border-bone/25 py-[clamp(1rem,2.5vh,1.75rem)] sm:grid-cols-[8rem_minmax(0,1fr)] md:grid-cols-[clamp(9rem,13vw,12rem)_minmax(0,1fr)_minmax(0,1fr)_auto] md:items-center md:gap-x-8"
+                  className="hof-row group relative grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-3 border-b border-bone/25 py-[clamp(1.25rem,3vh,1.75rem)] sm:grid-cols-[12rem_minmax(0,1fr)] md:grid-cols-[clamp(9rem,13vw,12rem)_minmax(0,1fr)_minmax(0,1fr)_7rem] md:items-center md:gap-x-8"
                 >
                   {/* A yellow edge grows in on hover: the row lifting out of the wall. */}
                   <span aria-hidden="true" className="absolute inset-y-0 -left-[clamp(0.5rem,1.5vw,1.25rem)] w-1 origin-bottom scale-y-0 bg-yellow transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-y-100 max-md:hidden" />
-                  <div className="photo-frame relative row-span-3 self-start overflow-hidden md:row-span-1 md:self-center">
+                  <div className="photo-frame relative col-span-2 self-start overflow-hidden sm:col-span-1 sm:row-span-3 md:row-span-1 md:self-center">
                     {row.photo ? (
                       <img
                         src={row.photo}
@@ -95,23 +87,24 @@ export default function EventsPage() {
                         height={900}
                         loading="lazy"
                         decoding="async"
-                        className="block aspect-[4/3] w-full object-cover transition-[transform,filter] duration-500 ease-[var(--ease-out)] md:grayscale-[0.9] md:group-hover:scale-[1.06] md:group-hover:grayscale-0"
+                        className="block aspect-[3/2] w-full bg-night object-contain transition-transform duration-500 ease-[var(--ease-out)] md:group-hover:scale-[1.04]"
                       />
                     ) : (
-                      <div aria-hidden="true" className="grid aspect-[4/3] w-full place-items-center bg-bone/[0.06] text-yellow/60">
+                      <div aria-hidden="true" className="grid aspect-[3/2] w-full place-items-center bg-bone/[0.06] text-yellow/60">
                         <svg viewBox="0 0 24 24" className="size-6" fill="currentColor">
                           <path d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7L12 17.3 5.8 21.1l1.6-7L2 9.3l7.1-.7z" />
                         </svg>
                       </div>
                     )}
-                    {row.photoCredit ? <p className="mt-1 text-xs text-bone/75">Photo: {row.photoCredit}</p> : null}
-                    <span className="absolute top-0 left-0 bg-yellow px-1.5 py-0.5 font-display text-xs font-bold text-ink tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                    {row.photoCredit ? <p className="mt-1 pl-2 text-xs text-bone/75">Photo: {row.photoCredit}</p> : null}
                   </div>
-                  <div className="min-w-0">
+                  <div className="col-span-2 min-w-0 sm:col-span-1">
+                    {/* The number sits over the name, not on the photo (jury 2026-11-27). */}
+                    <span className="mb-2 inline-block bg-yellow px-1.5 py-0.5 font-display text-xs font-bold text-ink tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                     <h3 className="font-display text-[calc(clamp(1.125rem,1rem+1vw,1.875rem)*0.9)] leading-none uppercase">{row.name}</h3>
                     {meta ? <p className="micro mt-2">{meta}</p> : null}
                   </div>
-                  <div className="col-start-2 min-w-0 md:col-start-3">
+                  <div className="min-w-0 sm:col-start-2 md:col-start-3">
                     <p className="micro">Champion</p>
                     {row.champion ? (
                       <p className="hof-champ mt-1 font-display text-[calc(clamp(1.5rem,1.1rem+2.4vw,3.5rem)*0.9)] leading-[0.9] font-bold text-yellow uppercase transition-transform duration-500 ease-[var(--ease-out)] group-hover:translate-x-1.5">
@@ -124,16 +117,17 @@ export default function EventsPage() {
                   {row.photos ? (
                     <a
                       href={row.photos}
-                      className="group/btn col-start-2 inline-flex min-h-11 w-fit items-center gap-2 border border-bone/40 px-4 font-display text-sm uppercase transition-[color,background-color,border-color,transform] duration-200 ease-[var(--ease-out)] hover:border-yellow hover:bg-yellow hover:text-ink active:scale-[0.97] md:col-start-4"
+                      className="group/btn inline-flex min-h-11 w-fit self-end items-center gap-2 rounded-full md:self-center border border-bone/40 px-4 font-display text-sm uppercase transition-[color,background-color,border-color,transform] duration-200 ease-[var(--ease-out)] hover:border-yellow hover:bg-yellow hover:text-ink active:scale-[0.97] sm:col-start-2 md:col-start-4 md:justify-self-end"
                     >
                       Photos <span aria-hidden="true" className="transition-transform duration-200 ease-[var(--ease-out)] group-hover/btn:translate-x-1">&rarr;</span>
                       <span className="sr-only">, {row.name}</span>
                     </a>
                   ) : (
-                    // Holds the button's width so the Champion column lines up
-                    // with the rows that have one (owner, 2026-10-28).
-                    <span aria-hidden="true" className="invisible inline-flex min-h-11 items-center gap-2 border px-4 font-display text-sm uppercase max-md:hidden md:col-start-4">
-                      Photos <span>&rarr;</span>
+                    // Same size as the button, so the Champion column lines up with
+                    // the rows that have one (owner, 2026-10-28); shown, so the
+                    // row's right edge is not a hole (jury 2026-11-27).
+                    <span className="inline-flex min-h-11 w-fit self-end items-center rounded-full border border-dashed border-bone/30 px-4 font-display text-sm text-bone/60 uppercase md:self-center sm:col-start-2 md:col-start-4 md:justify-self-end">
+                      No album
                     </span>
                   )}
                 </li>

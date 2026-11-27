@@ -31,13 +31,14 @@ export function Nav({ crestPriority = false, floating = false }: { crestPriority
       className={floating ? "site-header" : "relative z-10 mx-auto flex h-20 w-full max-w-[1450px] items-center justify-between px-4 md:px-8"}
     >
       <div className={floating ? "mx-auto flex h-20 w-full max-w-[1450px] items-center justify-between px-4 md:px-8" : "contents"}>
-      <a href="/" className="block" aria-label="Frontier Football, home">
+      {/* Jet Black plate: the yellow symbol must not sit on bone or yellow sections (brand kit: no low-contrast placement). */}
+      <a href="/" className="block rounded-full bg-ink p-1.5" aria-label="Frontier Football, home">
         <img
-          src="/crest-sm.webp"
+          src="/brand/symbol-yellow.webp"
           alt=""
-          width={295}
+          width={370}
           height={360}
-          className="h-14 w-auto"
+          className="h-12 w-auto"
           fetchPriority={crestPriority ? "high" : undefined}
         />
       </a>

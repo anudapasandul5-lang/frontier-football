@@ -10,7 +10,8 @@ import { phoneSrcSet } from "@/lib/phone-image";
    bottom, so each photo keeps its faces (the contact shot keeps its players,
    who stand low in the frame). */
 export const menuLinks = [
-  { href: "/", label: "Home", photo: "/hero/video-poster.webp", focus: "center" },
+  // Home: champions lifting trophies at night (owner swapped out the arena poster, 2026-11-27).
+  { href: "/", label: "Home", photo: "/home/moment-celebration.webp", focus: "center 30%" },
   { href: "/who-we-are", label: "Who We Are", photo: "/heroes/who-main.webp", focus: "center 55%" },
   { href: "/events", label: "Events", photo: "/heroes/events.webp", focus: "center 40%" },
   { href: "/gallery", label: "Gallery", photo: "/heroes/gallery-phone.webp", focus: "70% 35%" },
@@ -47,9 +48,9 @@ export function Menu({ instagram }: { instagram: { url: string; handle: string }
         {...{ commandfor: "site-menu", command: "show-modal" }}
         onClick={() => dialog.current?.showModal()}
         aria-label="Menu"
-        className="btn flex size-12 cursor-pointer items-center justify-center bg-bone text-ink transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.97]"
+        className="btn flex size-12 cursor-pointer items-center justify-center bg-ink text-yellow ring-2 ring-yellow transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.97]"
       >
-        {/* Three lines in a cream button: bigger and easier to spot than the word (plan, 2026-10-28). */}
+        {/* Three lines, bigger and easier to spot than the word (plan, 2026-10-28), in the logo colours: yellow on ink, like the crest (owner, 2026-11-27). */}
         <svg viewBox="0 0 24 24" aria-hidden="true" className="size-7 fill-none stroke-current [stroke-width:2.4]">
           <path d="M4 7h16M4 12h16M4 17h16" />
         </svg>
@@ -57,7 +58,7 @@ export function Menu({ instagram }: { instagram: { url: string; handle: string }
       <dialog ref={dialog} id="site-menu" aria-label="Menu" className="menu" onKeyDown={keepFocusInside}>
         <div className="relative z-10 mx-auto flex h-20 w-full max-w-[1450px] items-center justify-between px-4 md:px-8">
           <a href="/" aria-label="Frontier Football, home" onClick={() => dialog.current?.close()}>
-            <img src="/crest-sm.webp" alt="" width={295} height={360} className="h-14 w-auto" />
+            <img src="/brand/symbol-yellow.webp" alt="" width={370} height={360} className="h-14 w-auto" />
           </a>
           <button
             type="button"

@@ -1,116 +1,97 @@
-import { Fragment, type CSSProperties } from "react";
-import { marqueePhotos, markerPhotos, statementPhoto, type HomePhoto } from "@/lib/home-photos";
+import { Fragment } from "react";
+import { marqueePhotos, statementPhoto } from "@/lib/home-photos";
 import { MomentMotion } from "@/components/motion/MomentMotion";
 import { phoneSrcSet } from "@/lib/phone-image";
 
-/* Act 3, United's pinned photo act. The server markup is a complete, still
-   poster: headline, label, both lines, every photo that
-   carries content. MomentMotion only moves what is already there, after
-   hydration and only when motion is allowed (HOUSE-RULES section 5).
+/* Act 3, the echo act (owner picked the echo style, 2026-11-27, lab 20-23).
+   The server markup is a complete, still poster: the whole photo, label and
+   both lines. MomentMotion only moves what is already there, after hydration
+   and only when motion is allowed (HOUSE-RULES section 5). The outlined echo
+   copies are decoration: hidden from screen readers and invisible until the
+   motion shows them.
 
    Copy: "Talent was never missing. The platform was." is the owner's own line
    (v1 hero, from the 4x4 Series proposal deck). "Built by football. Powered
-   by community." is v1's brand tagline. Nothing else is said. */
+   by community." is v1's brand tagline. Nothing else is said.
 
-// Scatter markers: centre of each marker as a fraction of the stage. Laid out
-// like United's frame, round the centre photo, never over the headline's
-// middle band. Kept straight (2026-10-27): tilted cards read as messy.
-// None on phones (UX audit 2026-10-27). Owner 2026-10-27: three more, small,
-// placed clear of the screen edges and the headline band. `small` cards are
-// about two-thirds the size of the first three.
-const scatter = [
-  { x: 0.2, y: 0.16 },
-  { x: 0.9, y: 0.43 },
-  { x: 0.29, y: 0.83 },
-  { x: 0.8, y: 0.13, small: true },
-  { x: 0.1, y: 0.64, small: true },
-  { x: 0.77, y: 0.84, small: true },
-];
+   Photo dimming: bg-ink/35, measured 2026-11-27. Over the middle band where
+   the words sit, the brightest photo (moment-kick) keeps the yellow line at
+   3.3:1 or better for three quarters of its pixels (large text needs 3:1);
+   the others are higher. Under reduced motion the dimming is dropped, the
+   words go above the photos, and all five photos wrap whole in full colour. */
 
-function Photo({ p, width, className = "", style, eager = false }: { p: HomePhoto; width: number; className?: string; style?: CSSProperties; eager?: boolean }) {
-  return (
-    <img
-      src={p.src}
-      srcSet={phoneSrcSet(p.src)}
-      // Markers are at most 160px wide; everything else can fill the stage.
-      sizes={width <= 400 ? "160px" : "100vw"}
-      alt={p.alt}
-      width={p.w}
-      height={p.h}
-      loading={eager ? "eager" : "lazy"}
-      decoding="async"
-      className={className}
-      style={style}
-    />
-  );
-}
+// Four outlined copies each side of a line. The motion sets their distance
+// from the measured line height, so a line that wraps on a phone still stacks.
+const SIDES = [-4, -3, -2, -1, 1, 2, 3, 4];
 
-// One span per word: the motion starts every word as a faint ghost over the
-// photo, so the jersey name shows, then fills them in one by one on scroll
-// (owner, 2026-10-28).
-function Ghost({ text }: { text: string }) {
-  return text.split(" ").map((word, i) => (
-    <Fragment key={i}>
-      {i > 0 ? " " : null}
-      <span className="moment-mask">{word}</span>
-    </Fragment>
+function Echoes({ text }: { text: string }) {
+  return SIDES.map((k) => (
+    <span
+      key={k}
+      aria-hidden="true"
+      data-k={k}
+      className="moment-echo invisible absolute inset-x-0 top-0 block text-transparent"
+      style={{ WebkitTextStroke: "1px var(--color-bone)" }}
+    >
+      {text}
+    </span>
   ));
 }
 
-function Headline() {
-  return (
-    <div className="moment-copy pointer-events-none absolute inset-0 z-20 grid place-content-center px-4 text-center">
-      <p className="moment-label mb-5 font-display text-[calc(clamp(1.1rem,2.4vw,2.25rem)*0.9)] leading-[1] font-bold tracking-[0.04em] text-yellow uppercase">
-        <Ghost text="Built by football. Powered by community." />
-      </p>
-      <h2 id="moment-heading" className="font-serif text-[calc(clamp(2.6rem,7vw,6.5rem)*0.9)] leading-[0.92] text-bone uppercase text-balance">
-        <span className="moment-line block">
-          <Ghost text="Talent was never missing." />
-        </span>
-        <span className="moment-line moment-line--last block">The platform was.</span>
-      </h2>
-    </div>
-  );
-}
-
 export function Moment() {
-  // The pan strip reuses the statement frame first, so the hand-off from the
-  // zoomed photo to the strip is the same picture in the same place.
-  const strip = [statementPhoto, ...marqueePhotos];
-
+  const strip = [marqueePhotos[0], statementPhoto, ...marqueePhotos.slice(1)];
   return (
     <section id="moment" data-tone="bone" aria-labelledby="moment-heading" className="canvas-night relative overflow-x-clip">
-      <div className="moment-stage relative h-svh overflow-hidden">
-        {markerPhotos.slice(0, scatter.length).map((p, i) => (
-          <Photo
-            key={p.id}
-            p={p}
-            width={400}
-            className={`moment-marker absolute z-10 ${scatter[i].small ? "w-[clamp(48px,6.5vw,104px)]" : "w-[clamp(64px,10vw,160px)]"} -translate-x-1/2 -translate-y-1/2 max-[899px]:hidden`}
-            style={{ left: `${scatter[i].x * 100}%`, top: `${scatter[i].y * 100}%` } as CSSProperties}
-          />
-        ))}
-        <div className="moment-centre absolute top-1/2 left-1/2 w-[min(78vw,640px)] -translate-x-1/2 -translate-y-1/2">
-          <Photo p={statementPhoto} width={1600} className="block h-auto w-full" />
-          <span aria-hidden="true" className="absolute inset-0 bg-ink/35" />
+      <div className="moment-stage relative h-svh overflow-hidden bg-night motion-reduce:flex motion-reduce:h-auto motion-reduce:flex-col motion-reduce:overflow-visible">
+        {/* A strip of whole photos, never cropped (owner, 2026-11-27). Each is
+            full height at its own ratio, so neighbours fill the sides instead
+            of black bars (owner: no side borders). On phones each is screen
+            wide. The main photo is second so one photo always covers its left. */}
+        <div className="moment-photo absolute inset-0 motion-reduce:static">
+          <div className="moment-strip absolute inset-y-0 left-0 flex items-center gap-1 motion-reduce:static motion-reduce:flex-wrap motion-reduce:justify-center">
+            {strip.map((p) => (
+              <img
+                key={p.id}
+                src={p.src}
+                srcSet={phoneSrcSet(p.src)}
+                sizes="(max-width: 899px) 100vw, 150vh"
+                alt={p.alt}
+                width={p.w}
+                height={p.h}
+                loading="lazy"
+                decoding="async"
+                data-main={p.id === statementPhoto.id ? "" : undefined}
+                className="block h-full w-auto max-w-none shrink-0 object-contain max-[899px]:h-auto max-[899px]:w-screen motion-reduce:h-auto! motion-reduce:w-full! md:motion-reduce:w-[calc(50%-2px)]!"
+              />
+            ))}
+          </div>
+          {/* A soft dark pool behind the centred words keeps them readable over bright, busy daytime photos (jury 2026-11-27). */}
+          <span aria-hidden="true" className="absolute inset-0 bg-ink/35 bg-[radial-gradient(ellipse_55%_40%_at_50%_50%,rgb(10_10_10/0.55),transparent)] motion-reduce:hidden" />
         </div>
-        {/* The strip only exists once motion is on. The still page shows
-            the centre photo and up to three markers, not every frame. */}
-        {/* Sized by CSS, not measured: panel one is exactly the stage, the
-            rest keep their photo's ratio at full height. */}
-        <div aria-hidden="true" className="moment-strip absolute inset-y-0 left-0 z-0 hidden w-full">
-          {strip.map((p, i) => (
-            <div
-              key={p.id}
-              className={`moment-panel relative h-full shrink-0 ${i === 0 ? "w-full" : ""}`}
-              style={i === 0 ? undefined : { aspectRatio: `${p.w} / ${p.h}` }}
-            >
-              <Photo p={p} width={1600} className="h-full w-full object-cover" />
-              <span className="absolute inset-0 bg-ink/35" />
-            </div>
-          ))}
+        <div className="pointer-events-none absolute inset-0 z-20 grid place-content-center px-4 text-center motion-reduce:static motion-reduce:order-first motion-reduce:py-[clamp(4rem,12vh,8rem)]">
+          <p className="moment-label mb-5 font-display text-[calc(clamp(1.1rem,2.4vw,2.25rem)*0.9)] leading-[1] font-bold tracking-[0.04em] text-yellow uppercase [text-shadow:0_1px_12px_rgb(0_0_0/0.7)]">
+            Built by football. Powered by community.
+          </p>
+          <h2 id="moment-heading" className="font-serif text-[calc(clamp(2.6rem,7vw,6.5rem)*0.9)] leading-[0.92] text-bone uppercase text-balance">
+            <span className="moment-line relative block">
+              <Echoes text="Talent was never missing." />
+              <span className="relative">Talent was never missing.</span>
+            </span>
+            {/* The answer line rises word by word out of a clean edge, solid
+                yellow, no outlines over the photos (owner, 2026-11-27). The
+                padding gives the caps room inside each word's mask. */}
+            <span className="moment-line--last block text-yellow">
+              {["The", "platform", "was."].map((w, i) => (
+                <Fragment key={w}>
+                  {i > 0 ? " " : null}
+                  <span className="-my-[0.08em] inline-block overflow-hidden py-[0.08em] align-bottom">
+                    <span className="moment-rise inline-block">{w}</span>
+                  </span>
+                </Fragment>
+              ))}
+            </span>
+          </h2>
         </div>
-        <Headline />
       </div>
       <MomentMotion />
     </section>

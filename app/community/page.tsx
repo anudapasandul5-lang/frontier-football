@@ -8,13 +8,14 @@ import { PageShell } from "@/components/pages/PageShell";
 import { SplitReveal } from "@/components/primitives/SplitReveal";
 import { SundayLeagueMark } from "@/components/primitives/SundayLeagueMark";
 import { phoneSrcSet } from "@/lib/phone-image";
+import { publicWebpSize } from "@/lib/webp-size";
 
 export const metadata: Metadata = { title: "Community" };
 
 const button = "flex min-h-12 items-center rounded-full px-6 font-display text-button font-bold uppercase transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.97]";
 
-/* The Community page (plan L7): the Sunday Football League, the one live
-   activity, on night mode with its two Registrations and the email; then every
+/* The Community page (plan L7): the Sunday Football League, planned and not
+   open yet (2026-11-27), on night mode with its two WhatsApp enquiries; then every
    Past activity on bone, as a record, never with a join button. League details
    are PLACEHOLDER until the owner supplies them, and the PLACEHOLDER gate keeps
    this page out of production until then. */
@@ -43,7 +44,8 @@ export default function CommunityPage() {
     const where = swapped.includes(n) ? "a" : `${night[key]}`;
     // wp-28 is a match-day photo by Ashan Senevirathne for ThePapare, not a watch party (owner, 2026-10-29).
     const alt = n === 28 ? "Two fans pose together at a Frontier match day; photograph by ThePapare" : `Fans react together at ${where} watch party`;
-    return { src: `/community/wp-${String(n).padStart(2, "0")}.webp`, alt };
+    const src = `/community/wp-${String(n).padStart(2, "0")}.webp`;
+    return { src, alt, ...publicWebpSize(src) };
   });
 
   return (
@@ -51,10 +53,10 @@ export default function CommunityPage() {
       hero={
         <PageHero
           chapter="Community"
-          lines={["Sunday Socials"]}
+          lines={["The", "community."]}
           photo={{ src: "/heroes/community-pitch.webp", alt: "Players shake hands on the pitch after a game", position: "center top" }}
         >
-          Your next game starts here. Join the league.
+          Watch parties, match days and the people who turn up. A Sunday Football League is planned for later; dates, venue and format are not set yet.
         </PageHero>
       }
     >
@@ -67,7 +69,7 @@ export default function CommunityPage() {
             <SundayLeagueMark />
           </div>
           <div>
-            <p className="micro">Now registering</p>
+            <p className="micro">Planned · not open yet</p>
             {details.length > 0 ? (
               <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-8 gap-y-3 border-t border-bone/25 pt-6">
                 {details.map((row) => (
@@ -94,6 +96,8 @@ export default function CommunityPage() {
                 ))}
               </div>
             ) : null}
+            {/* Business truth (2026-11-27): the league is planned, so these open a WhatsApp enquiry, never a sign-up. */}
+            {buttons.length > 0 ? <p className="mt-4 max-w-[40ch] text-sm text-bone/70">Each button opens a WhatsApp message to Frontier. It is an enquiry, not a registration.</p> : null}
           </div>
         </div>
       </section>
@@ -101,13 +105,20 @@ export default function CommunityPage() {
       {/* Highlights (plan, 2026-10-28): a no-text collage of the best event
           photos, shown at their own shape so no face is cut. Drawn from the
           event stories in content.js; the owner swaps in sharper picks. */}
-      <section data-tone="ink" data-chapter="Highlights" aria-labelledby="highlights-heading" className="py-[clamp(4rem,12vh,8rem)]">
+      <section data-tone="bone" data-chapter="Highlights" aria-labelledby="highlights-heading" className="py-[clamp(4rem,12vh,8rem)]">
         <div className="px-[clamp(1rem,2.5vw,3rem)]">
           <SplitReveal id="highlights-heading" lines={["Highlights"]} className="mb-10 font-display text-display-l leading-[0.88] font-bold uppercase" />
-          <div className="columns-2 gap-3 md:columns-3 [&>img]:mb-3">
+          {/* Justified rows (jury 2026-11-27): each photo grows by its own ratio,
+              so every row is one height and ends flush; nothing is cropped. The
+              ::after filler keeps a short last row at row height. The grid drifts
+              as one (photo-frame), so the gaps between rows stay even. */}
+          <div className="photo-frame flex flex-wrap gap-3 [--row-h:clamp(140px,22vw,300px)] after:grow-[999] after:content-['']">
             {highlights.map((p) => (
               <img
                 key={p.src}
+                width={p.w}
+                height={p.h}
+                style={{ flexGrow: p.w / p.h, flexBasis: `calc(${p.w / p.h} * var(--row-h))`, aspectRatio: `${p.w} / ${p.h}` }}
                 src={p.src}
                 srcSet={phoneSrcSet(p.src)}
                 sizes="(min-width: 768px) 33vw, 50vw"
@@ -115,7 +126,7 @@ export default function CommunityPage() {
                 loading="lazy"
                 decoding="async"
                 referrerPolicy="no-referrer"
-                className="block h-auto w-full break-inside-avoid"
+                className="block h-auto min-w-0"
               />
             ))}
           </div>

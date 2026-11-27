@@ -1,5 +1,6 @@
 import raw from "@/content.js";
 import { parseContent, stats } from "@/lib/content-data";
+import { ChapterLabel } from "@/components/primitives/ChapterLabel";
 import { MicroLabel } from "@/components/primitives/MicroLabel";
 import { SplitReveal } from "@/components/primitives/SplitReveal";
 import { TickRule } from "@/components/primitives/TickRule";
@@ -22,7 +23,8 @@ import { CourtScene } from "@/components/motion/CourtScene";
 
 /* The brand colour each stat bar used to carry now colours the figure itself
    (owner plan, 2026-10-28: the counters and the bars under the numbers are gone). */
-const figureColours = ["text-yellow", "text-green", "text-blue", "text-red"];
+// Hyper Blue on night is 2.7:1, under the 3:1 large-text floor, so the third figure is bone.
+const figureColours = ["text-yellow", "text-green", "text-bone", "text-red"];
 
 export function Numbers() {
   const data = parseContent(raw);
@@ -39,7 +41,9 @@ export function Numbers() {
       {/* -mb lets the stuck layer hang up to a screen past the section's end;
           overflow-clip (not hidden, which would break sticky) cuts it there so
           it never paints over the next act. */}
-      <div aria-hidden="true" className="sticky top-0 -mb-[100svh] h-svh overflow-hidden">
+      {/* data-blend-fade: CanvasBlend fades this layer out while the colours
+          blend into Competitions, so its cut at the section end never shows (2026-11-27). */}
+      <div aria-hidden="true" data-blend-fade className="sticky top-0 -mb-[100svh] h-svh overflow-hidden">
         <CourtScene />
         {/* Keeps the figures readable where the lines run behind them. */}
         <span className="absolute inset-y-0 left-0 w-full bg-night/35 md:w-[60%]" />
@@ -51,11 +55,12 @@ export function Numbers() {
             2026-10-27). */}
         <div className="flex flex-col gap-[clamp(2rem,7vh,4rem)] px-[clamp(1rem,2.5vw,3rem)] pt-[clamp(2rem,5vh,3rem)] pb-[clamp(4rem,12vh,8rem)]">
           <TickRule />
+          <ChapterLabel n="02">Milestones</ChapterLabel>
           {/* One long word ("Milestones.") fills the row on its own, so the
               paragraph sits under it; side by side it ran into the copy. */}
-          {/* Indented off the tick rule's edge (owner, 2026-10-28: the M
-              starts about 14% in on a laptop). */}
-          <div className="flex flex-col gap-6 md:gap-10 md:pl-[11.5vw]">
+          {/* Starts on the tick rule's edge, the logo's margin (owner, 2026-11-27;
+              replaces the 2026-10-28 indent). */}
+          <div className="flex flex-col gap-6 md:gap-10">
             <SplitReveal
               id="numbers-heading"
               lines={["Milestones."]}
@@ -88,7 +93,6 @@ export function Numbers() {
             </div>
           ))}
         </dl>
-        <div className="h-[15svh] max-md:hidden" />
       </div>
     </section>
   );

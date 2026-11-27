@@ -70,8 +70,8 @@ export function CourtScene() {
       scene.add(court);
 
       // Bone lines at 55%, the halfway line and goals in Frontier yellow.
-      const bone = new LineMaterial({ color: 0xefeae0, linewidth: 1.6, transparent: true, opacity: 0.55 });
-      const yellow = new LineMaterial({ color: 0xfaba2a, linewidth: 2.4 });
+      const bone = new LineMaterial({ color: 0xffffff, linewidth: 1.6, transparent: true, opacity: 0.55 });
+      const yellow = new LineMaterial({ color: 0xffea00, linewidth: 2.4 });
       const lines = courtLines();
       const meshes = lines.map((line) => {
         const geometry = new LineGeometry();
@@ -87,7 +87,7 @@ export function CourtScene() {
       for (let x = -22; x <= 22; x += 2) for (let z = -12; z <= 12; z += 2) dots.push(x, 0, z);
       const dotGeometry = new THREE.BufferGeometry();
       dotGeometry.setAttribute("position", new THREE.Float32BufferAttribute(dots, 3));
-      const dotMaterial = new THREE.PointsMaterial({ color: 0xefeae0, size: 2, sizeAttenuation: false, transparent: true, opacity: 0.22 });
+      const dotMaterial = new THREE.PointsMaterial({ color: 0xffffff, size: 2, sizeAttenuation: false, transparent: true, opacity: 0.22 });
       court.add(new THREE.Points(dotGeometry, dotMaterial));
 
       const still = window.matchMedia("(prefers-reduced-motion: reduce)");

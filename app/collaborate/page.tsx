@@ -12,7 +12,7 @@ import { phoneSrcSet } from "@/lib/phone-image";
 
 // Same rhythm as the home page's partner strip (components/acts/Partners.tsx).
 // Same logo band as the home Partners strip.
-const item = "mr-[clamp(2.5rem,6vw,6rem)] flex h-[clamp(3.5rem,7vw,6.5rem)] shrink-0 items-center";
+const item = "mr-[clamp(1rem,2.5vw,2rem)] flex h-[clamp(3.5rem,7vw,6.5rem)] shrink-0 items-center";
 const type = "font-display text-display-m leading-none font-bold whitespace-nowrap uppercase text-current";
 
 export const metadata: Metadata = { title: "Collaborate" };
@@ -40,7 +40,7 @@ export default function Collaborate() {
           lines={["Partner with us"]}
           photo={{ src: "/heroes/collaborate-crowd.webp", alt: "Football fans react to a match together in a packed sports bar", position: "center" }}
         >
-          Frontier brings together football, community and culture in Colombo.
+          Brands have shown up at Frontier tournaments, watch parties and Division 0. Here is who we reach and what a partner can do with us.
         </PageHero>
       }
     >
@@ -63,12 +63,17 @@ export default function Collaborate() {
                 </div>
               ))}
             </dl>
+            {figures[0]?.asOf ? (
+              <p className="micro mt-10 text-bone/70">
+                Frontier&rsquo;s own figures, as of {new Date(figures[0].asOf).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}.
+              </p>
+            ) : null}
           </div>
         </section>
       ) : null}
 
       {offer.length > 0 ? (
-        <section data-tone="ink" data-chapter="What a partner gets" aria-labelledby="offer-heading" className="frame py-[clamp(4rem,12vh,8rem)]">
+        <section data-tone="bone" data-chapter="What a partner gets" aria-labelledby="offer-heading" className="frame py-[clamp(4rem,12vh,8rem)]">
           <SplitReveal
             id="offer-heading"
             lines={["What a partner gets"]}
@@ -76,9 +81,9 @@ export default function Collaborate() {
           />
           {/* Zigzag (owner reference, 2026-10-07): card 1 text left and photo
               right, then alternating. On a phone the photo always sits on top. */}
-          <ol className="border-t-2 border-ink">
+          <ol className="border-t-2 border-current">
             {offer.map((row, i) => (
-              <li key={row.title} className="grid items-start gap-6 border-b border-ink/20 py-[clamp(2rem,6vh,3.5rem)] md:grid-cols-2 md:gap-[clamp(2rem,5vw,5rem)]">
+              <li key={row.title} className="grid items-start gap-6 md:items-center border-b border-current/20 py-[clamp(2rem,6vh,3.5rem)] md:grid-cols-2 md:gap-[clamp(2rem,5vw,5rem)]">
                 {row.photo ? (
                   <img
                     src={row.photo}
@@ -89,7 +94,7 @@ export default function Collaborate() {
                     height={900}
                     loading="lazy"
                     decoding="async"
-                    className={`block aspect-[4/3] w-full object-cover ${i % 2 === 0 ? "md:order-2" : ""}`}
+                    className={`photo-frame block h-auto w-full ${i % 2 === 0 ? "md:order-2" : ""}`}
                   />
                 ) : null}
                 <div>
@@ -104,7 +109,7 @@ export default function Collaborate() {
       ) : null}
 
       {names.length > 0 ? (
-        <section data-tone="ink" data-chapter="Partners" aria-labelledby="partners-heading" className="canvas-bone relative overflow-hidden py-15 md:py-20">
+        <section data-tone="bone" data-chapter="Partners" aria-labelledby="partners-heading" className="canvas-bone relative overflow-hidden py-15 md:py-20">
           {/* Full-width strip at the home page's logo size, no visible label (owner, 2026-10-28). */}
           <div className="relative">
             <h2 id="partners-heading" className="sr-only">Already alongside us</h2>
@@ -116,17 +121,19 @@ export default function Collaborate() {
                     alt={p.name ?? ""}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-auto max-w-[clamp(8rem,13vw,11rem)] object-contain"
+                    className="size-full object-cover"
                   />
                 ) : (
                   <span className={type}>{p.name?.replace(/^@/, "")}</span>
                 );
+                // Same-size 4:3 logo tiles, baked in public/partners/tiles (owner, 2026-11-27).
+                const cell = p.logo ? `${item} aspect-[4/3] overflow-hidden rounded-[var(--radius-photo)] ring-1 ring-bone/15` : item;
                 return p.url ? (
-                  <a key={p.name} href={p.url} className={`${item} transition-opacity duration-150 hover:opacity-70`}>
+                  <a key={p.name} href={p.url} className={`${cell} transition-opacity duration-150 hover:opacity-70`}>
                     {mark}
                   </a>
                 ) : (
-                  <span key={p.name} className={item}>
+                  <span key={p.name} className={cell}>
                     {mark}
                   </span>
                 );
@@ -153,10 +160,10 @@ export default function Collaborate() {
           </div>
           <div className="relative mx-auto w-full max-w-[40rem] md:mx-0">
             <img
-              src="/crest.webp"
-              alt="Frontier Football crest"
-              width={525}
-              height={640}
+              src="/brand/lockup-black.webp"
+              alt="Frontier Football logo"
+              width={1200}
+              height={1167}
               loading="lazy"
               decoding="async"
               className="mx-auto block h-auto w-[min(70%,22rem)] md:mr-0"

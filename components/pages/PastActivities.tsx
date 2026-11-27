@@ -12,15 +12,15 @@ export function PastActivities() {
   const past = activities(raw);
   if (past.length === 0) return null;
   return (
-    <section data-tone="ink" data-chapter="What we've run" aria-labelledby="past-heading" className="frame py-[clamp(4rem,12vh,8rem)]">
+    <section data-tone="bone" data-chapter="What we've run" aria-labelledby="past-heading" className="frame py-[clamp(4rem,12vh,8rem)]">
       <SplitReveal
         id="past-heading"
         lines={["What we’ve run"]}
         className="mb-10 font-display text-display-l leading-[0.88] font-bold uppercase"
       />
-      <ol className="border-t-2 border-ink">
+      <ol className="border-t-2 border-current">
         {past.map((activity, i) => (
-          <li key={activity.name} className="border-b border-ink/20">
+          <li key={activity.name} className="border-b border-current/20">
             {activity.href ? (
               <a
                 href={activity.href}
@@ -35,6 +35,8 @@ export function PastActivities() {
             ) : (
               <div className="grid grid-cols-[3ch_minmax(0,1fr)_auto] items-center gap-x-4 py-6 sm:gap-x-8 sm:px-4">
                 <Row activity={activity} i={i} />
+                {/* Shown, not left blank, so every row has the same right edge (jury 2026-11-27). */}
+                <span className="micro flex min-h-11 items-center opacity-55">No album</span>
               </div>
             )}
           </li>

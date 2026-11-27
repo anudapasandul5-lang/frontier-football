@@ -12,9 +12,9 @@ const button = "flex min-h-12 items-center rounded-full px-6 font-display text-b
 export default function NotFound() {
   return (
     <PageShell night>
-      <section className="grid md:min-h-[min(80svh,820px)] md:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]">
+      <section className="grid md:min-h-svh md:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]">
         {/* The text column lines up with the nav and footer frame (1170px, centred) rather than the column edge. */}
-        <div className="frame flex flex-col justify-end py-12 md:py-20 min-[1170px]:pl-[calc((100vw-1170px)/2+32px)]">
+        <div className="frame flex flex-col justify-end py-12 md:justify-center md:py-20 min-[1170px]:pl-[calc((100vw-1170px)/2+32px)]">
           <p className="micro">404 / Page not found</p>
           <h1 className="mt-5 font-display text-[calc(clamp(4rem,18vw,12rem)*0.9)] leading-[0.84] font-bold uppercase">
             Offside<span className="text-yellow">.</span>
@@ -31,7 +31,8 @@ export default function NotFound() {
             </a>
           </div>
         </div>
-        <figure className="relative h-[50svh] min-h-[320px] overflow-hidden md:h-auto">
+        {/* Whole photo, never cropped, with room above the footer (jury 2026-11-27). */}
+        <figure className="flex items-center px-[clamp(1rem,2.5vw,3rem)] pb-[clamp(3rem,8vh,5rem)] md:py-20">
           <img
             src="/pages/notfound.webp"
             srcSet={phoneSrcSet("/pages/notfound.webp")}
@@ -41,7 +42,7 @@ export default function NotFound() {
             height={1000}
             // Lazy: React otherwise preloads this image into every page's head.
             loading="lazy"
-            className="absolute inset-0 size-full object-cover object-[65%_center]"
+            className="block h-auto w-full"
           />
         </figure>
       </section>

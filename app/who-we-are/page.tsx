@@ -23,7 +23,7 @@ const h2 = "font-display text-title leading-[0.9] font-bold uppercase";
 function PitchLines() {
   const line = { pathLength: 1, className: "pitch-line" };
   return (
-    <svg aria-hidden="true" viewBox="0 0 1000 1400" preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[2000px] w-screen -translate-x-1/2 -translate-y-1/2 fill-none stroke-ink/[0.09] [stroke-width:3]">
+    <svg aria-hidden="true" viewBox="0 0 1000 1400" preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[2000px] w-screen -translate-x-1/2 -translate-y-1/2 fill-none stroke-bone/[0.09] [stroke-width:3]">
       <rect {...line} x="40" y="40" width="920" height="1320" />
       <path {...line} d="M40 700H960" />
       <circle {...line} cx="500" cy="700" r="150" />
@@ -51,7 +51,6 @@ export default function WhoWeAre() {
       }
     >
       <PhotoStrip
-        aspect="aspect-[3/2]"
         photos={[
           { src: "/who/crew-rain.webp", alt: "Seven friends sit close and smile on a low wall in the rain, one holding a microphone" },
           { src: "/who/crew-trophies.webp", alt: "Seven people in Frontier and team shirts pose behind a gold trophy and boot awards on a table" },
@@ -60,7 +59,7 @@ export default function WhoWeAre() {
       />
 
       {/* Signed-off story copy, on the page's bone background. */}
-      <section data-tone="ink" data-chapter="Our story" aria-labelledby="who-heading" className="canvas-bone relative isolate overflow-clip pt-[clamp(1rem,3vh,2rem)] pb-[clamp(3rem,8vh,5rem)]">
+      <section data-tone="bone" data-chapter="Our story" aria-labelledby="who-heading" className="canvas-bone relative isolate overflow-clip pt-[clamp(1rem,3vh,2rem)] pb-[clamp(3rem,8vh,5rem)]">
         <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-[5] h-[15%] bg-[linear-gradient(var(--canvas),transparent)]" />
         <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 -z-[5] h-[25%] bg-[linear-gradient(transparent,var(--canvas))]" />
         {/* Label, headline, intro and quote share the pitch's centre line, so
@@ -82,10 +81,10 @@ export default function WhoWeAre() {
             </span>
             {/* The closing mark mirrors the opening one: same size, at the
                 bottom right, so the pair bookends the line. */}
-            <span aria-hidden="true" className="story-mark pointer-events-none absolute right-0 -bottom-[0.62em] font-serif text-[calc(clamp(6rem,14vw,12rem)*0.9)] leading-none text-yellow select-none">
+            <span aria-hidden="true" className="story-mark pointer-events-none absolute -right-[0.42em] -bottom-[0.62em] font-serif text-[calc(clamp(6rem,14vw,12rem)*0.9)] leading-none text-yellow select-none">
               &rdquo;
             </span>
-            <p className="relative font-serif text-[calc(clamp(2.5rem,7vw,6.5rem)*0.9)] leading-[0.98] text-ink">
+            <p className="relative font-serif text-[calc(clamp(2.5rem,7vw,6.5rem)*0.9)] leading-[0.98] text-bone">
               <span className="story-line block">Talent was never missing.</span>{" "}
               <em className="story-line block italic md:pl-[2em]">The platform was.</em>
             </p>
@@ -100,7 +99,7 @@ export default function WhoWeAre() {
               height={1920}
               loading="lazy"
               decoding="async"
-              className="story-photo block aspect-[4/5] w-full object-cover object-[center_40%] md:-ml-[3vw] md:w-[calc(100%+3vw)] md:max-w-none"
+              className="story-photo mx-auto block h-auto max-h-[85svh] w-auto max-w-full"
             />
             <div>
               {/* Last two sentences are from the owner's Sunday Socials proposal PDF (2026-10-28). */}
@@ -112,7 +111,7 @@ export default function WhoWeAre() {
         </div>
       </section>
 
-      <section data-tone="ink" data-chapter="The run so far" aria-labelledby="run-heading" className="overflow-x-clip py-[clamp(4rem,12vh,8rem)]">
+      <section data-tone="bone" data-chapter="The run so far" aria-labelledby="run-heading" className="overflow-x-clip py-[clamp(4rem,12vh,8rem)]">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-12">
           <SplitReveal id="run-heading" lines={["The run so far"]} className="scroll-mt-24 font-display text-display-l leading-[0.86] font-bold uppercase" />
           <Scrapbook data={data} />
@@ -122,13 +121,13 @@ export default function WhoWeAre() {
       {/* Absent while content.js lists nobody: no stand-in for someone who has
           not agreed to be named. */}
       {crew.length > 0 ? (
-        <section data-tone="ink" data-chapter="The people" className="frame py-12 sm:py-20">
+        <section data-tone="bone" data-chapter="The people" className="frame py-12 sm:py-20">
           <h2 className={`${h2} mb-10`}>The people</h2>
           <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-6">
             {crew.map((person) => (
               <li key={person.name} className="grid content-start gap-4">
                 {person.photo ? (
-                  <figure className="border-2 border-ink bg-bone p-1">
+                  <figure className="border-2 border-bone/30 bg-night p-1">
                     <img
                       src={person.photo}
                       srcSet={phoneSrcSet(person.photo)}
@@ -138,7 +137,7 @@ export default function WhoWeAre() {
                       height={750}
                       loading="lazy"
                       decoding="async"
-                      className="block aspect-[4/5] w-full object-cover"
+                      className="block aspect-[4/5] w-full bg-night object-contain"
                     />
                   </figure>
                 ) : null}

@@ -1,0 +1,35 @@
+/* Lab list of the "Talent was never missing" motion variations (2026-11-27).
+   Kept out of the "use client" component so server pages can read it. */
+export const variants = [
+  { n: 1, name: "Word fill", idea: "One whole photo, slowly settling. Each word fills from a ghost to solid as you scroll, then the last line lands." },
+  { n: 2, name: "Hard cuts", idea: "The headline stays locked. Five night-match photos hard-cut underneath it, with a 01/05 counter." },
+  { n: 3, name: "Iris", idea: "Black screen with the headline. A circle opens from the centre and grows until the photo fills the screen." },
+  { n: 4, name: "Doors", idea: "The headline splits in two and slides apart like doors, opening the photo between them. The last line arrives in the gap." },
+  { n: 5, name: "Stacked deck", idea: "Photos slide up from the bottom and stack on top of each other, like dealt cards. The headline stays on top." },
+  { n: 6, name: "Sideways film", idea: "A strip of whole photos moves sideways as you scroll down, while the headline drifts the other way, slower." },
+  { n: 7, name: "Letters assemble", idea: "The letters start scattered across the screen and fly into place. Then the photo fades up behind them." },
+  { n: 8, name: "Yellow wipe", idea: "A Racing Yellow panel wipes across with black type. It wipes away again to show the photo and “The platform was.”" },
+  { n: 9, name: "Floodlight", idea: "Dark screen. A floodlight circle moves across the photo as you scroll. Then all the lights come on." },
+  { n: 10, name: "Grid to one", idea: "A wall of nine photos. Scrolling zooms into the centre photo until it fills the screen and the headline lands." },
+  // Round 2 (2026-11-27): researched effects. `src` is where the idea comes from.
+  { n: 11, name: "Text mask zoom", idea: "The photo shows only inside giant TALENT letters. Scrolling flies through the letters until the whole photo is open.", src: { label: "Codrops: mask demos", url: "https://tympanus.net/codrops/hub/tag/mask/" } },
+  { n: 12, name: "Grid blinds", idea: "A black grid covers the photo. Cells drop away column by column, in random order inside each column.", src: { label: "Codrops: SVG mask transitions on scroll (Mar 2026)", url: "https://tympanus.net/codrops/2026/03/11/svg-mask-transitions-on-scroll-with-gsap-and-scrolltrigger/" } },
+  { n: 13, name: "Scoreboard flaps", idea: "The headline sits on stadium flap tiles. Each tile spins through letters and lands on the right one, left to right.", src: { label: "Osmo: text scramble on scroll", url: "https://www.osmo.supply/resource/text-scramble-load-scroll-hover" } },
+  { n: 14, name: "Tunnel", idea: "Photos float at different depths. Scrolling flies the camera through them to the main photo at the end.", src: { label: "Codrops: cinematic 3D scroll with GSAP (Nov 2025)", url: "https://tympanus.net/codrops/2025/11/19/how-to-build-cinematic-3d-scroll-experiences-with-gsap/" } },
+  { n: 15, name: "Opposite columns", idea: "Two columns of whole photos. The left one rises, the right one falls, and the headline holds still between them.", src: { label: "Codrops: dual-wave text animation (Jan 2026)", url: "https://tympanus.net/codrops/2026/01/15/building-a-scroll-driven-dual-wave-text-animation-with-gsap/" } },
+  { n: 16, name: "Giant word", idea: "TALENT fills the screen on its own. It shrinks into its place in the line, then the other words and the photo arrive.", src: { label: "Codrops: kinetic typography on scroll", url: "https://tympanus.net/codrops/?p=125579" } },
+  { n: 17, name: "Pitch lines", idea: "White futsal pitch lines draw in on black. The photo opens out of the centre circle.", src: { label: "Aramco court scroll (research/NOTES.md)", url: "https://sponsorships.aramco.com/cba/shoot-for-the-future" } },
+  { n: 18, name: "Ball run", idea: "A ball bounces along under the headline and lights each word as it passes. Then it is kicked away and the photo comes up.", src: { label: "United Carriers: one object through the scroll (research/NOTES.md)", url: "https://unitedcarriers.com" } },
+  { n: 19, name: "Card flip", idea: "A yellow card with the headline turns over like a player card. The photo is on the back, and it grows to full screen.", src: { label: "Codrops: 3D scroll-driven animations (Nov 2025)", url: "https://tympanus.net/codrops/2025/11/04/creating-3d-scroll-driven-text-animations-with-css-and-gsap/" } },
+  { n: 20, name: "Echo stack", idea: "Outlined copies of the headline fill the screen. They fold into the one solid line, then the photo fades up.", src: { label: "Codrops: kinetic typography on scroll", url: "https://tympanus.net/codrops/?p=125579" } },
+  // Round 3 (2026-11-27): owner liked 14, 18 and 20; three deeper takes on each.
+  { n: 21, name: "Echo windows", idea: "The echo lines are cut out of the photo, so you see the match through the letters. They fold together and the whole photo comes up.", base: 20 },
+  { n: 22, name: "Echo, both lines", idea: "Both lines echo: white copies fold down onto “Talent was never missing.”, yellow copies fold up onto “The platform was.”", base: 20 },
+  { n: 23, name: "Echo in depth", idea: "The echoes sit one behind the other, going back into the dark. You fly through them to the one solid line.", base: 20 },
+  { n: 24, name: "Dribble", idea: "The ball hops from word to word. Each word jumps when the ball touches it, then the ball is kicked away.", base: 18 },
+  { n: 25, name: "Ball trail", idea: "The ball curves across the screen under the headline and leaves a yellow line behind it, then flies out the top corner.", base: 18 },
+  { n: 26, name: "Ball through photos", idea: "A strip of photos runs past while the ball rolls. Each photo lights up as the ball passes under it.", base: 18 },
+  { n: 27, name: "Word tunnel", idea: "The headline is in the tunnel too: each word floats between the photos and flies past you, one at a time.", base: 14 },
+  { n: 28, name: "Corridor", idea: "Photos hang on the left and right walls of a dark corridor. You walk down it to the main photo on the end wall.", base: 14 },
+  { n: 29, name: "Spiral tunnel", idea: "Photos sit around a turning tube. The tube twists as you fly through, and the photos stay upright.", base: 14 },
+] as const;

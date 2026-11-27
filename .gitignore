@@ -39,3 +39,7 @@ out-nojs/
 .vitest/
 
 .vitest/
+
+# screenshot runs: keep the notes, skip the 180 MB of frames
+docs/home-refine-2026-11-27/*
+!docs/home-refine-2026-11-27/*.md

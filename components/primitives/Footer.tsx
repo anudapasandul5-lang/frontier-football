@@ -7,14 +7,19 @@ import { outboundLinks, parseContent } from "@/lib/content-data";
    blanking a url there drops the icon instead of shipping a dead link.
    WhatsApp stays with the actions that carry its prefilled text. The icons sit
    in the centre of the bar, the copyright at the right (owner, 2026-10-28). */
-const socials = outboundLinks(parseContent(raw)).filter((link) => link.name === "Instagram" || link.name === "TikTok");
+const data = parseContent(raw);
+const socials = outboundLinks(data).filter((link) => link.name === "Instagram" || link.name === "TikTok");
+// The email on every page (2026-11-27 polish), so contact is never more than one tap away.
+const email = data.contact.email;
 
 export function Footer() {
   return (
-    <footer className="canvas-teal pb-8">
+    <footer className="canvas-teal pt-[clamp(2rem,6vh,4rem)] pb-10">
       <div className="frame">
-        <div className="micro grid items-center gap-4 border-t border-current/25 pt-6 text-current sm:grid-cols-[1fr_auto_1fr]">
-          <span aria-hidden="true" className="max-sm:hidden" />
+        <div className="grid items-center gap-6 border-t border-current/25 pt-8 text-sm text-current sm:grid-cols-[1fr_auto_1fr]">
+          <a href="/" aria-label="Frontier Football, home" className="justify-self-center sm:justify-self-start">
+            <img src="/brand/lockup-yellow.webp" alt="" width={1200} height={1167} loading="lazy" decoding="async" className="h-20 w-auto" />
+          </a>
           <ul aria-label="Social" className="flex justify-center gap-3">
             {socials.map((social) => (
               <li key={social.name}>
@@ -32,7 +37,14 @@ export function Footer() {
               </li>
             ))}
         </ul>
-          <p className="text-center sm:justify-self-end">&copy; {new Date().getFullYear()} Frontier Football</p>
+          <div className="grid justify-items-center gap-1 sm:justify-self-end sm:justify-items-end">
+            {email ? (
+              <a href={`mailto:${email}`} className="inline-flex min-h-11 items-center normal-case underline-offset-4 hover:underline">
+                {email}
+              </a>
+            ) : null}
+            <p>&copy; {new Date().getFullYear()} Frontier Football</p>
+          </div>
         </div>
       </div>
     </footer>

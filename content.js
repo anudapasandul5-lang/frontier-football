@@ -670,30 +670,36 @@ export default {
   // someone supplies a real file. Red Bull's wordmark (Wikimedia Commons,
   // public-domain text logo) is in its own red, like the other colour marks.
   //
+  // 2026-11-27, owner: every logo is now one same-size 4:3 tile in
+  // public/partners/tiles/, made from the best real file found (brand site,
+  // Facebook page picture at 720px, or the earlier cutout when nothing better
+  // existed: Address, Nutrimax, Athlete 360, Reignite, Iodex). Logos with their
+  // own coloured ground keep it; the rest sit on white. A new logo needs a
+  // 640x480 tile the same way, or it will not match the others.
   // TO ADD A PARTNER: copy a { ... } line and change the name.
   // TO REMOVE ONE: delete its line.
   // ==========================================================================
   partners: [
-    { name: "@main.sportsbar", brand: "Main Sports Bar", logo: "/partners/main-sports-bar-cutout.png", url: "TODO" },
-    { name: "@address.lk", brand: "Address", logo: "/partners/address-cutout.png", url: "TODO" },
-    { name: "@iodexsrilanka", brand: "Iodex Sri Lanka", logo: "/partners/iodex-cutout.png", url: "TODO" },
-    { name: "@nutrimax.iso", brand: "Nutrimax", logo: "/partners/nmx.png", url: "TODO" },
-    { name: "Sofascore", logo: "/partners/sofascore.svg", url: "TODO" },
-    { name: "@shirtshack.lk", brand: "Shirt Shack", logo: "/partners/shirt-shack.png", url: "TODO" },
-    { name: "@drinkhypebam", brand: "Hype Bam", logo: "/partners/hype-bam-cutout.png", url: "TODO" },
-    { name: "ThePapare", logo: "/partners/thepapare.png", url: "TODO" },
-    { name: "@athlete360_sl", brand: "Athlete 360", logo: "/partners/athlete-360.png", url: "TODO" },
+    { name: "@main.sportsbar", brand: "Main Sports Bar", logo: "/partners/tiles/main-sports-bar.webp", url: "TODO" },
+    { name: "@address.lk", brand: "Address", logo: "/partners/tiles/address.webp", url: "TODO" },
+    { name: "@iodexsrilanka", brand: "Iodex Sri Lanka", logo: "/partners/tiles/iodex.webp", url: "TODO" },
+    { name: "@nutrimax.iso", brand: "Nutrimax", logo: "/partners/tiles/nutrimax.webp", url: "TODO" },
+    { name: "Sofascore", logo: "/partners/tiles/sofascore.svg", url: "TODO" },
+    { name: "@shirtshack.lk", brand: "Shirt Shack", logo: "/partners/tiles/shirt-shack.webp", url: "TODO" },
+    { name: "@drinkhypebam", brand: "Hype Bam", logo: "/partners/tiles/hype-bam.webp", url: "TODO" },
+    { name: "ThePapare", logo: "/partners/tiles/thepapare.webp", url: "TODO" },
+    { name: "@athlete360_sl", brand: "Athlete 360", logo: "/partners/tiles/athlete-360.webp", url: "TODO" },
     // Added 2026-09-22 on the owner's word. Seixed co-presented Division 0 with
     // @address.lk; Reignite ran on-site stands; Red Bull did branding, an
     // activation and drinks at the Alpha Tournament. Names as brands, not
     // handles, until someone checks each handle.
-    { name: "Seixed", logo: "/partners/seixed-cutout.png", url: "TODO" },
-    { name: "Reignite", logo: "/partners/reignite-cutout.png", url: "TODO" },
-    { name: "Red Bull", logo: "/partners/red-bull.svg", url: "TODO" },
+    { name: "Seixed", logo: "/partners/tiles/seixed.webp", url: "TODO" },
+    { name: "Reignite", logo: "/partners/tiles/reignite.webp", url: "TODO" },
+    { name: "Red Bull", logo: "/partners/tiles/red-bull.svg", url: "TODO" },
     // Added 2026-10-28 on the owner's word, logos supplied by the owner.
-    { name: "The Vibe", brand: "The Vibe, styled by Abans", logo: "/partners/the-vibe-cutout.png", url: "TODO" },
-    { name: "Crepe Runner", logo: "/partners/crepe-runner.png", url: "TODO" },
-    { name: "Pixels N Pints", logo: "/partners/pixels-n-pints-cutout.png", url: "TODO" },
+    { name: "The Vibe", brand: "The Vibe, styled by Abans", logo: "/partners/tiles/the-vibe.webp", url: "TODO" },
+    { name: "Crepe Runner", logo: "/partners/tiles/crepe-runner.webp", url: "TODO" },
+    { name: "Pixels N Pints", logo: "/partners/tiles/pixels-n-pints.webp", url: "TODO" },
   ],
 
   // ==========================================================================
@@ -758,18 +764,23 @@ export default {
   //             button disappears.
   // ==========================================================================
   league: {
-    sessionLine: "Every Sunday, 7 pm to 10 pm, at Club Fusion, Borella. Community sessions, open to everyone.",
+    // 2026-11-27: the league is planned for later, not running. The old time and
+    // venue below ("Every Sunday, 7 pm to 10 pm" / "Club Fusion, Borella") have
+    // no recorded source for the planned league, so they are held as TODO until
+    // the owner confirms them. Put the real values back to show the rows.
+    sessionLine: "TODO",
     details: [
       // "TODO" hides a row (2026-09-24 production release: owner chose to hide
       // the unfinished details). Replace TODO with the real answer to show it.
       { label: "Starts", value: "TODO" },
-      { label: "When", value: "Every Sunday, 7 pm to 10 pm" },
-      { label: "Where", value: "Club Fusion, Borella" },
+      { label: "When", value: "TODO" }, // was "Every Sunday, 7 pm to 10 pm", unconfirmed
+      { label: "Where", value: "TODO" }, // was "Club Fusion, Borella", unconfirmed
       { label: "Format", value: "TODO" },
       { label: "Entry", value: "TODO" },
     ],
-    teamMessage: "Hi Frontier, I'd like to register a team for the Sunday Football League.",
-    freeAgentMessage: "Hi Frontier, I'd like to join the Sunday Football League as a free agent.",
+    // Enquiries, not registrations (the league is not open yet).
+    teamMessage: "Hi Frontier, I'd like to hear when the Sunday Football League opens. I have a team.",
+    freeAgentMessage: "Hi Frontier, I'd like to hear when the Sunday Football League opens. I'm a solo player looking for a team.",
   },
 
   links: [
@@ -835,7 +846,7 @@ export default {
     // Drive; only the address printed on the site changed.
     email: "info.frontierfootball@gmail.com",
     partnerMessage: "Hi Frontier, I'd like to talk about partnering.",
-    playerMessage: "Hi Frontier, I'd like to join the next season.",
+    playerMessage: "Hi Frontier, I'd like to play at a future Frontier event.",
   },
 
   // ==========================================================================
@@ -904,31 +915,31 @@ export default {
     offer: [
       {
         title: "Enhanced visibility",
-        body: "Put your brand in front of a focused football audience, live at our events and every day through our content.",
+        body: "Be in front of football fans at the event and in the posts after it. Hype Bam was in fans’ hands at our watch parties at Main Sports Bar.",
         photo: "/pages/offer-visibility-can.webp",
         alt: "A fan drinks a Hype Bam energy drink at a Frontier watch party at Main Sports Bar",
       },
       {
         title: "Community engagement",
-        body: "Stand with a growing football movement built on passion, culture and community.",
+        body: "Meet fans face to face. Our watch parties bring supporters together in their team’s colours, flags and all.",
         photo: "/pages/collab-community.webp",
         alt: "Supporters pose with Argentina flags at the World Cup final watch party",
       },
       {
         title: "Customizable opportunities",
-        body: "Show up your way: on the ground at our events, or through stories we tell together online.",
+        body: "Show up in the way that suits your product. Iodex showed up pitch-side under the floodlights; Red Bull ran branding, an activation and drinks at the Alpha Tournament.",
         photo: "/pages/offer-custom.webp",
         alt: "A hand holds up an Iodex spray under the pitch floodlights",
       },
       {
         title: "Product distribution",
-        body: "Get your product into the hands of players and fans, where it counts.",
+        body: "Put your product in players’ hands. Partner prize boxes went to the winners at the SZN 6 presentation.",
         photo: "/pages/collab-prizes.webp",
         alt: "A player receives an award and a partner prize box at the SZN 6 presentation",
       },
       {
         title: "Branding opportunities",
-        body: "Strong on-site branding, event mentions and dedicated social content, so your brand stays visible well past match day.",
+        body: "Put your name on the night, on site and online. Division 0, our PS5 FC26 tournament, was co-presented with Seixed and Address.lk.",
         photo: "/pages/collab-partner-can.webp",
         alt: "Hype cans beside Frontier and Main Sports Bar cards at the UCL final watch party",
       },

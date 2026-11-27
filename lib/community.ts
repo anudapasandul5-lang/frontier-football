@@ -1,18 +1,19 @@
 import { recorded, whatsappHref, type Raw } from "./content-data";
 
-/* The Community page's logic (plan L7). A Registration is a prefilled WhatsApp
-   message to Frontier's number, never a form (CONTEXT.md): one for a team, one
-   for a free agent, each with its own text so Frontier can tell them apart
+/* The Community page's logic (plan L7). Each button opens a prefilled WhatsApp
+   enquiry to Frontier's number, never a form (CONTEXT.md). The league is planned,
+   not open (2026-11-27), so the buttons ask to hear when it starts; they do not
+   register anyone. One for a team, one for a solo player, each with its own text so Frontier can tell them apart
    before anyone types. An unrecorded message drops its button rather than
    opening a blank chat. */
 export function registrations(content: Raw) {
   const number = content?.contact?.whatsapp;
   const league = content?.league ?? {};
   return [
-    { label: "Register team", message: league.teamMessage },
-    { label: "Join as a solo player", message: league.freeAgentMessage },
+    { label: "Ask about a team place", message: league.teamMessage },
+    { label: "Ask about playing solo", message: league.freeAgentMessage },
   ].flatMap(({ label, message }) => {
-    // whatsappHref still opens a chat with no text; that is not a registration.
+    // whatsappHref still opens a chat with no text; that is not an enquiry.
     const href = recorded(message) ? whatsappHref(number, message) : null;
     return href ? [{ label, href }] : [];
   });

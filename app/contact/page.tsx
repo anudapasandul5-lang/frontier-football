@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import raw from "@/content.js";
 import { brandIcons } from "@/lib/brand-icons";
 import { outboundLinks, parseContent, whatsappHref } from "@/lib/content-data";
-import { PageHero } from "@/components/pages/PageHero";
+import { PageHero, heroButton } from "@/components/pages/PageHero";
 import { PageShell } from "@/components/pages/PageShell";
 import { PastActivities } from "@/components/pages/PastActivities";
 import { SplitReveal } from "@/components/primitives/SplitReveal";
@@ -26,22 +26,42 @@ export default function Contact() {
     <PageShell
       hero={
         <PageHero
+          layout="split"
           chapter="Contact"
           lines={["Get in", "touch."]}
-          photo={{ src: "/heroes/contact.webp", alt: "Four players smile with their arms around each other at a Frontier event", position: "center 40%" }}
-          paragraphClassName="lg:-translate-y-[2px]"
+          photo={{ src: "/heroes/contact.webp", alt: "Four players smile with their arms around each other at a Frontier event" }}
+          actions={
+            <>
+              {email ? (
+                <a href={`mailto:${email}`} className={`${heroButton} bg-yellow text-ink hover:bg-bone`}>
+                  Email us
+                </a>
+              ) : null}
+              {playerLink ? (
+                <a
+                  href={playerLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp us (opens in a new tab)"
+                  className={`${heroButton} border-2 border-bone hover:bg-bone hover:text-ink`}
+                >
+                  WhatsApp us
+                </a>
+              ) : null}
+            </>
+          }
         >
-          Playing Sunday League?{" "}
+          Email or WhatsApp us below. Want to play? The{" "}
           <a href="/community#sunday-league" className="underline underline-offset-4">
-            Register a team or join as a solo player
+            Sunday League is planned
           </a>
-          . Brands, head to{" "}
+          ; message us to hear when it opens. Brands, head to{" "}
           <a href="/collaborate" className="underline underline-offset-4">Collaborate</a>.
         </PageHero>
       }
     >
       <section data-tone="ink" data-chapter="Details" aria-labelledby="details-heading" className="bg-yellow text-ink">
-        <div className="frame grid gap-[clamp(2rem,6vh,4rem)] py-[clamp(4rem,12vh,8rem)]">
+        <div className="frame grid gap-[clamp(2rem,6vh,4rem)] pt-[clamp(4rem,12vh,8rem)] pb-[clamp(2.5rem,6vh,4rem)]">
           <SplitReveal
             id="details-heading"
             lines={["Say hello."]}
@@ -94,7 +114,7 @@ export default function Contact() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Frontier Football on ${link.name} (opens in a new tab)`}
-                        className="flex h-14 items-center gap-3 border-2 border-ink px-4 transition-colors hover:bg-ink hover:text-yellow"
+                        className="flex h-14 items-center gap-3 rounded-full border-2 border-ink px-5 transition-colors hover:bg-ink hover:text-yellow"
                       >
                         {icon ? (
                           <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6 fill-current">

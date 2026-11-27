@@ -20,11 +20,11 @@ describe("registrations", () => {
   it("gives each button its own prefilled WhatsApp text to Frontier's number", () => {
     const [team, freeAgent] = registrations(content);
     expect(team).toEqual({
-      label: "Register team",
+      label: "Ask about a team place",
       href: `https://wa.me/94774426120?text=${encodeURIComponent(content.league.teamMessage)}`,
     });
     expect(freeAgent).toEqual({
-      label: "Join as a solo player",
+      label: "Ask about playing solo",
       href: `https://wa.me/94774426120?text=${encodeURIComponent(content.league.freeAgentMessage)}`,
     });
     expect(team.href).not.toBe(freeAgent.href);
@@ -32,7 +32,7 @@ describe("registrations", () => {
 
   it("drops a button whose message is unrecorded rather than opening a blank chat", () => {
     const result = registrations({ ...content, league: { ...content.league, freeAgentMessage: "TODO" } });
-    expect(result.map((r) => r.label)).toEqual(["Register team"]);
+    expect(result.map((r) => r.label)).toEqual(["Ask about a team place"]);
   });
 
   it("offers no buttons when no WhatsApp number is recorded", () => {

@@ -1,7 +1,6 @@
 import raw from "@/content.js";
 import { parseContent, upcomingEvents } from "@/lib/content-data";
 import { Closing } from "@/components/acts/Closing";
-import { CommunityTeaser } from "@/components/acts/CommunityTeaser";
 import { Competitions } from "@/components/acts/Competitions";
 import { Events } from "@/components/acts/Events";
 import { Hero } from "@/components/acts/Hero";
@@ -9,6 +8,7 @@ import { Moment } from "@/components/acts/Moment";
 import { Numbers } from "@/components/acts/Numbers";
 import { Partners } from "@/components/acts/Partners";
 import { WhoWeAre } from "@/components/acts/WhoWeAre";
+import { CanvasBlend } from "@/components/motion/CanvasBlend";
 import { Interactions } from "@/components/motion/Interactions";
 import { Intro } from "@/components/motion/Intro";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
@@ -24,7 +24,7 @@ export default function Home() {
       <main>
         {/* Home */}
         <Hero />
-        {/* Who We Are */}
+        {/* Who We Are, with the Sunday League line (merged 2026-11-27) */}
         <WhoWeAre />
         <Moment />
         <Numbers />
@@ -32,8 +32,6 @@ export default function Home() {
         <Competitions />
         <Events events={upcomingEvents(parseContent(raw))} />
         {/* Gallery */}
-        {/* Community (held with the page) */}
-        <CommunityTeaser />
         {/* Collaborate */}
         <Partners />
         {/* Contact */}
@@ -41,6 +39,7 @@ export default function Home() {
       </main>
       <Footer />
       <Interactions />
+      <CanvasBlend />
     </>
   );
 }

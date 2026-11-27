@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "4 x 4 Series" };
 export default function SeriesPage() {
   const { seasons } = parseContent(raw);
   return <PageShell>
-    <section data-tone="ink" data-chapter="4 x 4 Series" aria-labelledby="series-heading" className="frame pt-10 pb-24 sm:pt-16 sm:pb-36">
+    <section data-tone="bone" data-chapter="4 x 4 Series" aria-labelledby="series-heading" className="frame pt-10 pb-24 sm:pt-16 sm:pb-36">
       <Link href="/who-we-are#run-heading" className="micro mb-12 inline-flex min-h-11 items-center gap-3"><span aria-hidden="true">←</span> The run so far</Link>
       <header className="mb-12 flex items-end justify-between gap-4 sm:mb-16">
         <SplitReveal as="h1" id="series-heading" lines={["4 x 4 Series"]} className="font-display text-display-xl leading-[0.88] font-bold uppercase" />

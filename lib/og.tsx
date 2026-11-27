@@ -20,7 +20,7 @@ const fontData = readFile(join(process.cwd(), "assets/og/bricolage-75-700.ttf"))
 async function dataUri(publicPath: string, width: number, height: number, fit: "cover" | "inside") {
   const buffer = await sharp(join(process.cwd(), "public", publicPath))
     .resize(width, height, { fit, position: "attention" })
-    .flatten({ background: "#0b0e13" })
+    .flatten({ background: "#0a0a0a" })
     .jpeg({ quality: 82 })
     .toBuffer();
   return `data:image/jpeg;base64,${buffer.toString("base64")}`;
@@ -30,12 +30,12 @@ export async function ogCard({ title, photo }: { title: string; photo: string })
   const [font, background, crest] = await Promise.all([
     fontData,
     dataUri(photo, ogSize.width, ogSize.height, "cover"),
-    sharp(join(process.cwd(), "public/crest.webp")).resize({ height: 96 }).png().toBuffer(),
+    sharp(join(process.cwd(), "public/brand/lockup-yellow.webp")).resize({ height: 96 }).png().toBuffer(),
   ]);
   const long = title.length > 18;
   const png = new ImageResponse(
     (
-      <div style={{ display: "flex", width: "100%", height: "100%", background: "#0b0e13", position: "relative" }}>
+      <div style={{ display: "flex", width: "100%", height: "100%", background: "#0a0a0a", position: "relative" }}>
         <img src={background} width={ogSize.width} height={ogSize.height} style={{ position: "absolute", top: 0, left: 0, objectFit: "cover" }} />
         <div
           style={{
@@ -45,20 +45,20 @@ export async function ogCard({ title, photo }: { title: string; photo: string })
             width: ogSize.width,
             height: ogSize.height,
             display: "flex",
-            backgroundImage: "linear-gradient(20deg, rgba(11,14,19,0.95) 0%, rgba(11,14,19,0.7) 45%, rgba(11,14,19,0.1) 100%)",
+            backgroundImage: "linear-gradient(20deg, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.7) 45%, rgba(10,10,10,0.1) 100%)",
           }}
         />
         <div style={{ position: "absolute", top: 0, left: 0, width: ogSize.width, height: ogSize.height, display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 64 }}>
-          <img src={`data:image/png;base64,${crest.toString("base64")}`} width={79} height={96} />
+          <img src={`data:image/png;base64,${crest.toString("base64")}`} width={99} height={96} />
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ fontSize: 22, letterSpacing: 4, color: "#faba2a", textTransform: "uppercase" }}>Frontier Football</div>
+            <div style={{ fontSize: 22, letterSpacing: 4, color: "#ffea00", textTransform: "uppercase" }}>Frontier Football</div>
             <div
               style={{
                 marginTop: 12,
                 maxWidth: 1000,
                 fontSize: long ? 108 : 150,
                 lineHeight: 0.86,
-                color: "#efeae0",
+                color: "#ffffff",
                 textTransform: "uppercase",
               }}
             >

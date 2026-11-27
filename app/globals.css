@@ -12,6 +12,8 @@
   --text-display-m: calc(clamp(1.75rem, 1.2rem + 2.4vw, 3.75rem) * 0.9);
   /* Page-title H1s on inner pages, and the in-between title size used by list
      rows and statement heads (were 8 separate clamps). */
+  /* Home hero H1 only: the largest type on the page. */
+  --text-display-hero: calc(clamp(3rem, 11vw, 10rem) * 0.9);
   --text-display-xl: calc(clamp(3rem, 10vw, 9rem) * 0.9);
   --text-title: calc(clamp(2.25rem, 5.6vw, 5.5rem) * 0.9);
   --text-button: calc(clamp(0.9rem, 0.8rem + 0.3vw, 1.1rem) * 0.9);
@@ -24,16 +26,16 @@
   --text-xl: 1.125rem;
   --text-2xl: 1.35rem;
   --text-label: calc(clamp(0.875rem, 0.7rem + 0.6vw, 1.25rem) * 0.9);
-  --color-bone: #efeae0;
-  --color-ink: #0a0a0a;
-  --color-yellow: #faba2a; /* Frontier's, not United's #F4C518 (plan Q9) */
-  --color-green: #2ba662;
-  --color-blue: #4091da;
-  --color-red: #e84634;
-  --color-teal: #0c727e;
-  --color-muted: #a8a29a; /* secondary text on ink */
-  --color-label: #555350; /* micro-labels on bone */
-  --color-night: #0b0e13; /* night mode: floodlit ink, a touch of blue (L0) */
+  --color-bone: #ffffff; /* brand kit v3: white (token name kept) */
+  --color-ink: #171717; /* brand kit v3: Jet Black */
+  --color-yellow: #ffea00; /* brand kit v3: Racing Yellow */
+  --color-green: #ff3d00; /* brand kit v3: Turbo Orange (token name kept) */
+  --color-blue: #172bff; /* brand kit v3: Hyper Blue */
+  --color-red: #e60046; /* brand kit v3: Power Red */
+  --color-teal: #172bff; /* brand kit v3: Hyper Blue (token name kept) */
+  --color-muted: #a3a3a3; /* secondary text on ink */
+  --color-label: #525252; /* micro-labels on bone */
+  --color-night: #0a0a0a; /* night mode: near-black under Jet Black */
 
   --font-serif: var(--font-instrument-serif), "Times New Roman", serif;
   --font-display: var(--font-bricolage), "Arial Narrow", sans-serif;
@@ -84,6 +86,14 @@
   .font-display {
     font-variation-settings: "wdth" 75;
     letter-spacing: -0.01em;
+  }
+
+  /* No lone last words on headings, fewer one-word last lines in text (jury 2026-11-27). */
+  :is(h1, h2, h3) {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
 
   html {
@@ -138,10 +148,10 @@
   100% { transform: scaleX(0); transform-origin: right; }
 }
 
-/* The first-visit intro (components/motion/Intro.tsx), 1.2s end to end: crest
-   settles, a yellow bar wipes the wordmark in, then the whole panel lifts off
-   the hero. Transform and opacity only. It never blocks a tap. The hero's own
-   wordmark wipe waits until the panel has lifted. */
+/* The Home loading screen (components/motion/Intro.tsx, lib/intro.ts): crest
+   settles, a yellow bar wipes the wordmark in, and the panel lifts off the
+   hero once the 3D hero is ready. Transform and opacity only. It never blocks
+   a tap. */
 .intro {
   display: none;
 }
@@ -156,7 +166,16 @@
   gap: 1.5rem;
   background: var(--canvas);
   pointer-events: none;
-  animation: intro-lift 400ms var(--ease-in-out) 800ms both;
+  /* Held until HeroArena marks data-ready (first 3D frame drawn, or the
+     poster kept because WebGL failed). The 6s lift is only a safety net. A
+     new animation name, not a new delay, so the lift always plays in full. */
+  animation: intro-lift 400ms var(--ease-in-out) 6s both;
+}
+:root[data-intro][data-ready] .intro {
+  animation: intro-ready 400ms var(--ease-in-out) both;
+}
+@keyframes intro-ready {
+  to { transform: translateY(-100%); visibility: hidden; }
 }
 .intro-crest {
   animation: intro-crest 350ms var(--ease-out) both;
@@ -174,9 +193,6 @@
   content: "";
   animation: hero-wordmark-wipe 440ms var(--ease-in-out) 150ms both;
 }
-:root[data-intro][data-motion="on"] .hero-wordmark::after {
-  animation-delay: 1.1s;
-}
 @keyframes intro-lift {
   to { transform: translateY(-100%); visibility: hidden; }
 }
@@ -192,14 +208,18 @@
 /* ---------------------------------------------------------------------------
    Canvases. One per act, edge to edge (DESIGN.md). Each sets the text colour
    and --tone-muted, the colour micro-labels and secondary text take on it.
-   Contrast (WCAG, computed): label on bone 6.3:1, muted on ink 7.9:1, ink on
-   green 6.4:1, on blue 6.1:1, on red 5.3:1, bone on teal 4.6:1.
+   Contrast (WCAG, computed, brand kit v3 2026-11-27): label on bone 7.8:1,
+   muted on ink 7.1:1, ink on green (orange) 5.1:1, bone on blue/teal 7.4:1,
+   bone on red 4.7:1. Black on blue and red fails AA, so those take bone.
    ------------------------------------------------------------------------- */
+/* All-black site (owner, 2026-11-27: "make all the white sections black"):
+   the bone canvas now paints night with bone text. The name stays so every
+   page and section that used it follows without edits. */
 @utility canvas-bone {
-  --canvas: var(--color-bone);
+  --canvas: var(--color-night);
   background-color: var(--canvas);
-  color: var(--color-ink);
-  --tone-muted: var(--color-label);
+  color: var(--color-bone);
+  --tone-muted: var(--color-muted);
 }
 @utility canvas-ink {
   --canvas: var(--color-ink);
@@ -208,8 +228,8 @@
   --tone-muted: var(--color-muted);
 }
 /* Night mode (L0): the floodlit-game canvas for the hero, video, stats,
-   album heroes and results wall. Bone body 16.1:1, muted 7.6:1, yellow 11.2:1
-   on #0b0e13 (computed, WCAG). */
+   album heroes and results wall. Bone body 19.8:1, muted 7.8:1, yellow 16.0:1
+   on #0a0a0a (computed, WCAG). */
 @utility canvas-night {
   --canvas: var(--color-night);
   background-color: var(--canvas);
@@ -225,14 +245,14 @@
 @utility canvas-blue {
   --canvas: var(--color-blue);
   background-color: var(--canvas);
-  color: var(--color-ink);
-  --tone-muted: var(--color-ink);
+  color: var(--color-bone);
+  --tone-muted: var(--color-bone);
 }
 @utility canvas-red {
   --canvas: var(--color-red);
   background-color: var(--canvas);
-  color: var(--color-ink);
-  --tone-muted: var(--color-ink);
+  color: var(--color-bone);
+  --tone-muted: var(--color-bone);
 }
 @utility canvas-teal {
   --canvas: var(--color-teal);
@@ -286,8 +306,19 @@
      moves once MotionGate has set data-motion="on", which it does after
      hydration and only under prefers-reduced-motion: no-preference. JS off or
      reduced motion: a still row, first run readable, overflow clipped. */
+  /* Logos fade in and out at both edges instead of being sliced (jury
+     2026-11-27). The second mask layer keeps the Pause row under the track
+     fully visible. */
   .marquee {
     overflow: hidden;
+    --edge: linear-gradient(to right, transparent, #000 clamp(1.5rem, 6vw, 5rem), #000 calc(100% - clamp(1.5rem, 6vw, 5rem)), transparent);
+    mask-image: var(--edge);
+  }
+  :root[data-motion="on"] .marquee {
+    mask-image: var(--edge), linear-gradient(#000, #000);
+    mask-size: 100% calc(100% - 3.5rem), 100% 3.5rem;
+    mask-position: top, bottom;
+    mask-repeat: no-repeat;
   }
   .marquee__track {
     display: flex;
@@ -316,7 +347,8 @@
   :root[data-motion="on"] .marquee__pause {
     display: block;
     border-radius: 9999px;
-    margin-left: auto;
+    border: 2px solid color-mix(in srgb, currentColor 35%, transparent);
+    margin: 0.75rem clamp(1rem, 2.5vw, 3rem) 0 auto;
   }
 
   /* Banded reveal: covers in the canvas colour sit over the photo and slide
@@ -365,20 +397,6 @@
   ::view-transition-new(.album-cover) {
     animation-duration: 0.01ms !important;
   }
-}
-
-/* Act 3's centre photo is a card on the still page. Once motion is on it is a
-   full-bleed window that MomentMotion shrinks back to the card and opens.
-   Unlayered, so it beats the card's utilities. */
-:root[data-motion="on"] .moment-centre {
-  inset: 0;
-  width: auto;
-  translate: none;
-  overflow: hidden;
-}
-:root[data-motion="on"] .moment-centre img {
-  height: 100%;
-  object-fit: cover;
 }
 
 /* ---------------------------------------------------------------------------
@@ -620,25 +638,36 @@
 .community-mark {
   /* Owner 2026-10-27: smaller, well clear of the photo (was min(10vw, 20svh),
      which ran past its column). */
-  font-size: calc(clamp(3.5rem, min(7vw, 15svh), 8.5rem) * 0.9);
+  font-size: calc(clamp(2.5rem, min(7vw, 15svh), 8.5rem) * 0.9);
   letter-spacing: -0.02em;
   /* Optical edge: the C's built-in side space set the big lines a few px in
      from the paragraph and button below. */
   margin-left: -0.03em;
 }
 
-/* Competitions index: the stage shows the first photo until a row is hovered
-   or focused, then that row's photo. Pure CSS via :has, so no client JS. The
-   per-index rules out-rank the "hide everything" rule by specificity. */
-@media (hover: hover) {
-  .comp:has(.comp__item:is(:hover, :focus-visible)) .comp__stage figure {
+/* Competitions index: on a pointer screen at md+ the stage shows the first
+   photo until a row is hovered or focused, then that row's photo. Pure CSS via
+   :has. Everywhere else (phones, touch tablets) each row shows its own photo,
+   so no photo depends on hover. Focus lands on the row's link, so :focus-within. */
+@media (hover: hover) and (width >= 48rem) {
+  .comp {
+    grid-template-columns: 1.1fr 1fr;
+    min-height: 560px;
+  }
+  .comp__stage {
+    display: block;
+  }
+  .comp__rowshot {
+    display: none;
+  }
+  .comp:has(.comp__item:is(:hover, :focus-within)) .comp__stage figure {
     opacity: 0;
   }
-  .comp:has(.comp__item[data-i="0"]:is(:hover, :focus-visible)) .comp__stage figure[data-i="0"],
-  .comp:has(.comp__item[data-i="1"]:is(:hover, :focus-visible)) .comp__stage figure[data-i="1"],
-  .comp:has(.comp__item[data-i="2"]:is(:hover, :focus-visible)) .comp__stage figure[data-i="2"],
-  .comp:has(.comp__item[data-i="3"]:is(:hover, :focus-visible)) .comp__stage figure[data-i="3"],
-  .comp:has(.comp__item[data-i="4"]:is(:hover, :focus-visible)) .comp__stage figure[data-i="4"] {
+  .comp:has(.comp__item[data-i="0"]:is(:hover, :focus-within)) .comp__stage figure[data-i="0"],
+  .comp:has(.comp__item[data-i="1"]:is(:hover, :focus-within)) .comp__stage figure[data-i="1"],
+  .comp:has(.comp__item[data-i="2"]:is(:hover, :focus-within)) .comp__stage figure[data-i="2"],
+  .comp:has(.comp__item[data-i="3"]:is(:hover, :focus-within)) .comp__stage figure[data-i="3"],
+  .comp:has(.comp__item[data-i="4"]:is(:hover, :focus-within)) .comp__stage figure[data-i="4"] {
     opacity: 1;
   }
 }
@@ -648,7 +677,7 @@
   .comp__name {
     transition: transform 400ms var(--ease-out);
   }
-  .comp__item:is(:hover, :focus-visible) .comp__name {
+  .comp__item:is(:hover, :focus-within) .comp__name {
     transform: translateX(1.25rem);
   }
 }
@@ -677,3 +706,36 @@
 }
 
 
+
+/* Photo depth (owner, 2026-11-27: "shadows and parallax so they don't look
+   flat, everywhere except the Talent was never missing section"). The whole
+   frame drifts, never the photo inside it, so nothing is
+   cropped. Moment (.moment-stage) keeps its own motion. Drift runs only with
+   data-motion="on" (reduced motion and JS off stay still) and only where the
+   browser has scroll timelines; elsewhere photos stay still. Scrapbook
+   cards stay out: a photo drifting inside its white card slid over the title,
+   and a drifting card pulled away from the thread that pins it (owner,
+   2026-11-27). */
+/* No shadow or rim: on the black canvas they read as grey halo boxes and
+   greyed the white scrapbook cards (owner, 2026-11-27: "should blend well
+   with the background"). The drift alone gives the float. The Gallery page
+   is left out: its cards drifted over the section lines, and it has its own
+   row drift and album cover transitions (owner, 2026-11-27). The Home
+   Events section (#competitions) stays still too (owner,
+   2026-11-27: "don't add parallax to those images"). */
+@supports (animation-timeline: view()) {
+  :root[data-motion="on"] main :is(figure, .photo-frame, .wipe):has(img):not(.inset-0, .moment-stage *, .scrapbook-reveal *, main:has(> [data-chapter="Gallery"]) *, #competitions *),
+  :root[data-motion="on"] main img.photo-depth {
+    animation: photo-drift linear both;
+    animation-timeline: view();
+    animation-range: cover;
+  }
+}
+@keyframes photo-drift {
+  from {
+    translate: 0 clamp(2rem, 5vw, 4.5rem);
+  }
+  to {
+    translate: 0 calc(clamp(2rem, 5vw, 4.5rem) * -1);
+  }
+}

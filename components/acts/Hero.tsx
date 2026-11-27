@@ -1,6 +1,6 @@
 import { Nav } from "@/components/primitives/Nav";
 import { Roll } from "@/components/primitives/Roll";
-import { HeroVideo } from "@/components/motion/HeroVideo";
+import { HeroArena } from "@/components/motion/HeroArena";
 
 /* Act 1. United's hero: yellow condensed caps over the owner's hero film,
    then the two audience actions: players to WhatsApp, brands to Collaborate.
@@ -27,43 +27,35 @@ export function Hero() {
   return (
     <>
     <Nav crestPriority floating />
+    {/* Night-arena hero (2026-11-27): the glowing 3D ball over a floodlit
+        terrace, ported from the Astro rebuild. Copy sits bottom left, the two
+        audience actions under it, all on the centre axis (owner, 2026-11-27). */}
     <section
       id="hero"
       data-tone="bone"
       data-chapter="Home"
-      className="canvas-teal relative isolate flex min-h-svh flex-col overflow-hidden"
+      className="canvas-night relative isolate flex min-h-svh flex-col overflow-hidden"
     >
-      {/* Owner's hero film (2026-10-26) replaces the photo ring. The poster is
-          the film's first frame, so the swap to video is seamless; HeroVideo
-          starts after load (desktop) or first touch (phone). The scrim keeps
-          bone and yellow caps readable on bright frames, and the bottom fade
-          hands over to Who We Are's night canvas. */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <picture>
-          <source media="(max-width: 767px)" srcSet="/hero/video-poster-phone.webp" />
-          <img src="/hero/video-poster.webp" alt="" fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover" />
-        </picture>
-        <HeroVideo />
-        <span className="absolute inset-0 bg-ink/50" />
-        <span className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-night to-transparent" />
-      </div>
-      <div aria-hidden="true" className="h-20 shrink-0" />
-      <div id="content" className="frame relative flex flex-1 flex-col items-center justify-center pb-4">
-        {/* Bone caps, yellow on the closing word of each line (owner,
-            2026-10-07: yellow on bone read as yellow on yellow, 1.45:1). */}
-        {/* No eyebrow: "Football. Community. Culture." repeated the headline
-            word for word (owner, 2026-10-27). */}
-        <h1 className="pointer-events-none flex w-full flex-col items-center gap-[clamp(8rem,14vh,11rem)] hero-weave text-center font-display text-[calc(clamp(1rem,5.9vw,7rem)*0.9)] leading-[0.86] font-bold whitespace-nowrap text-bone uppercase max-sm:text-[calc(clamp(1.9rem,10vw,2.75rem)*0.9)] max-sm:text-balance max-sm:whitespace-normal">
-          <span className="relative z-[3]">Football, community and <span className="text-yellow">culture.</span></span>
-          <span className="relative z-[3]">Giving Sri Lanka’s football a <span className="text-yellow">platform.</span></span>
-        </h1>
-      </div>
-
-      <div className="frame relative z-[3] flex items-center gap-4 pb-6 max-sm:flex-col max-sm:gap-3 sm:grid sm:grid-cols-[1fr_auto_1fr]">
-        <span aria-hidden="true" className="max-sm:hidden" />
+      <HeroArena />
+      {/* Bottom fade into night so the hero melts into Who We Are (2026-11-27). */}
+      <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 -z-[5] h-[30vh] bg-gradient-to-b from-transparent to-night" />
+      {/* Dead centre (owner, 2026-11-27): ball, headline, line and buttons share
+          one centre axis and read as one piece; the copy stays under the ball, not over it. */}
+      <div id="content" className="frame relative z-[3] mt-auto flex flex-col items-center gap-6 pb-[clamp(2.5rem,6vh,4.5rem)] text-center">
+        {/* Soft dark backing under the copy so it reads over the bright arena rings, centred and low so the ball stays bright (owner, 2026-11-27). */}
+        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 -inset-y-16 -z-10 bg-[radial-gradient(ellipse_at_50%_70%,rgba(10,10,10,0.8),rgba(10,10,10,0.4)_45%,transparent_70%)]" />
+        <div className="flex flex-col items-center">
+          <h1 className="max-w-[20ch] font-display text-[calc(clamp(2.5rem,5.2vw,5rem)*0.9)] leading-[0.88] font-bold text-bone uppercase">
+            Football, community and <span className="text-yellow">culture.</span>
+          </h1>
+          <p className="mt-5 max-w-[48ch] text-lead text-muted [text-shadow:0_1px_12px_rgba(10,10,10,0.9)]">
+            {/* Concrete line (2026-11-27): "platform" already appears twice further down Home. */}
+            Tournaments, watch parties and football culture in Colombo, since <span className="text-yellow">2024.</span>
+          </p>
+        </div>
         <div className="flex flex-wrap items-center justify-center gap-3">
-          {/* Sunday League first: it is the one thing a player can do this
-              week (owner, 2026-10-27). Events stay one tap away in the menu. */}
+          {/* Players go to the planned Sunday League enquiry (owner, 2026-10-27;
+              league not open yet, 2026-11-27). Events stay one tap away in the menu. */}
           <a href="/community#sunday-league" className={`${button} bg-yellow text-ink`}>
             <Roll>Play with us</Roll>
           </a>
