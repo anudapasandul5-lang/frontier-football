@@ -4,7 +4,6 @@ import { competitionPhotos } from "@/lib/home-photos";
 import { phoneSrcSet } from "@/lib/phone-image";
 import { SplitReveal } from "@/components/primitives/SplitReveal";
 import { Roll } from "@/components/primitives/Roll";
-import { ChapterLabel } from "@/components/primitives/ChapterLabel";
 import { TickRule } from "@/components/primitives/TickRule";
 
 /* Act 5, one row per competition in time order: blue Ground Zero, teal Turf
@@ -107,14 +106,11 @@ export function Competitions() {
           margin too, so it reads as part of the page, not a boxed insert. */}
       <div className="px-[clamp(1rem,2.5vw,3rem)]">
         <TickRule />
-        <div className="mt-[clamp(2rem,7vh,4rem)]">
-          <ChapterLabel n="03">Events</ChapterLabel>
-        </div>
         <SplitReveal
           as="h2"
           id="competitions-label"
           lines={["Events."]}
-          className="mt-4 font-display text-display-l leading-[0.86] font-bold uppercase"
+          className="mt-[clamp(1.5rem,4vh,2.5rem)] font-display text-display-l leading-[0.86] font-bold uppercase"
         />
 
         {/* Index: the names are the interface. On a pointer screen, hovering

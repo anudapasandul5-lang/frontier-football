@@ -66,13 +66,13 @@ export default async function AlbumPage({ params }: { params: Promise<{ id: stri
         />
       }
     >
-      <section data-tone="bone" data-chapter="Photos" className="canvas-night pb-[clamp(4rem,12vh,8rem)]">
+      <section data-tone="bone" data-chapter="Photos" className="canvas-night pb-[clamp(2.5rem,7vh,4.5rem)]">
         {/* Every frame only, no Highlights block (owner, 2026-10-28). */}
         <AlbumView id={id} head={false} />
       </section>
       {next ? (
         <section data-tone="bone" data-chapter="Next album" className="canvas-ink border-t border-bone/15">
-          <Link href={`/albums/${next.id}`} className="frame group flex flex-col gap-4 py-[clamp(4rem,14vh,9rem)]">
+          <Link href={`/albums/${next.id}`} className="frame group flex flex-col gap-4 py-[clamp(2.5rem,8vh,5rem)]">
             <span className="flex items-end justify-between gap-6 font-display text-display-xl leading-[0.85] font-bold uppercase">
               <Roll>{next.short ?? next.title}</Roll>
               <span aria-hidden="true" className="shrink-0 transition-transform duration-300 group-hover:translate-x-3">

@@ -38,7 +38,7 @@ export function BandedReveal({
         loading="lazy"
         decoding="async"
         referrerPolicy={noReferrer ? "no-referrer" : undefined}
-        className={`block h-auto w-full object-cover ${imgClassName}`}
+        className={`block h-auto w-full ${imgClassName}`}
       />
       {Array.from({ length: bands }, (_, i) => (
         <span key={i} aria-hidden="true" className="banded__cover" style={{ "--i": i } as CSSProperties} />

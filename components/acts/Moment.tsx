@@ -68,11 +68,11 @@ export function Moment() {
           {/* A soft dark pool behind the centred words keeps them readable over bright, busy daytime photos (jury 2026-11-27). */}
           <span aria-hidden="true" className="absolute inset-0 bg-ink/35 bg-[radial-gradient(ellipse_55%_40%_at_50%_50%,rgb(10_10_10/0.55),transparent)] motion-reduce:hidden" />
         </div>
-        <div className="pointer-events-none absolute inset-0 z-20 grid place-content-center px-4 text-center motion-reduce:static motion-reduce:order-first motion-reduce:py-[clamp(4rem,12vh,8rem)]">
-          <p className="moment-label mb-5 font-display text-[calc(clamp(1.1rem,2.4vw,2.25rem)*0.9)] leading-[1] font-bold tracking-[0.04em] text-yellow uppercase [text-shadow:0_1px_12px_rgb(0_0_0/0.7)]">
+        <div className="pointer-events-none absolute inset-0 z-20 grid place-content-center px-4 text-center motion-reduce:static motion-reduce:order-first motion-reduce:py-[clamp(2.5rem,7vh,4.5rem)]">
+          <p className="moment-label mb-5 font-display text-[calc(clamp(1.1rem,2.4vw,2.25rem)*0.77)] leading-[1] font-bold tracking-[0.04em] text-yellow uppercase [text-shadow:0_1px_12px_rgb(0_0_0/0.7)]">
             Built by football. Powered by community.
           </p>
-          <h2 id="moment-heading" className="font-serif text-[calc(clamp(2.6rem,7vw,6.5rem)*0.9)] leading-[0.92] text-bone uppercase text-balance">
+          <h2 id="moment-heading" className="font-serif text-[calc(clamp(2.6rem,7vw,6.5rem)*0.7)] leading-[0.92] text-bone uppercase text-balance">
             <span className="moment-line relative block">
               <Echoes text="Talent was never missing." />
               <span className="relative">Talent was never missing.</span>

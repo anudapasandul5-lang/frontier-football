@@ -44,7 +44,7 @@ export function PageHero({
       <Nav floating />
       <section data-tone="bone" data-chapter={chapter} aria-labelledby="page-heading" className="canvas-night relative isolate">
         <div aria-hidden="true" className="h-20" />
-        <div className="frame grid items-center gap-[clamp(1.5rem,4vw,4rem)] pt-[clamp(0.5rem,4vh,3rem)] pb-[clamp(2.5rem,8vh,5rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+        <div className="frame grid items-center gap-[clamp(1.5rem,4vw,4rem)] pt-[clamp(0.5rem,4vh,3rem)] pb-[clamp(1.75rem,5vh,3rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
           <div className="min-w-0">
             {eyebrow ? <p className="micro mb-4 text-label text-yellow">{eyebrow}</p> : null}
             <SplitReveal
@@ -52,6 +52,7 @@ export function PageHero({
               id="page-heading"
               lines={lines}
               lineClassName="last:text-yellow"
+              stopGap
               smallStop
               className="flex flex-wrap gap-x-[0.22em] font-display text-display-xl leading-[0.84] font-bold uppercase"
             />
@@ -134,8 +135,9 @@ export function PageHero({
           id="page-heading"
           lines={lines}
           lineClassName="last:text-yellow"
+              stopGap
           smallStop
-          className="flex flex-wrap gap-x-[0.22em] font-display text-[calc(clamp(2.5rem,calc(7.4vw+36px),9.375rem)*0.9)] leading-[0.84] font-bold uppercase"
+          className="flex flex-wrap gap-x-[0.22em] font-display text-[calc(clamp(2.5rem,calc(7.4vw+36px),9.375rem)*0.6)] leading-[0.84] font-bold uppercase"
         />
         {children ? (
           <div className={`mt-6 ml-[calc(clamp(1rem,6.5vw,5rem)-clamp(1rem,2.5vw,3rem))] max-w-[46ch] text-lead leading-[1.45] text-bone/90 ${paragraphClassName}`}>

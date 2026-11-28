@@ -49,15 +49,9 @@ export function Interactions() {
 
       if (header) {
         header.dataset.uiTone = toneAt(header.offsetHeight + 1);
-        // Slide away on the way down so it never sits over text or faces on a
-        // phone; back on any upward scroll, near the top, or when it holds focus.
-        if (Math.abs(dy) > 4) header.dataset.hidden = String(dy > 0 && window.scrollY > header.offsetHeight * 2 && !header.contains(document.activeElement));
+        // Stays on screen while scrolling (owner, 2026-11-28: like the old Vercel site).
       }
     };
-    const reveal = () => {
-      if (header) header.dataset.hidden = "false";
-    };
-    header?.addEventListener("focusin", reveal);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
@@ -135,7 +129,6 @@ export function Interactions() {
       cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
-      header?.removeEventListener("focusin", reveal);
       for (const z of zooms) z.el.style.scale = "";
       for (const q of parallax) q.el.style.translate = "";
       for (const d of drifts) d.el.style.transform = "";

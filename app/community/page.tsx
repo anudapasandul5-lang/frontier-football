@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import raw from "@/content.js";
 import { recorded } from "@/lib/content-data";
 import { registrations } from "@/lib/community";
+import { FlushRows } from "@/components/motion/FlushRows";
 import { NextPage } from "@/components/pages/NextPage";
 import { PageHero } from "@/components/pages/PageHero";
 import { PageShell } from "@/components/pages/PageShell";
@@ -34,11 +35,14 @@ export default function CommunityPage() {
     nor: "the Norway v England match",
     fra: "the Spain v France semi-final",
   };
-  const order = ["ucl", "final", "eng", "nor", "fra", "final", "ucl", "eng", "nor", "fra", "final", "ucl", "eng", "nor", "fra", "final", "ucl", "eng", "nor", "fra", "final", "ucl", "nor"];
-  const files: Record<string, number[]> = { ucl: [25, 2, 3, 26, 5], final: [28, 7, 8, 9, 27], eng: [11, 12, 13, 14], nor: [15, 16, 17, 18, 19], fra: [20, 21, 22, 23] };
-  // wp-25 is the owner's group photo (2026-10-29). wp-05, 27 and 28 are crops of DSC_2865 and
+  const order = ["ucl", "final", "eng", "nor", "fra", "final", "ucl", "eng", "nor", "fra", "final", "ucl", "eng", "nor", "fra", "final", "ucl", "eng", "nor", "fra", "final", "ucl", "nor", "final", "ucl"];
+  // wp-30 and wp-01 added last to fill the short final row (owner, 2026-11-28).
+  // wp-29 (DSC_7669) and wp-30 (DSC_8333) replace wp-05 and wp-10: owner asked for photos the
+  // site does not already use (2026-11-28). Both are new to the site; night not recorded.
+  const files: Record<string, number[]> = { ucl: [25, 2, 3, 26, 29, 1], final: [28, 7, 8, 9, 27, 30], eng: [11, 12, 13, 14], nor: [15, 16, 17, 18, 19], fra: [20, 21, 22, 23] };
+  // wp-25 is the owner's group photo (2026-10-29). wp-27 and 28 are crops of DSC_2865 and
   // DSC_2906, night not recorded, so their alt text names no match.
-  const swapped = [5, 14, 25, 26, 27, 28]; // wp-14 and wp-26: owner's DSC_7853 and an edited DSC_8650 (2026-10-29), night not recorded
+  const swapped = [14, 25, 26, 27, 28, 29, 30]; // wp-14 and wp-26: owner's DSC_7853 and an edited DSC_8650 (2026-10-29), night not recorded
   const highlights = order.map((key) => {
     const n = files[key].shift()!;
     const where = swapped.includes(n) ? "a" : `${night[key]}`;
@@ -56,15 +60,15 @@ export default function CommunityPage() {
           lines={["The", "community."]}
           photo={{ src: "/heroes/community-pitch.webp", alt: "Players shake hands on the pitch after a game", position: "center top" }}
         >
-          Watch parties, match days and the people who turn up. A Sunday Football League is planned for later; dates, venue and format are not set yet.
+          Watch parties, match days and the people who turn up. Sunday Socials are planned for later; dates, venue and format are not set yet.
         </PageHero>
       }
     >
-      <section id="sunday-league" data-tone="bone" data-chapter="Sunday League" aria-labelledby="league-heading" className="canvas-night scroll-mt-24">
-        <div className="frame grid gap-12 py-[clamp(4rem,12vh,8rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
+      <section id="sunday-league" data-tone="bone" data-chapter="Sunday Socials" aria-labelledby="league-heading" className="canvas-night scroll-mt-24">
+        <div className="frame grid gap-12 py-[clamp(2.5rem,7vh,4.5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
           <div className="@container min-w-0">
             <h2 id="league-heading" className="sr-only">
-              Sunday Football League
+              Sunday Socials
             </h2>
             <SundayLeagueMark />
           </div>
@@ -105,14 +109,14 @@ export default function CommunityPage() {
       {/* Highlights (plan, 2026-10-28): a no-text collage of the best event
           photos, shown at their own shape so no face is cut. Drawn from the
           event stories in content.js; the owner swaps in sharper picks. */}
-      <section data-tone="bone" data-chapter="Highlights" aria-labelledby="highlights-heading" className="py-[clamp(4rem,12vh,8rem)]">
+      <section data-tone="bone" data-chapter="Highlights" aria-labelledby="highlights-heading" className="py-[clamp(2.5rem,7vh,4.5rem)]">
         <div className="px-[clamp(1rem,2.5vw,3rem)]">
           <SplitReveal id="highlights-heading" lines={["Highlights"]} className="mb-10 font-display text-display-l leading-[0.88] font-bold uppercase" />
           {/* Justified rows (jury 2026-11-27): each photo grows by its own ratio,
               so every row is one height and ends flush; nothing is cropped. The
               ::after filler keeps a short last row at row height. The grid drifts
               as one (photo-frame), so the gaps between rows stay even. */}
-          <div className="photo-frame flex flex-wrap gap-3 [--row-h:clamp(140px,22vw,300px)] after:grow-[999] after:content-['']">
+          <div className="photo-frame flex flex-wrap gap-3 [--row-h:clamp(140px,22vw,300px)] after:grow-[999] after:content-[''] data-[flush]:after:hidden">
             {highlights.map((p) => (
               <img
                 key={p.src}
@@ -130,6 +134,7 @@ export default function CommunityPage() {
               />
             ))}
           </div>
+          <FlushRows />
         </div>
       </section>
       <NextPage current="/community" />

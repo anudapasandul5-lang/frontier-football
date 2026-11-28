@@ -13,6 +13,7 @@ export function SplitReveal({
   lineClassName = "",
   step = 55,
   smallStop = false,
+  stopGap = false,
 }: {
   as?: ElementType;
   lines: string[];
@@ -22,6 +23,8 @@ export function SplitReveal({
   step?: number;
   /* Draw a headline's closing full stop smaller than the letters. */
   smallStop?: boolean;
+  /* A small gap before the closing full stop; Akira sets it tight to the letter (owner, 2026-11-28). */
+  stopGap?: boolean;
 }) {
   let i = 0;
   return (
@@ -37,7 +40,9 @@ export function SplitReveal({
               <span className="split__w">
                 <span className="split__i" style={{ "--d": `${i++ * step}ms` } as CSSProperties}>
                   {smallStop && l === lines.length - 1 && w === words.length - 1 && word.endsWith(".") ? (
-                    <>{word.slice(0, -1)}<span className="text-[0.6em]">.</span></>
+                    <>{word.slice(0, -1)}<span className={`text-[0.6em] ${stopGap ? "ml-[0.2em]" : ""}`}>.</span></>
+                  ) : stopGap && l === lines.length - 1 && w === words.length - 1 && word.endsWith(".") ? (
+                    <>{word.slice(0, -1)}<span className="ml-[0.12em]">.</span></>
                   ) : word}
                 </span>
               </span>

@@ -51,10 +51,13 @@ export default function EventsPage() {
         /* Hall of Fame: a trophy wall, not a spreadsheet (owner, 2026-10-07:
            the castle-hall table read as tacky). One row per event, the
            champion in big yellow, the rest small and muted. Unknowns say so. */
-        <section data-tone="bone" id="hall-of-fame" data-chapter="Hall of Fame" aria-labelledby="results-heading" className="frame scroll-mt-24 pt-[clamp(3rem,10vh,6rem)] pb-[clamp(4rem,14vh,9rem)]">
-          <p aria-hidden="true" className="mb-4 flex gap-2 text-yellow">
+        /* Made the page's loudest block (owner, 2026-11-28): full-size heading,
+           bigger photos and champions, a yellow rule and a soft yellow glow. */
+        <section data-tone="bone" id="hall-of-fame" data-chapter="Hall of Fame" aria-labelledby="results-heading" className="relative isolate scroll-mt-24 border-t-4 border-yellow bg-[radial-gradient(ellipse_70%_55%_at_50%_0%,color-mix(in_oklab,var(--color-yellow)_14%,transparent),transparent)] pt-[clamp(3rem,9vh,6rem)] pb-[clamp(3rem,9vh,6rem)]">
+          <div className="frame">
+          <p aria-hidden="true" className="mb-5 flex gap-2.5 text-yellow">
             {[0, 1, 2].map((i) => (
-              <svg key={i} viewBox="0 0 24 24" className="size-5" fill="currentColor">
+              <svg key={i} viewBox="0 0 24 24" className="size-7" fill="currentColor">
                 <path d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7L12 17.3 5.8 21.1l1.6-7L2 9.3l7.1-.7z" />
               </svg>
             ))}
@@ -62,9 +65,9 @@ export default function EventsPage() {
           <SplitReveal
             id="results-heading"
             lines={["Hall of Fame"]}
-            className="mb-4 font-display text-[calc(clamp(3rem,min(9vw,15svh),7.5rem)*0.9)] leading-[0.88] font-bold uppercase"
+            className="mb-5 font-display text-[clamp(3rem,min(6.5vw,15svh),6.5rem)] leading-[0.88] font-bold uppercase"
           />
-          <p className="mb-[clamp(2rem,6vh,4rem)] max-w-[58ch] text-[calc(clamp(1.125rem,1rem+0.4vw,1.375rem)*0.9)] leading-relaxed">The winners of every Frontier event, and the stats behind them.</p>
+          <p className="mb-[clamp(1.5rem,4vh,2.5rem)] max-w-[58ch] text-[calc(clamp(1.125rem,1rem+0.4vw,1.375rem)*0.9)] leading-relaxed">The winners of every Frontier event, and the stats behind them.</p>
           <ol aria-labelledby="results-heading" className="border-t border-bone/25">
             {results.map((row, i) => {
               const meta = [row.venue, row.date, row.runnerUp ? `Runner-up ${row.runnerUp}` : null].filter(Boolean).join("  ·  ");
@@ -72,7 +75,7 @@ export default function EventsPage() {
                 <li
                   key={row.id}
                   data-reveal
-                  className="hof-row group relative grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-3 border-b border-bone/25 py-[clamp(1.25rem,3vh,1.75rem)] sm:grid-cols-[12rem_minmax(0,1fr)] md:grid-cols-[clamp(9rem,13vw,12rem)_minmax(0,1fr)_minmax(0,1fr)_7rem] md:items-center md:gap-x-8"
+                  className="hof-row group relative grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-3 border-b border-bone/25 py-[clamp(1.25rem,3vh,1.75rem)] sm:grid-cols-[12rem_minmax(0,1fr)] md:grid-cols-[clamp(12rem,22vw,19rem)_minmax(0,1fr)_minmax(0,1fr)_7rem] md:items-center md:gap-x-8"
                 >
                   {/* A yellow edge grows in on hover: the row lifting out of the wall. */}
                   <span aria-hidden="true" className="absolute inset-y-0 -left-[clamp(0.5rem,1.5vw,1.25rem)] w-1 origin-bottom scale-y-0 bg-yellow transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-y-100 max-md:hidden" />
@@ -81,7 +84,7 @@ export default function EventsPage() {
                       <img
                         src={row.photo}
                         srcSet={phoneSrcSet(row.photo)}
-                        sizes="(min-width: 768px) 12rem, 8rem"
+                        sizes="(min-width: 768px) 19rem, 100vw"
                         alt={row.photoAlt ?? `${row.name}`}
                         width={1200}
                         height={900}
@@ -101,13 +104,13 @@ export default function EventsPage() {
                   <div className="col-span-2 min-w-0 sm:col-span-1">
                     {/* The number sits over the name, not on the photo (jury 2026-11-27). */}
                     <span className="mb-2 inline-block bg-yellow px-1.5 py-0.5 font-display text-xs font-bold text-ink tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                    <h3 className="font-display text-[calc(clamp(1.125rem,1rem+1vw,1.875rem)*0.9)] leading-none uppercase">{row.name}</h3>
+                    <h3 className="font-display text-[calc(clamp(1.125rem,1rem+1vw,1.875rem)*0.77)] leading-none uppercase">{row.name}</h3>
                     {meta ? <p className="micro mt-2">{meta}</p> : null}
                   </div>
                   <div className="min-w-0 sm:col-start-2 md:col-start-3">
                     <p className="micro">Champion</p>
                     {row.champion ? (
-                      <p className="hof-champ mt-1 font-display text-[calc(clamp(1.5rem,1.1rem+2.4vw,3.5rem)*0.9)] leading-[0.9] font-bold text-yellow uppercase transition-transform duration-500 ease-[var(--ease-out)] group-hover:translate-x-1.5">
+                      <p className="hof-champ mt-1 font-display text-[calc(clamp(1.5rem,1.1rem+2.4vw,3.5rem)*0.72)] leading-[0.9] font-bold text-yellow uppercase transition-transform duration-500 ease-[var(--ease-out)] group-hover:translate-x-1.5">
                         {row.champion}
                       </p>
                     ) : (
@@ -134,6 +137,7 @@ export default function EventsPage() {
               );
             })}
           </ol>
+          </div>
         </section>
       ) : null}
 

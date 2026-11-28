@@ -46,18 +46,18 @@ export default function Collaborate() {
     >
       {/* Every figure is the owner's, dated. Absent while nothing is measured. */}
       {figures.length > 0 ? (
-        <section data-tone="bone" data-chapter="Reach" aria-labelledby="reach-heading" className="canvas-night relative overflow-hidden py-[clamp(4rem,12vh,8rem)]">
+        <section data-tone="bone" data-chapter="Reach" aria-labelledby="reach-heading" className="canvas-night relative overflow-hidden py-[clamp(2.5rem,7vh,4.5rem)]">
           <div className="frame relative">
             <SplitReveal
               id="reach-heading"
               lines={["Our audience"]}
-              className="mb-[clamp(2rem,6vh,4rem)] font-display text-display-l leading-[0.85] font-bold uppercase"
+              className="mb-[clamp(1.5rem,4vh,2.5rem)] font-display text-display-l leading-[0.85] font-bold uppercase"
             />
             <dl className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-3 xl:grid-cols-5">
               {figures.map((row) => (
                 <div key={row.label} className="flex flex-col gap-2 border-t border-bone/40 pt-4">
                   <dt className="micro">{row.label}</dt>
-                  <dd className="font-display text-[calc(clamp(2.75rem,min(7vw,9svh),6rem)*0.9)] leading-[0.85] font-bold text-yellow uppercase tabular-nums">
+                  <dd className="font-display text-[calc(clamp(2.75rem,min(7vw,9svh),6rem)*0.6)] leading-[0.85] font-bold text-yellow uppercase tabular-nums">
                     <CountUpFigure figure={row.figure} />
                   </dd>
                 </div>
@@ -73,17 +73,18 @@ export default function Collaborate() {
       ) : null}
 
       {offer.length > 0 ? (
-        <section data-tone="bone" data-chapter="What a partner gets" aria-labelledby="offer-heading" className="frame py-[clamp(4rem,12vh,8rem)]">
+        <section data-tone="bone" data-chapter="What a partner gets" aria-labelledby="offer-heading" className="frame py-[clamp(2.5rem,7vh,4.5rem)]">
           <SplitReveal
             id="offer-heading"
             lines={["What a partner gets"]}
             className="mb-10 font-display text-display-l leading-[0.88] font-bold uppercase"
           />
           {/* Zigzag (owner reference, 2026-10-07): card 1 text left and photo
-              right, then alternating. On a phone the photo always sits on top. */}
+              right, then alternating. On a phone the photo always sits on top. The
+              words line up with the top of the photo (owner, 2026-11-28). */}
           <ol className="border-t-2 border-current">
             {offer.map((row, i) => (
-              <li key={row.title} className="grid items-start gap-6 md:items-center border-b border-current/20 py-[clamp(2rem,6vh,3.5rem)] md:grid-cols-2 md:gap-[clamp(2rem,5vw,5rem)]">
+              <li key={row.title} className="grid items-start gap-6 border-b border-current/20 py-[clamp(2rem,6vh,3.5rem)] md:grid-cols-2 md:gap-[clamp(2rem,5vw,5rem)]">
                 {row.photo ? (
                   <img
                     src={row.photo}
@@ -121,7 +122,7 @@ export default function Collaborate() {
                     alt={p.name ?? ""}
                     loading="lazy"
                     decoding="async"
-                    className="size-full object-cover"
+                    className="size-full object-contain"
                   />
                 ) : (
                   <span className={type}>{p.name?.replace(/^@/, "")}</span>
@@ -147,7 +148,7 @@ export default function Collaborate() {
           uses. The card keeps its own sr-only heading; the big line is display. */}
       {/* id="talk": the hero button lands here, with the headline at the top
           (no scroll margin: the band's own padding clears the crest). */}
-      <div id="talk" data-tone="ink" data-chapter="Talk to us" className="overflow-x-clip bg-yellow py-[clamp(4rem,12vh,8rem)] text-ink">
+      <div id="talk" data-tone="ink" data-chapter="Talk to us" className="overflow-x-clip bg-yellow py-[clamp(2.5rem,7vh,4.5rem)] text-ink">
         <div className="frame grid items-center gap-[clamp(3rem,6vw,5rem)] md:grid-cols-2">
           <div>
             <p aria-hidden="true" className="font-display text-display-xl leading-[0.82] font-bold uppercase">

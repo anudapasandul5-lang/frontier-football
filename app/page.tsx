@@ -14,6 +14,7 @@ import { Interactions } from "@/components/motion/Interactions";
 import { Intro } from "@/components/motion/Intro";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Footer } from "@/components/primitives/Footer";
+import { Nav } from "@/components/primitives/Nav";
 
 // Sections follow the menu order (owner, 2026-09-23): Home, Who We Are, Events,
 // Gallery, Community, Collaborate, Contact. Events renders nothing while content.js has none.
@@ -22,9 +23,11 @@ export default function Home() {
     <>
       <Intro />
       <SmoothScroll />
+      {/* Outside HeroHandoff: its scroll pin transforms the stack, which would trap a fixed header inside it. */}
+      <Nav crestPriority floating />
       <main>
         {/* Home, handing off to Who We Are through the ball (owner pick, 2026-11-28) */}
-        <HeroHandoff>
+        <HeroHandoff variant="tuned">
           <Hero />
           {/* Who We Are, with the Sunday League line (merged 2026-11-27) */}
           <WhoWeAre />

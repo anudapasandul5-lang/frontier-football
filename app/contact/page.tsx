@@ -51,17 +51,17 @@ export default function Contact() {
             </>
           }
         >
-          Email or WhatsApp us below. Want to play? The{" "}
+          Email or WhatsApp us below. Want to play?{" "}
           <a href="/community#sunday-league" className="underline underline-offset-4">
-            Sunday League is planned
+            Sunday Socials are planned
           </a>
-          ; message us to hear when it opens. Brands, head to{" "}
+          ; message us to hear when they open. Brands, head to{" "}
           <a href="/collaborate" className="underline underline-offset-4">Collaborate</a>.
         </PageHero>
       }
     >
       <section data-tone="ink" data-chapter="Details" aria-labelledby="details-heading" className="bg-yellow text-ink">
-        <div className="frame grid gap-[clamp(2rem,6vh,4rem)] pt-[clamp(4rem,12vh,8rem)] pb-[clamp(2.5rem,6vh,4rem)]">
+        <div className="frame grid gap-[clamp(2rem,6vh,4rem)] pt-[clamp(2.5rem,7vh,4.5rem)] pb-[clamp(1.75rem,4vh,2.75rem)]">
           <SplitReveal
             id="details-heading"
             lines={["Say hello."]}

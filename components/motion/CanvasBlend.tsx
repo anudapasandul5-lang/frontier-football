@@ -37,8 +37,8 @@ export function CanvasBlend() {
         gsap.fromTo(el, { color: from.fg }, { color: to.fg, ease: "none", immediateRender: false, scrollTrigger });
         // Layers marked data-blend-fade in the section above fade out as this one arrives.
         const fading = canvases[i].querySelectorAll("[data-blend-fade]");
-        // Done before this section's top enters the screen, where the layer's cut would show.
-        if (fading.length) gsap.fromTo(fading, { opacity: 1 }, { opacity: 0, ease: "none", immediateRender: false, scrollTrigger: { trigger: el, start: "top bottom+=50%", end: "top bottom", scrub: true } });
+        // Court stays until the next section shows, then fades fast (owner, 2026-11-28: the long early fade left a black gap).
+        if (fading.length) gsap.fromTo(fading, { opacity: 1 }, { opacity: 0, ease: "none", immediateRender: false, scrollTrigger: { trigger: el, start: "top bottom", end: "top 80%", scrub: true } });
       });
 
       return () => {

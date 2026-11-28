@@ -164,6 +164,11 @@
     800,
     1200
   ],
+  "/home/who-we-are-night-enhanced.webp": [
+    800,
+    1200,
+    1499
+  ],
   "/home/who-we-are-night.webp": [
     800,
     1200,
@@ -687,5 +692,15 @@
     800,
     1200,
     1280
+  ],
+  "/community/wp-29.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/wp-30.webp": [
+    800,
+    1200,
+    1600
   ]
 }

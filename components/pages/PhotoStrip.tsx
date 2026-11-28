@@ -13,7 +13,7 @@ export type StripPhoto = { src: string; alt: string };
    each photo as wide as its real shape needs, all the same height. */
 export function PhotoStrip({ photos }: { photos: StripPhoto[] }) {
   return (
-    <section aria-label="Photographs" className="frame py-[clamp(3rem,10vh,6rem)]">
+    <section aria-label="Photographs" className="frame py-[clamp(2rem,6vh,3.5rem)]">
       {/* Phone: one wide photo over two, so none shrinks to a thumbnail. */}
       <div className="flex flex-wrap gap-2 sm:flex-nowrap sm:gap-4">
         {photos.map((p, i) => {

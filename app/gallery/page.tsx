@@ -40,7 +40,7 @@ function ReelRow({ frames, drift, lead = false }: { frames: ReelFrame[]; drift: 
               decoding="async"
               fetchPriority={first ? "high" : "auto"}
               loading={copy ? "lazy" : undefined}
-              className="h-[clamp(100px,19svh,225px)] w-auto object-cover"
+              className="h-[clamp(100px,19svh,225px)] w-auto"
             />
           );
           const key = `${copy}-${f.src}`;
@@ -90,7 +90,7 @@ function Reel() {
           id="page-heading"
           lines={["Gallery"]}
           lineClassName="last:text-yellow"
-          className="-ml-[0.045em] font-display text-[min(clamp(3.375rem,18vw,15rem),24svh)] leading-[0.84] font-bold uppercase"
+          className="-ml-[0.045em] font-display text-[calc(min(clamp(3.375rem,18vw,15rem),24svh)*0.86)] leading-[0.84] font-bold uppercase"
         />
         <p className="mt-6 ml-[calc(clamp(1rem,6.5vw,5rem)-clamp(1rem,2.5vw,3rem))] max-w-[46ch] text-lead leading-[1.45] text-bone/90 lg:translate-y-[4px] [text-shadow:0_1px_10px_rgb(0_0_0/0.75)]">
           {/* Facts from content.js: SZN 1-6, Ground Zero, Division 0, the watch
@@ -157,9 +157,9 @@ function AlbumCards({ albums }: { albums: StoryAlbum[] }) {
               className={`photo-frame group relative flex aspect-[4/5] flex-col justify-end overflow-hidden ${pic ? "text-bone" : "bg-yellow text-ink"}`}
             >
               {cover ? (
-                <Cover album={album} className="absolute inset-0 size-full object-cover object-[center_30%] transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]" />
+                <Cover album={album} className="absolute inset-0 size-full object-cover object-[50%_30%] bg-night transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]" />
               ) : pic ? (
-                <img src={pic} srcSet={phoneSrcSet(pic)} sizes="(min-width: 768px) 33vw, 100vw" alt={album.photoAlt ?? ""} width={720} height={900} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]" />
+                <img src={pic} srcSet={phoneSrcSet(pic)} sizes="(min-width: 768px) 33vw, 100vw" alt={album.photoAlt ?? ""} width={720} height={900} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover object-[50%_30%] bg-night transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]" />
               ) : null}
               {pic ? <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-night/90 via-night/15 via-40% to-transparent to-60%" /> : null}
               <div className="relative flex flex-col gap-3 p-5 sm:p-6">
@@ -191,7 +191,8 @@ function WatchGrid({ albums }: { albums: StoryAlbum[] }) {
       {albums.map((album, i) => (
         <li key={album.id} className={i < 2 ? "min-[700px]:col-span-3" : "min-[700px]:col-span-2"}>
           <Link href={`/albums/${album.id}`} className={`photo-frame group relative block overflow-hidden text-bone ${i < 2 ? "h-[clamp(320px,62svh,620px)]" : "h-[clamp(300px,48svh,480px)]"}`}>
-            {album.photo ? <Cover album={album} className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]" /> : null}
+            {/* Full-bleed cover, top-weighted so heads stay in (owner, 2026-11-28: match the old Vercel cards). */}
+            {album.photo ? <Cover album={album} className="absolute inset-0 size-full object-cover object-[50%_30%] bg-night transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]" /> : null}
             <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-night/90 via-night/20 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-5 sm:p-6">
               <h3 className="max-w-[16ch] font-display text-display-m leading-[0.9] font-bold uppercase [text-wrap:balance]">{album.title}</h3>
@@ -210,7 +211,7 @@ function WatchGrid({ albums }: { albums: StoryAlbum[] }) {
 function ChapterBlock({ chapter }: { chapter: Chapter }) {
   return (
     <section id={chapter.id} data-tone="bone" data-chapter={chapter.label} aria-labelledby={`${chapter.id}-heading`} className="canvas-night scroll-mt-4 pb-2 sm:pb-3">
-      <header className={`frame flex flex-wrap items-end justify-between gap-x-8 gap-y-2 pb-8 ${chapter.id === "origins" ? "pt-[clamp(1.5rem,5vh,3rem)]" : "pt-[clamp(4rem,14vh,8rem)]"}`}>
+      <header className={`frame flex flex-wrap items-end justify-between gap-x-8 gap-y-2 pb-8 ${chapter.id === "origins" ? "pt-[clamp(1.5rem,5vh,3rem)]" : "pt-[clamp(2.5rem,8vh,4.5rem)]"}`}>
         <h2 id={`${chapter.id}-heading`} className="font-display text-display-l leading-[0.9] font-bold uppercase">
           {chapter.label}
         </h2>

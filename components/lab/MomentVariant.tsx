@@ -41,8 +41,8 @@ function Letters({ text }: { text: string }) {
   ));
 }
 
-const label = "font-display text-[calc(clamp(1.1rem,2.4vw,2.25rem)*0.9)] leading-none font-bold tracking-[0.04em] text-yellow uppercase";
-const head = "font-serif text-[calc(clamp(2.6rem,7vw,6.5rem)*0.9)] leading-[0.92] text-bone uppercase";
+const label = "font-display text-[calc(clamp(1.1rem,2.4vw,2.25rem)*0.77)] leading-none font-bold tracking-[0.04em] text-yellow uppercase";
+const head = "font-serif text-[calc(clamp(2.6rem,7vw,6.5rem)*0.7)] leading-[0.92] text-bone uppercase";
 
 // Variant 18's ball: a pentagon patch so the roll reads.
 const ballSvg = (
@@ -158,8 +158,8 @@ function Stage({ v }: { v: number }) {
           <span className="absolute inset-0 bg-ink/45" />
           <p className={`v-last pointer-events-none absolute inset-0 z-20 grid place-content-center text-center ${head} text-yellow`}>The platform was.</p>
           <div className="v-wipe absolute inset-0 z-30 grid place-content-center bg-yellow px-4 text-center" style={{ clipPath: "inset(0 100% 0 0)" }}>
-            <p className="mb-5 font-display text-[calc(clamp(1.1rem,2.4vw,2.25rem)*0.9)] leading-none font-bold tracking-[0.04em] text-ink uppercase">Built by football. Powered by community.</p>
-            <p className="font-serif text-[calc(clamp(2.6rem,7vw,6.5rem)*0.9)] leading-[0.92] text-ink uppercase">Talent was never missing.</p>
+            <p className="mb-5 font-display text-[calc(clamp(1.1rem,2.4vw,2.25rem)*0.77)] leading-none font-bold tracking-[0.04em] text-ink uppercase">Built by football. Powered by community.</p>
+            <p className="font-serif text-[calc(clamp(2.6rem,7vw,6.5rem)*0.7)] leading-[0.92] text-ink uppercase">Talent was never missing.</p>
           </div>
         </>
       );
@@ -213,7 +213,7 @@ function Stage({ v }: { v: number }) {
           <span className="absolute inset-0 bg-ink/55" />
           <div className="pointer-events-none absolute inset-0 z-30 grid place-content-center px-4 text-center">
             <p className={`v-label mb-6 ${label}`}>Built by football. Powered by community.</p>
-            <h2 aria-label="Talent was never missing." className="grid justify-center gap-[0.12em] font-display text-[clamp(1.4rem,4.2vw,4.25rem)] leading-none font-bold text-bone uppercase">
+            <h2 aria-label="Talent was never missing." className="grid justify-center gap-[0.12em] font-display text-[calc(clamp(1.4rem,4.2vw,4.25rem)*0.86)] leading-none font-bold text-bone uppercase">
               {["Talent was", "never missing."].map((row) => (
                 <span key={row} aria-hidden="true" className="flex justify-center gap-[0.08em]">
                   {row.split("").map((c, i) => (
@@ -311,7 +311,7 @@ function Stage({ v }: { v: number }) {
           <div className="absolute inset-0 grid place-items-center [perspective:1400px]">
             <div className="v-card3d relative w-[min(44vw,600px)] [transform-style:preserve-3d] max-md:w-[78vw]" style={{ aspectRatio: `${statementPhoto.w} / ${statementPhoto.h}` }}>
               <div className="absolute inset-0 grid place-content-center gap-4 rounded-[var(--radius-photo)] bg-yellow p-6 text-center [backface-visibility:hidden]">
-                <p className="font-display text-[clamp(0.65rem,1vw,0.95rem)] font-bold tracking-[0.08em] text-ink uppercase">Built by football. Powered by community.</p>
+                <p className="font-display text-[calc(clamp(0.65rem,1vw,0.95rem)*0.86)] font-bold tracking-[0.08em] text-ink uppercase">Built by football. Powered by community.</p>
                 <h2 className="font-serif text-[clamp(1.6rem,3.2vw,3.2rem)] leading-[0.92] text-ink uppercase">Talent was never missing.</h2>
               </div>
               <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)]">

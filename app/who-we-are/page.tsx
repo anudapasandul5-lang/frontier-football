@@ -59,7 +59,7 @@ export default function WhoWeAre() {
       />
 
       {/* Signed-off story copy, on the page's bone background. */}
-      <section data-tone="bone" data-chapter="Our story" aria-labelledby="who-heading" className="canvas-bone relative isolate overflow-clip pt-[clamp(1rem,3vh,2rem)] pb-[clamp(3rem,8vh,5rem)]">
+      <section data-tone="bone" data-chapter="Our story" aria-labelledby="who-heading" className="canvas-bone relative isolate overflow-clip pt-[clamp(1rem,3vh,2rem)] pb-[clamp(2rem,5vh,3rem)]">
         <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-[5] h-[15%] bg-[linear-gradient(var(--canvas),transparent)]" />
         <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 -z-[5] h-[25%] bg-[linear-gradient(transparent,var(--canvas))]" />
         {/* Label, headline, intro and quote share the pitch's centre line, so
@@ -71,20 +71,20 @@ export default function WhoWeAre() {
           <div className="text-center">
             <SplitReveal id="who-heading" lines={["Our story"]} className="font-display text-display-l leading-[0.85] font-bold uppercase" />
             <p className="story-fade mx-auto mt-8 max-w-[46ch] text-balance text-lead leading-relaxed">
-              Frontier Football is a platform for Sri Lanka’s football community. We spotlight talent and bring together everyone who loves the game.
+              Frontier Football is a platform for Sri&nbsp;Lanka’s football community. We spotlight talent and bring together everyone who loves the game.
             </p>
           </div>
           <blockquote className="story-quote relative mx-auto my-[clamp(1.5rem,5vh,3rem)] w-fit py-[clamp(1.5rem,4vh,2.5rem)]">
             <PitchLines />
-            <span aria-hidden="true" className="story-mark pointer-events-none absolute -top-[0.38em] left-0 font-serif text-[calc(clamp(6rem,14vw,12rem)*0.9)] leading-none text-yellow select-none">
+            <span aria-hidden="true" className="story-mark pointer-events-none absolute -top-[0.38em] left-0 font-serif text-[calc(clamp(6rem,14vw,12rem)*0.7)] leading-none text-yellow select-none">
               &ldquo;
             </span>
             {/* The closing mark mirrors the opening one: same size, at the
                 bottom right, so the pair bookends the line. */}
-            <span aria-hidden="true" className="story-mark pointer-events-none absolute -right-[0.42em] -bottom-[0.62em] font-serif text-[calc(clamp(6rem,14vw,12rem)*0.9)] leading-none text-yellow select-none">
+            <span aria-hidden="true" className="story-mark pointer-events-none absolute -right-[0.42em] -bottom-[0.62em] font-serif text-[calc(clamp(6rem,14vw,12rem)*0.7)] leading-none text-yellow select-none">
               &rdquo;
             </span>
-            <p className="relative font-serif text-[calc(clamp(2.5rem,7vw,6.5rem)*0.9)] leading-[0.98] text-bone">
+            <p className="relative font-serif text-[calc(clamp(2.5rem,7vw,6.5rem)*0.7)] leading-[0.98] text-bone">
               <span className="story-line block">Talent was never missing.</span>{" "}
               <em className="story-line block italic md:pl-[2em]">The platform was.</em>
             </p>
@@ -111,7 +111,7 @@ export default function WhoWeAre() {
         </div>
       </section>
 
-      <section data-tone="bone" data-chapter="The run so far" aria-labelledby="run-heading" className="overflow-x-clip py-[clamp(4rem,12vh,8rem)]">
+      <section data-tone="bone" data-chapter="The run so far" aria-labelledby="run-heading" className="overflow-x-clip py-[clamp(2.5rem,7vh,4.5rem)]">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-12">
           <SplitReveal id="run-heading" lines={["The run so far"]} className="scroll-mt-24 font-display text-display-l leading-[0.86] font-bold uppercase" />
           <Scrapbook data={data} />

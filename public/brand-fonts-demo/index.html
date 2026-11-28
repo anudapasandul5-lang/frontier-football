@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontier Football: brand fonts demo</title>
+<meta name="robots" content="noindex">
+<style>
+  /* Demo only. Akira Expanded here is the free personal-use demo font, not licensed for commercial use. */
+  @font-face { font-family: "Akira Expanded"; src: url("akira-expanded-demo.otf") format("opentype"); font-display: swap; }
+  @font-face { font-family: "Inter"; src: url("inter-vf.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+  :root { --yellow:#FFEA00; --black:#171717; --orange:#FF3D00; --red:#E60046; --blue:#172BFF; --white:#fff; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--black); color: var(--white); font: 400 16px/1.5 "Inter", Arial, sans-serif; }
+  .akira { font-family: "Akira Expanded", "Inter", sans-serif; text-transform: uppercase; font-weight: 400; }
+  .label { font: 600 11px/16px "Inter", sans-serif; text-transform: uppercase; letter-spacing: .12em; }
+  .subhead { font: 700 16px/22px "Inter", sans-serif; text-transform: uppercase; letter-spacing: .06em; }
+  section { padding: clamp(32px, 6vw, 80px) clamp(20px, 6vw, 96px); }
+  .tag { color: var(--yellow); margin-bottom: 24px; }
+  .hero { min-height: 90svh; display: flex; flex-direction: column; justify-content: center; }
+  .hero h1 { font-size: clamp(2.2rem, 8.5vw, 8rem); line-height: 1; color: var(--yellow); }
+  .hero p { max-width: 36rem; margin-top: 28px; }
+  .btn { display: inline-block; align-self: flex-start; margin-top: 32px; padding: 16px 28px; background: var(--yellow); color: var(--black); text-decoration: none; }
+  .row { display: grid; grid-template-columns: 180px 1fr; gap: 12px 32px; align-items: baseline; padding: 24px 0; border-top: 1px solid #333; }
+  .row .label { color: #999; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
+  .stat .akira { font-size: clamp(2rem, 5vw, 3.5rem); color: var(--yellow); line-height: 1; }
+  .stat .label { margin-top: 8px; color: #bbb; }
+  .panel { background: var(--yellow); color: var(--black); }
+  .panel h2 { font-size: clamp(1.5rem, 4.5vw, 3.5rem); line-height: 1.05; }
+  .weights p { font-size: 1.5rem; margin: 6px 0; }
+  .dont { color: #999; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="label tag">Brand fonts demo · Akira Expanded + Inter</div>
+  <h1 class="akira">Four players.<br>One unit.</h1>
+  <p>Every movement creates an opportunity. Every player contributes to the bigger picture.</p>
+  <a class="btn subhead" href="#hierarchy">See the hierarchy</a>
+</section>
+
+<section id="hierarchy">
+  <div class="label tag">Hierarchy from the brand kit, page 10</div>
+  <div class="row"><span class="label">Display · Akira 64/64</span><span class="akira" style="font-size:64px;line-height:1">Four players</span></div>
+  <div class="row"><span class="label">Headline · Akira 36/40</span><span class="akira" style="font-size:36px;line-height:40px">One collective force</span></div>
+  <div class="row"><span class="label">Title · Akira 20/24</span><span class="akira" style="font-size:20px;line-height:24px">Matchday at the Frontier</span></div>
+  <div class="row"><span class="label">Subhead · Inter Bold 16/22</span><span class="subhead">Kick off 7:30 PM</span></div>
+  <div class="row"><span class="label">Body · Inter Regular 16/24</span><span>Every movement creates an opportunity. Every player contributes to the bigger picture.</span></div>
+  <div class="row"><span class="label">Label · Inter SemiBold 11/16</span><span class="label">Venue name · 4×4 futsal</span></div>
+</section>
+
+<section>
+  <div class="label tag">Numerals and scores: Akira in yellow</div>
+  <div class="stats">
+    <div class="stat"><div class="akira">3.4M+</div><div class="label">Reach</div></div>
+    <div class="stat"><div class="akira">4 – 2</div><div class="label">Final score</div></div>
+    <div class="stat"><div class="akira">120+</div><div class="label">Players</div></div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="label" style="margin-bottom:24px">Base colour on the accent</div>
+  <h2 class="akira">Play at the frontier</h2>
+  <p style="max-width:34rem;margin-top:20px">Inter keeps the small text clear while Akira carries the short, loud lines.</p>
+</section>
+
+<section class="weights">
+  <div class="label tag">Inter weights</div>
+  <p style="font-weight:400">Frontier Football · Regular 400</p>
+  <p style="font-weight:500">Frontier Football · Medium 500</p>
+  <p style="font-weight:600">Frontier Football · SemiBold 600</p>
+  <p style="font-weight:700">Frontier Football · Bold 700</p>
+  <p class="dont" style="margin-top:40px">Rules: Akira in caps only, about 4 words or fewer. Never for paragraphs or small text.</p>
+</section>
+</body>
+</html>

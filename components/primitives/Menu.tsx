@@ -88,7 +88,7 @@ export function Menu({ instagram }: { instagram: { url: string; handle: string }
                   href={link.href}
                   aria-current={path === link.href ? "page" : undefined}
                   onClick={() => dialog.current?.close()}
-                  className="block w-max font-display text-[calc(clamp(2.5rem,13vw,4rem)*0.9)] leading-[1] font-bold uppercase transition-colors duration-150 hover:text-yellow aria-[current=page]:text-yellow md:text-[min(8.5vw,10.5vh)] md:leading-[0.92]"
+                  className="block w-max font-display text-[calc(clamp(2.5rem,13vw,4rem)*0.6)] leading-[1] font-bold uppercase transition-colors duration-150 hover:text-yellow aria-[current=page]:text-yellow md:text-[calc(min(8.5vw,10.5vh)*0.86)] md:leading-[0.92]"
                 >
                   {link.label}
                 </a>

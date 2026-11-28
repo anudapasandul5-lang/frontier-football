@@ -12,7 +12,7 @@ export function PastActivities() {
   const past = activities(raw);
   if (past.length === 0) return null;
   return (
-    <section data-tone="bone" data-chapter="What we've run" aria-labelledby="past-heading" className="frame py-[clamp(4rem,12vh,8rem)]">
+    <section data-tone="bone" data-chapter="What we've run" aria-labelledby="past-heading" className="frame py-[clamp(2.5rem,7vh,4.5rem)]">
       <SplitReveal
         id="past-heading"
         lines={["What we’ve run"]}

@@ -1,6 +1,5 @@
 import raw from "@/content.js";
 import { parseContent, partners } from "@/lib/content-data";
-import { ChapterLabel } from "@/components/primitives/ChapterLabel";
 import { Marquee } from "@/components/primitives/Marquee";
 import { TickRule } from "@/components/primitives/TickRule";
 
@@ -25,21 +24,24 @@ export function Partners() {
   if (names.length === 0) return null;
 
   return (
-    <section aria-labelledby="partners-heading" data-tone="bone" data-chapter="Collaborate" className="canvas-bone flex flex-col gap-[clamp(2rem,6vh,4rem)] py-[clamp(3rem,9vh,6rem)]">
+    <section aria-labelledby="partners-heading" data-tone="bone" data-chapter="Collaborate" className="canvas-bone flex flex-col gap-[clamp(2rem,6vh,4rem)] py-[clamp(2rem,5vh,3.5rem)]">
       <div className="px-[clamp(1rem,2.5vw,3rem)]">
         <TickRule />
-        <div className="mt-[clamp(2rem,7vh,4rem)]">
-          <ChapterLabel n="04">Partners</ChapterLabel>
+        {/* Same title scale as Milestones and Events (cohesion pass, 2026-11-27).
+            The button sits beside the title on desktop so it no longer floats alone under the Pause control (2026-11-28). */}
+        <div className="mt-[clamp(1.5rem,4vh,2.5rem)] flex flex-wrap items-end justify-between gap-6">
+          <h2 id="partners-heading" className="font-display text-display-l leading-[0.86] font-bold uppercase">
+            Partners
+          </h2>
+          <a href="/collaborate" className="btn inline-flex min-h-12 items-center border-2 border-bone px-6 font-display text-button font-bold uppercase hover:bg-bone hover:text-ink max-md:hidden">
+            Partner with us
+          </a>
         </div>
-        {/* Same title scale as Milestones and Events (cohesion pass, 2026-11-27). */}
-        <h2 id="partners-heading" className="mt-4 font-display text-display-l leading-[0.86] font-bold uppercase">
-          Partners
-        </h2>
       </div>
       <Marquee label="Frontier partners" seconds={45}>
         {names.map((p) => {
           const mark = p.logo ? (
-            <img src={p.logo} alt={p.brand ?? p.name ?? ""} loading="lazy" decoding="async" className="size-full object-cover" />
+            <img src={p.logo} alt={p.brand ?? p.name ?? ""} loading="lazy" decoding="async" className="size-full object-contain" />
           ) : (
             <span className={type}>{p.brand ?? p.name?.replace(/^@/, "")}</span>
           );
@@ -57,7 +59,7 @@ export function Partners() {
           );
         })}
       </Marquee>
-      <div className="px-[clamp(1rem,2.5vw,3rem)]">
+      <div className="px-[clamp(1rem,2.5vw,3rem)] md:hidden">
         <a href="/collaborate" className="btn inline-flex min-h-12 items-center border-2 border-bone px-6 font-display text-button font-bold uppercase hover:bg-bone hover:text-ink">
           Partner with us
         </a>

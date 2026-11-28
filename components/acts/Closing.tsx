@@ -1,6 +1,5 @@
 import { Roll } from "@/components/primitives/Roll";
 import { SplitReveal } from "@/components/primitives/SplitReveal";
-import { phoneSrcSet } from "@/lib/phone-image";
 
 /* Act 9. The home page ends on a choice: the Sunday League line (moved here
    from Who We Are by the owner, 2026-11-27) and a way to get in touch. The
@@ -17,14 +16,16 @@ export function Closing() {
       aria-labelledby="closing-heading"
       data-tone="bone"
       data-chapter="Next"
-      className="canvas-ink border-t border-bone/15 px-[clamp(1rem,2.5vw,3rem)] py-[clamp(2.5rem,8vh,5rem)]"
+      className="canvas-ink border-t border-bone/15 px-[clamp(1rem,2.5vw,3rem)] py-[clamp(1.75rem,5vh,3rem)]"
     >
+      {/* Copy sits in the middle of the photo's height again (owner, 2026-11-28: "move it how it was before"). */}
       <div className="grid items-center gap-[clamp(1.5rem,4vw,4rem)] md:grid-cols-12">
-        <figure className="relative md:col-span-7">
+        {/* Gentler drift here (owner, 2026-11-28: "parallax too much here"). */}
+        <figure className="relative [--drift:0.75rem] md:col-span-7">
           <img
+            // No smaller copies (owner, 2026-11-28): the original is only 1280px, so the
+            // 1200px copy looked soft. Every screen gets the full file, encoded at q95.
             src={TEAM.src}
-            srcSet={phoneSrcSet(TEAM.src)}
-            sizes="(max-width: 767px) 100vw, 58vw"
             alt="Six smiling players in matching black and gold kits, with their goalkeeper in teal, line up on the pitch"
             width={TEAM.w}
             height={TEAM.h}
@@ -35,8 +36,8 @@ export function Closing() {
           <figcaption className="absolute top-0 right-0 z-10 bg-ink px-3 py-1.5 text-xs text-bone">Photo: ThePapare</figcaption>
         </figure>
         <div className="flex flex-col items-start gap-[clamp(1.5rem,4vh,2.5rem)] md:col-span-5">
-          <SplitReveal id="closing-heading" lines={["Sunday", "League."]} step={80} className="community-mark font-display leading-[0.8] font-bold uppercase" />
-          <p className="max-w-[34ch] text-lead leading-snug">A Sunday Football League is planned for later. Teams and solo players can message us now to hear first when it opens.</p>
+          <SplitReveal id="closing-heading" lines={["Sunday", "Socials."]} step={80} className="community-mark font-display leading-[0.8] font-bold uppercase" />
+          <p className="max-w-[34ch] text-lead leading-snug">Sunday Socials are planned for later. Teams and solo players can message us now to hear first when they open.</p>
           <div className="flex flex-wrap items-center gap-3">
             <a href="/community#sunday-league" className={`${button} bg-yellow text-ink hover:bg-bone`}>
               <Roll>Play with us</Roll>

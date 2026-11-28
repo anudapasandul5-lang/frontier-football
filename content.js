@@ -71,7 +71,7 @@ export default {
       { src: "/pages/story-division-0-2.webp", alt: "Friends sit together on sofas, one holding a controller, at Pixels N Pints" },
     ] },
   ],
-  aboutIntro: "Frontier Football started in Colombo in 2024 with one night on turf and a simple dream: Sri Lankan football deserves the biggest stage. Two years in, it is a large, growing community.",
+  aboutIntro: "Frontier Football started in Colombo in 2024 with one night on turf and a simple dream: Sri\u00a0Lankan football deserves the biggest stage. Two years in, it is a large, growing community.",
 
   // Every season of the 4x4 Series, newest first.
   seasons: [
@@ -682,7 +682,7 @@ export default {
   partners: [
     { name: "@main.sportsbar", brand: "Main Sports Bar", logo: "/partners/tiles/main-sports-bar.webp", url: "TODO" },
     { name: "@address.lk", brand: "Address", logo: "/partners/tiles/address.webp", url: "TODO" },
-    { name: "@iodexsrilanka", brand: "Iodex Sri Lanka", logo: "/partners/tiles/iodex.webp", url: "TODO" },
+    { name: "@iodexsrilanka", brand: "Iodex Sri\u00a0Lanka", logo: "/partners/tiles/iodex.webp", url: "TODO" },
     { name: "@nutrimax.iso", brand: "Nutrimax", logo: "/partners/tiles/nutrimax.webp", url: "TODO" },
     { name: "Sofascore", logo: "/partners/tiles/sofascore.svg", url: "TODO" },
     { name: "@shirtshack.lk", brand: "Shirt Shack", logo: "/partners/tiles/shirt-shack.webp", url: "TODO" },
@@ -779,8 +779,8 @@ export default {
       { label: "Entry", value: "TODO" },
     ],
     // Enquiries, not registrations (the league is not open yet).
-    teamMessage: "Hi Frontier, I'd like to hear when the Sunday Football League opens. I have a team.",
-    freeAgentMessage: "Hi Frontier, I'd like to hear when the Sunday Football League opens. I'm a solo player looking for a team.",
+    teamMessage: "Hi Frontier, I'd like to hear when Sunday Socials open. I have a team.",
+    freeAgentMessage: "Hi Frontier, I'd like to hear when Sunday Socials open. I'm a solo player looking for a team.",
   },
 
   links: [
