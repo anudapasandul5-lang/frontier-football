@@ -43,7 +43,7 @@
 
 export default {
   // Signed-off website copy containing event facts (owner, 2026-10-07).
-  milestones: "It started with Ground Zero, one night on turf in Colombo. Then came Turf Wars, the 4 x 4 Series, watch parties and Division 0, our FC 26 tournament. Every one added another chapter. The numbers below show how far it has come.",
+  milestones: "It started with Ground Zero. Then came Turf Wars, the 4 x 4 Series, watch parties and Division 0, our FC 26 tournament. Every one added another chapter. The numbers below show how far it has come.",
   // Each story's collage on the Community page. Photos must be landscape.
   communityStories: [
     { name: "Ground Zero", body: "It all began here. One night on turf in Colombo, in 2024. Players came with something to prove, the crowd came to see it, and nobody who was there forgot it. Every Frontier night since traces back to this one.",

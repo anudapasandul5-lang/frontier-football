@@ -728,7 +728,7 @@
    page results rows (.hof-row, owner 2026-11-28: "the photos should stay still"). A frame can set --drift for a gentler float.
    */
 @supports (animation-timeline: view()) {
-  :root[data-motion="on"] main :is(figure, .photo-frame, .wipe):has(img):not(.inset-0, .moment-stage *, .scrapbook-reveal *, main:has(> [data-chapter="Gallery"]) *, #competitions *, .hof-row *),
+  :root[data-motion="on"] main :is(figure, .photo-frame, .wipe):has(img):not(.inset-0, .moment-stage *, .scrapbook-reveal *, main:has(> [data-chapter="Gallery"]) *, #competitions *, .hof-row *, main[data-still] > :not(#hero, #numbers) *),
   :root[data-motion="on"] main img.photo-depth {
     animation: photo-drift linear both;
     animation-timeline: view();

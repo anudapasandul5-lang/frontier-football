@@ -19,7 +19,8 @@ export function MotionGate() {
       disconnect?.();
       if (query.matches) {
         document.documentElement.dataset.motion = "on";
-        disconnect = wireReveal(document.querySelectorAll("[data-reveal]"));
+        // main[data-still] (Home): only the hero and Milestones reveal; the rest stays as set.
+        disconnect = wireReveal(document.querySelectorAll("[data-reveal]:not(main[data-still] > :not(#hero, #numbers) *)"));
       } else {
         delete document.documentElement.dataset.motion;
         document.querySelectorAll(".is-pre").forEach((el) => el.classList.remove("is-pre"));

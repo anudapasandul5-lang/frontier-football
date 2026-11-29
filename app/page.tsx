@@ -4,12 +4,9 @@ import { Closing } from "@/components/acts/Closing";
 import { Competitions } from "@/components/acts/Competitions";
 import { Events } from "@/components/acts/Events";
 import { Hero } from "@/components/acts/Hero";
-import { Moment } from "@/components/acts/Moment";
 import { Numbers } from "@/components/acts/Numbers";
 import { Partners } from "@/components/acts/Partners";
 import { WhoWeAre } from "@/components/acts/WhoWeAre";
-import { CanvasBlend } from "@/components/motion/CanvasBlend";
-import { HeroHandoff } from "@/components/motion/HeroHandoff";
 import { Interactions } from "@/components/motion/Interactions";
 import { Intro } from "@/components/motion/Intro";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
@@ -23,16 +20,13 @@ export default function Home() {
     <>
       <Intro />
       <SmoothScroll />
-      {/* Outside HeroHandoff: its scroll pin transforms the stack, which would trap a fixed header inside it. */}
       <Nav crestPriority floating />
-      <main>
-        {/* Home, handing off to Who We Are through the ball (owner pick, 2026-11-28) */}
-        <HeroHandoff variant="tuned">
-          <Hero />
-          {/* Who We Are, with the Sunday League line (merged 2026-11-27) */}
-          <WhoWeAre />
-        </HeroHandoff>
-        <Moment />
+      {/* data-still: only the hero and Milestones (#numbers) animate on Home; no section
+          transitions (owner, 2026-11-28). MotionGate and the photo drift skip the rest. */}
+      <main data-still>
+        <Hero />
+        {/* Who We Are, with the Sunday League line (merged 2026-11-27) */}
+        <WhoWeAre />
         <Numbers />
         {/* Events */}
         <Competitions />
@@ -45,7 +39,6 @@ export default function Home() {
       </main>
       <Footer />
       <Interactions />
-      <CanvasBlend />
     </>
   );
 }
