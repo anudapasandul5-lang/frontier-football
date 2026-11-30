@@ -6,7 +6,8 @@ import { Numbers } from "@/components/acts/Numbers";
 import { Partners } from "@/components/acts/Partners";
 import { OptionA, OptionB, OptionC } from "@/components/lab/HomeOptions";
 import { OptionD, OptionE, OptionF, OptionG, OptionH, OptionI, OptionJ } from "@/components/lab/HomeOptionsMore";
-import { StudioManifesto, StudioStory } from "@/components/lab/HomeStudio";
+import { Manifesto, Story } from "@/components/acts/Story";
+import { ClosingType, StoryHeadline } from "@/components/lab/HomePolishOptions";
 import { Interactions } from "@/components/motion/Interactions";
 import { Intro } from "@/components/motion/Intro";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
@@ -28,7 +29,9 @@ const options = {
   h: { name: "Scoreboard", idea: "The board: every result, every watch party and every partner, one column per path.", body: <><Numbers /><OptionH /></> },
   i: { name: "Cinema", idea: "Now showing: one big screen with three chapters of whole photos, captions as subtitles.", body: <><Numbers /><OptionI /><Partners /></> },
   j: { name: "One screen", idea: "A bento of everything: the line, the latest champions, three equal paths, seasons and partners.", body: <><Numbers /><OptionJ /></> },
-  k: { name: "Studio", idea: "A full landing page: the story in whole photos, Milestones, one big line, partners, then Sunday Socials.", body: <><StudioStory /><Numbers /><StudioManifesto /><Partners cta={false} /><Closing play={false} /></> },
+  k: { name: "Studio", idea: "The real Home: take 2 picked by the owner (2026-11-30).", body: <><Story /><Numbers /><Manifesto /><Partners cta={false} /><Closing /></> },
+  k2: { name: "Studio, take 2", idea: "Picked (2026-11-30): the line runs full width in three lines; the ending turns yellow with the team photo. Same as Home.", body: <><Story /><Numbers /><Manifesto /><Partners cta={false} /><Closing /></> },
+  k3: { name: "Studio, take 3", idea: "The line becomes a second headline; the ending is type only, no stand-in photo.", body: <><StoryHeadline /><Numbers /><Manifesto /><Partners cta={false} /><ClosingType /></> },
 } as const;
 
 export function generateStaticParams() {

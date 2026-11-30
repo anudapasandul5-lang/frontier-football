@@ -12,7 +12,7 @@ export function MarqueePause() {
     <button
       type="button"
       aria-pressed={paused}
-      className="marquee__pause micro min-h-11 px-4 text-current"
+      className="marquee__pause micro min-h-11 px-4 text-current hover:bg-yellow hover:text-ink"
       onClick={(event) => {
         const marquee = event.currentTarget.closest(".marquee");
         const next = !paused;

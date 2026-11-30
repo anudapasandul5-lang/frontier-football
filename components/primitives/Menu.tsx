@@ -48,7 +48,7 @@ export function Menu({ instagram }: { instagram: { url: string; handle: string }
         {...{ commandfor: "site-menu", command: "show-modal" }}
         onClick={() => dialog.current?.showModal()}
         aria-label="Menu"
-        className="btn flex size-12 cursor-pointer items-center justify-center bg-ink text-yellow ring-2 ring-yellow transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.97]"
+        className="btn flex size-12 cursor-pointer items-center justify-center bg-ink text-yellow ring-2 ring-yellow hover:bg-yellow hover:text-ink active:scale-[0.97]"
       >
         {/* Three lines, bigger and easier to spot than the word (plan, 2026-10-28), in the logo colours: yellow on ink, like the crest (owner, 2026-11-27). */}
         <svg viewBox="0 0 24 24" aria-hidden="true" className="size-7 fill-none stroke-current [stroke-width:2.4]">

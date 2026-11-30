@@ -2,7 +2,7 @@
 
 /* Brand kit fonts (2026-11-28 preview). Akira is the free demo file: personal use only, license before launch. */
 @font-face { font-family: "Akira Expanded"; src: url("/fonts/akira-expanded-demo.otf") format("opentype"); font-display: swap; }
-@font-face { font-family: "Inter Brand"; src: url("/fonts/inter-vf.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Inter Brand"; src: url("/fonts/inter-vf.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 /* v2 tokens: United's system (docs/design/united/DESIGN.md) with Frontier's own
    yellow. Every chromatic field colour is for WHOLE VIEWPORTS only; see
@@ -354,6 +354,11 @@
     border-radius: 9999px;
     border: 2px solid color-mix(in srgb, currentColor 35%, transparent);
     margin: 0.75rem clamp(1rem, 2.5vw, 3rem) 0 auto;
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+  }
+  /* Same yellow fill as the site's buttons, so the control answers the pointer. */
+  :root[data-motion="on"] .marquee__pause:hover {
+    border-color: var(--color-yellow);
   }
 
   /* Banded reveal: covers in the canvas colour sit over the photo and slide
@@ -582,6 +587,10 @@
 }
 .btn:active {
   scale: 0.96;
+}
+/* A yellow button's text is ink, so the default currentColor focus ring vanished on night; ring it in its own yellow. */
+.btn.bg-yellow:focus-visible {
+  outline-color: var(--color-yellow);
 }
 
 /* Hero scroll cue: a short rule with a segment running down it. */

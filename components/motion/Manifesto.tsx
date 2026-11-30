@@ -2,12 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/* Option K manifesto: one line from the site, set huge. Words light up as the
+/* Home manifesto (option K): one line from the site, set huge. Words light up as the
    block scrolls through the screen; with reduced motion (or before the script
    runs) every word is already lit. */
-export function Manifesto({ text, accents }: { text: string; accents: Record<string, string> }) {
+export function Manifesto({ id, text, accents }: { id: string; text: string; accents: Record<string, string> }) {
   const words = text.split(" ");
-  const box = useRef<HTMLParagraphElement>(null);
+  const box = useRef<HTMLHeadingElement>(null);
   const [lit, setLit] = useState(words.length);
   useEffect(() => {
     if (!matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
@@ -27,7 +27,8 @@ export function Manifesto({ text, accents }: { text: string; accents: Record<str
     };
   }, [words.length]);
   return (
-    <p ref={box} className="font-display text-display-l leading-[0.95] font-bold uppercase">
+    // The line is the section's heading, so heading navigation reaches it.
+    <h2 id={id} ref={box} className="font-display text-display-l leading-[0.95] font-bold text-pretty uppercase">
       {words.map((w, i) => {
         const key = w.replace(/\W/g, "").toLowerCase();
         return (
@@ -36,6 +37,6 @@ export function Manifesto({ text, accents }: { text: string; accents: Record<str
           </span>
         );
       })}
-    </p>
+    </h2>
   );
 }
