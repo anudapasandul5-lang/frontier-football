@@ -10,7 +10,8 @@ const TEAM = { src: "/home/community-team.webp", w: 1280, h: 853 };
 
 const button = "btn flex min-h-12 items-center px-8 font-display text-button font-bold uppercase";
 
-export function Closing() {
+// `play={false}` drops Play with us where the page already offers it (Home lab K).
+export function Closing({ play = true }: { play?: boolean } = {}) {
   return (
     <section
       aria-labelledby="closing-heading"
@@ -39,10 +40,12 @@ export function Closing() {
           <SplitReveal id="closing-heading" lines={["Sunday", "Socials."]} step={80} className="community-mark font-display leading-[0.8] font-bold uppercase" />
           <p className="max-w-[34ch] text-lead leading-snug">Sunday Socials are planned for later. Teams and solo players can message us now to hear first when they open.</p>
           <div className="flex flex-wrap items-center gap-3">
-            <a href="/community#sunday-league" className={`${button} bg-yellow text-ink hover:bg-bone`}>
-              <Roll>Play with us</Roll>
-            </a>
-            <a href="/contact" className={`${button} border-2 border-bone hover:bg-bone hover:text-ink`}>
+            {play ? (
+              <a href="/community#sunday-league" className={`${button} bg-yellow text-ink hover:bg-bone`}>
+                <Roll>Play with us</Roll>
+              </a>
+            ) : null}
+            <a href="/contact" className={`${button} ${play ? "border-2 border-bone hover:bg-bone hover:text-ink" : "bg-yellow text-ink hover:bg-bone"}`}>
               <Roll>Get in touch</Roll>
             </a>
           </div>

@@ -16,7 +16,8 @@ const type = "font-display text-display-m leading-none font-bold whitespace-nowr
    2026-09-23, owner: smaller section, and the brand logos from the v1 site
    back in (public/partners/, traced from each brand's own marks, content.js).
    A partner with no logo file stays as its name, set small to sit with them. */
-export function Partners() {
+// `cta={false}` drops the button where the page already offers it (Home lab K).
+export function Partners({ cta = true }: { cta?: boolean } = {}) {
   const data = parseContent(raw);
   // Logos only (plan, 2026-10-28: some partners come off the home strip): names
   // with no logo file yet stay in content.js and on the Collaborate page.
@@ -33,9 +34,11 @@ export function Partners() {
           <h2 id="partners-heading" className="font-display text-display-l leading-[0.86] font-bold uppercase">
             Partners
           </h2>
-          <a href="/collaborate" className="btn inline-flex min-h-12 items-center border-2 border-bone px-6 font-display text-button font-bold uppercase hover:bg-bone hover:text-ink max-md:hidden">
-            Partner with us
-          </a>
+          {cta ? (
+            <a href="/collaborate" className="btn inline-flex min-h-12 items-center border-2 border-bone px-6 font-display text-button font-bold uppercase hover:bg-bone hover:text-ink max-md:hidden">
+              Partner with us
+            </a>
+          ) : null}
         </div>
       </div>
       <Marquee label="Frontier partners" seconds={45}>
@@ -59,11 +62,13 @@ export function Partners() {
           );
         })}
       </Marquee>
-      <div className="px-[clamp(1rem,2.5vw,3rem)] md:hidden">
-        <a href="/collaborate" className="btn inline-flex min-h-12 items-center border-2 border-bone px-6 font-display text-button font-bold uppercase hover:bg-bone hover:text-ink">
-          Partner with us
-        </a>
-      </div>
+      {cta ? (
+        <div className="px-[clamp(1rem,2.5vw,3rem)] md:hidden">
+          <a href="/collaborate" className="btn inline-flex min-h-12 items-center border-2 border-bone px-6 font-display text-button font-bold uppercase hover:bg-bone hover:text-ink">
+            Partner with us
+          </a>
+        </div>
+      ) : null}
     </section>
   );
 }
