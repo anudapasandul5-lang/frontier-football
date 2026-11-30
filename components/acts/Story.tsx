@@ -29,11 +29,12 @@ const paths = [
   {
     key: "watch",
     word: "Watch",
-    href: "/community",
+    // Owner, 2026-11-30: Watch goes to the Watch Parties chapter of the gallery.
+    href: "/gallery#watch-parties",
     cta: "Watch with us",
     body: "The big games hit different when you watch them together. Strangers turned into friends, every goal got a roar.",
-    // Owner, 2026-11-30: a better Watch photo; two fans cheering, faces and fists up.
-    photo: photo("/champions/wa-semi-eng-arg.webp", "Two friends cheer with their fists up at the England v Argentina watch party"),
+    // Owner, 2026-11-30 (final round): the owner's own photo, two friends roaring at a goal, arm in arm.
+    photo: photo("/pages/watch-roar.webp", "Two friends roar at a goal, arm in arm, in a packed crowd at a Frontier watch party"),
   },
   {
     key: "partner",
@@ -98,16 +99,31 @@ export function Story() {
   );
 }
 
-/* A breath between Milestones and Partners: the line, as big as the page
-   allows, with the three audiences in their story colours. Fans uses a lighter
+/* Owner, 2026-11-30 (final round): on Home the three ways in sit after Milestones
+   with no about line above them; Who We Are is back as the second section. */
+export function Ways() {
+  return (
+    <section aria-label="Play, watch or partner" data-tone="bone" className={`canvas-night ${pad} py-[clamp(3.5rem,11vh,7rem)]`}>
+      <TickRule />
+      <div className="mt-[clamp(1.5rem,4vh,2.5rem)]">
+        <Paths />
+      </div>
+    </section>
+  );
+}
+
+/* A breath between Milestones and Partners: three words, as big as the page
+   allows, in the story colours. Watch uses a lighter
    Hyper Blue: #172bff on night is 2.66:1, under the 3:1 large-text floor; #4757ff is 3.9:1. */
 export function Manifesto() {
   return (
     <section aria-labelledby="manifesto-heading" data-tone="bone" className={`canvas-night ${pad} pt-[clamp(5rem,18vh,12rem)] pb-[clamp(3rem,10vh,7rem)]`}>
       <ManifestoLine
         id="manifesto-heading"
-        text="A place for players, fans and brands to show up, get seen and be part of something bigger than the final whistle."
-        accents={{ players: "text-green", fans: "text-[#4757ff]", brands: "text-yellow" }}
+        // Owner, 2026-11-30: three words, after the Pinterest "Play. Compete. Connect." pins;
+        // the long line was already in Who We Are.
+        text="Play. Watch. Partner."
+        accents={{ play: "text-green", watch: "text-[#4757ff]", partner: "text-yellow" }}
       />
     </section>
   );
