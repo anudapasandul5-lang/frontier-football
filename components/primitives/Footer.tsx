@@ -14,11 +14,11 @@ const email = data.contact.email;
 
 export function Footer() {
   return (
-    <footer className="canvas-teal pt-[clamp(2rem,6vh,4rem)] pb-10">
+    <footer className="bg-yellow text-ink pt-[clamp(2rem,6vh,4rem)] pb-10">
       <div className="frame">
         <div className="grid items-center gap-6 border-t border-current/25 pt-8 text-sm text-current sm:grid-cols-[1fr_auto_1fr]">
           <a href="/" aria-label="Frontier Football, home" className="justify-self-center sm:justify-self-start">
-            <img src="/brand/lockup-yellow.webp" alt="" width={1200} height={1167} loading="lazy" decoding="async" className="h-20 w-auto" />
+            <img src="/brand/lockup-black.webp" alt="" width={1200} height={1167} loading="lazy" decoding="async" className="h-20 w-auto" />
           </a>
           <ul aria-label="Social" className="flex justify-center gap-3">
             {socials.map((social) => (
@@ -28,7 +28,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${social.name} (opens in a new tab)`}
-                  className="flex size-11 items-center justify-center rounded-full border-2 border-current transition-colors hover:bg-bone hover:text-teal"
+                  className="flex size-11 items-center justify-center rounded-full border-2 border-current transition-colors hover:bg-ink hover:text-yellow"
                 >
                   <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5 fill-current">
                     <path d={brandIcons[social.name!]} />

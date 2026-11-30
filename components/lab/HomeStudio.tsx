@@ -19,7 +19,9 @@ const pad = "px-[clamp(1rem,2.5vw,3rem)]";
 const paths = allPaths.map((p) =>
   p.key === "play"
     ? { ...p, photo: photo("/home/moment-crowd.webp", "A player in a blue number 10 shirt faces the opposition on a futsal pitch under floodlights") }
-    : p,
+    : p.key === "partner"
+      ? { ...p, photo: photo("/pages/collab-partner-can.webp", "Hype cans beside Frontier and Main Sports Bar cards at the UCL final watch party") }
+      : p,
 );
 const dots = ["text-green", "text-blue", "text-yellow"];
 const ghost = "btn inline-flex min-h-12 items-center border-2 border-bone px-6 font-display text-button font-bold uppercase hover:border-yellow hover:bg-yellow hover:text-ink";
