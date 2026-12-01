@@ -487,14 +487,15 @@ const ownerCovers: Record<string, { src: string; alt: string }> = {
   // from the top so the ball, feet and watermark stay whole.
   "frontier-futsal": { src: "/pages/gallery-ground-zero.webp", alt: "A player in white stretches to win the ball from number 80 at Ground Zero; photograph by Milinda Deshan for ThePapare" },
   // Owner, 2026-10-29: DSC_8533, zoomed on the keeper and the ball.
-  "szn-6": { src: "/pages/gallery-szn-6.webp", alt: "The goalkeeper winds up to kick the ball at 4 x 4 Series SZN 6" },
+  "szn-6": { src: "/pages/gallery-szn-6.webp", alt: "The goalkeeper winds up to kick the ball at 4 x 4 Series SZN 6" },  // Owner, 2026-12-01: album photo 177 (Drive 12TJ0difpEVs9AGA_OOGwVHLoPeU1I69D), card and hero.
+  "wa-ucl-final-night": { src: "/heroes/album-wa-ucl-final-night.webp", alt: "Fans jump up and cheer at the Champions League final watch party" },
 };
 
 /* Album page heroes the owner picked, separate from the card and from the
    Events champions photo (owner, 2026-10-28: _DSC4295 for SZN 1, which has
    no winners photo). */
 const ownerHeroes: Record<string, { src: string; alt: string }> = {
-  "szn-1": { src: "/heroes/album-szn-1.webp", alt: "A player in white heads the ball between players in red and black at 4 x 4 Series SZN 1" },
+  "szn-1": { src: "/heroes/album-szn-1.webp", alt: "A player in white heads the ball between players in red and black at 4 x 4 Series SZN 1" },  "wa-ucl-final-night": ownerCovers["wa-ucl-final-night"],
 };
 
 /* Lead with the album cover, then its owner-picked inset. SZN5 now uses a

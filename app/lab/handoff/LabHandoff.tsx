@@ -14,7 +14,7 @@ export function LabHandoff({ variant }: { variant: HandoffVariant }) {
     <>
       <Intro />
       <SmoothScroll />
-      <Nav crestPriority floating />
+      <Nav crestPriority />
       <main>
         <HeroHandoff variant={variant}>
           <Hero />

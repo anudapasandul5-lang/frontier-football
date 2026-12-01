@@ -8,7 +8,7 @@ const item = "mr-[clamp(1rem,2.5vw,2rem)] flex h-[clamp(3.5rem,7vw,6.5rem)] shri
 const type = "font-display text-display-m leading-none font-bold whitespace-nowrap uppercase";
 
 
-/* Act 8, United's micro-label over a text marquee, on bone. The label is the
+/* Act 8, United's micro-label over a text marquee, on white (canvas-white, Thariq round 2026-12-01). The label is the
    owner's count ("50+ Partners", content.js stats); the strip is only the
    names somebody recorded. Both are true and neither is derived from the other
    (CONTEXT.md). A name links itself the day its url is filled in.
@@ -25,7 +25,7 @@ export function Partners({ cta = true }: { cta?: boolean } = {}) {
   if (names.length === 0) return null;
 
   return (
-    <section aria-labelledby="partners-heading" data-tone="bone" data-chapter="Collaborate" className="canvas-bone flex flex-col gap-[clamp(2rem,6vh,4rem)] py-[clamp(2rem,5vh,3.5rem)]">
+    <section aria-labelledby="partners-heading" data-tone="ink" data-chapter="Collaborate" className="canvas-white flex flex-col gap-[clamp(2rem,6vh,4rem)] py-[clamp(2rem,5vh,3.5rem)]">
       <div className="px-[clamp(1rem,2.5vw,3rem)]">
         <TickRule />
         {/* Same title scale as Milestones and Events (cohesion pass, 2026-11-27).
@@ -35,7 +35,7 @@ export function Partners({ cta = true }: { cta?: boolean } = {}) {
             Partners
           </h2>
           {cta ? (
-            <a href="/collaborate" className="btn inline-flex min-h-12 items-center border-2 border-bone px-6 font-display text-button font-bold uppercase hover:bg-bone hover:text-ink max-md:hidden">
+            <a href="/collaborate" className="btn inline-flex min-h-12 items-center border-2 border-ink px-6 font-display text-button font-bold uppercase hover:bg-ink hover:text-bone max-md:hidden">
               Partner with us
             </a>
           ) : null}
@@ -50,7 +50,7 @@ export function Partners({ cta = true }: { cta?: boolean } = {}) {
           );
           // Each logo is a same-size 4:3 tile baked from the real file (public/partners/tiles),
           // the same as the Collaborate page (owner, 2026-11-27).
-          const cell = p.logo ? `${item} aspect-[4/3] overflow-hidden rounded-[var(--radius-photo)] ring-1 ring-bone/15` : item;
+          const cell = p.logo ? `${item} aspect-[4/3] overflow-hidden rounded-[var(--radius-photo)]` : item;
           return p.url ? (
             <a key={p.name} href={p.url} className={`${cell} transition-opacity duration-150 hover:opacity-70`}>
               {mark}
@@ -64,7 +64,7 @@ export function Partners({ cta = true }: { cta?: boolean } = {}) {
       </Marquee>
       {cta ? (
         <div className="px-[clamp(1rem,2.5vw,3rem)] md:hidden">
-          <a href="/collaborate" className="btn inline-flex min-h-12 items-center border-2 border-bone px-6 font-display text-button font-bold uppercase hover:bg-bone hover:text-ink">
+          <a href="/collaborate" className="btn inline-flex min-h-12 items-center border-2 border-ink px-6 font-display text-button font-bold uppercase hover:bg-ink hover:text-bone">
             Partner with us
           </a>
         </div>

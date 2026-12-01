@@ -18,7 +18,7 @@ export default function Home() {
     <>
       <Intro />
       <SmoothScroll />
-      <Nav crestPriority floating />
+      <Nav crestPriority />
       {/* data-still: only the hero and Milestones (#numbers) animate on Home; no section
           transitions (owner, 2026-11-28). MotionGate and the photo drift skip the rest. */}
       <main data-still>

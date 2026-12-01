@@ -1,5 +1,4 @@
 import { ViewTransition, type CSSProperties, type ReactNode } from "react";
-import { Nav } from "@/components/primitives/Nav";
 import { SplitReveal } from "@/components/primitives/SplitReveal";
 import { phoneSrcSet } from "@/lib/phone-image";
 
@@ -11,7 +10,11 @@ import { phoneSrcSet } from "@/lib/phone-image";
    header floats over it and takes the tone of whatever canvas is below.
 
    Photos are full-resolution Drive frames in public/heroes/. The last headline
-   line is yellow: the home hero's overprint, carried over. */
+   line is yellow, the home hero's overprint, unless the page sets `accent`
+   (Thariq round, 2026-12-01: "use other colors as well", kept subtle: only
+   this one line changes; labels and buttons stay yellow). Blue is not offered:
+   Hyper Blue on night is 2.66:1, under even the large-text floor. */
+const accents = { yellow: "last:text-yellow", orange: "last:text-green", red: "last:text-red" };
 export function PageHero({
   chapter,
   eyebrow,
@@ -22,7 +25,9 @@ export function PageHero({
   transition,
   paragraphClassName = "",
   layout = "full",
+  accent = "yellow",
 }: {
+  accent?: keyof typeof accents;
   chapter: string;
   eyebrow?: string;
   lines: string[];
@@ -41,7 +46,6 @@ export function PageHero({
   if (layout === "split") {
     return (
       <>
-      <Nav floating />
       <section data-tone="bone" data-chapter={chapter} aria-labelledby="page-heading" className="canvas-night relative isolate">
         <div aria-hidden="true" className="h-20" />
         <div className="frame grid items-center gap-[clamp(1.5rem,4vw,4rem)] pt-[clamp(0.5rem,4vh,3rem)] pb-[clamp(1.75rem,5vh,3rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
@@ -51,7 +55,7 @@ export function PageHero({
               as="h1"
               id="page-heading"
               lines={lines}
-              lineClassName="last:text-yellow"
+              lineClassName={accents[accent]}
               stopGap
               smallStop
               className="flex flex-wrap gap-x-[0.22em] font-display text-display-xl leading-[0.84] font-bold uppercase"
@@ -100,7 +104,6 @@ export function PageHero({
 
   return (
     <>
-    <Nav floating />
     <section
       data-tone="bone"
       data-chapter={chapter}
@@ -125,22 +128,26 @@ export function PageHero({
       {photo.credit ? <p className="micro absolute top-24 right-4 z-10 bg-ink px-3 py-2 text-bone">Photo: {photo.credit}</p> : null}
 
       {/* Text sits left and mid-height like the FLOST8 hero (owner, 2026-10-28:
-          "the headlines should sit like this"), not in the centred 1170px frame,
+          "the headlines should sit like this"), on the shared frame gutter (2026-12-01; the frame was a centred 1170px box),
           which on a wide screen pushed the headline across the photo's faces. */}
-      <div className="flex flex-1 flex-col justify-center px-[clamp(1rem,2.5vw,3rem)] pb-[clamp(1.5rem,5vh,3.5rem)] max-md:justify-end max-md:pb-10">
+      {/* One alignment rule (Thariq round, 2026-12-01): on desktop every page's
+          headline starts at the same height (38svh down) instead of centring
+          text of different lengths, and the paragraph and buttons share the
+          headline's left edge. Gallery's hero uses the same values. */}
+      <div className="flex flex-1 flex-col px-[clamp(1rem,2.5vw,3rem)] pb-[clamp(1.5rem,5vh,3.5rem)] max-md:justify-end max-md:pb-10 md:pt-[calc(38svh-5rem)]">
         {/* Shadow: on a bright photo the yellow label fell to 3.2:1 (critique 2026-10-27). */}
         {eyebrow ? <p className="micro mb-4 text-yellow text-label [text-shadow:0_1px_10px_rgb(0_0_0/0.75)]">{eyebrow}</p> : null}
         <SplitReveal
           as="h1"
           id="page-heading"
           lines={lines}
-          lineClassName="last:text-yellow"
+          lineClassName={accents[accent]}
               stopGap
           smallStop
           className="flex flex-wrap gap-x-[0.22em] font-display text-[calc(clamp(2.5rem,calc(7.4vw+36px),9.375rem)*0.6)] leading-[0.84] font-bold uppercase"
         />
         {children ? (
-          <div className={`mt-6 ml-[calc(clamp(1rem,6.5vw,5rem)-clamp(1rem,2.5vw,3rem))] max-w-[46ch] text-lead leading-[1.45] text-bone/90 ${paragraphClassName}`}>
+          <div className={`mt-6 max-w-[46ch] text-lead leading-[1.45] text-bone/90 ${paragraphClassName}`}>
             {children}
           </div>
         ) : null}

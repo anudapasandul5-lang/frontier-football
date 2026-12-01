@@ -27,6 +27,7 @@ export default function EventsPage() {
         /* Source: owner, 2026-09-22 - the Sunday evening session (content.js
            sessions) backs "every week"; the monthly 4x4 Series is the bigger thing. */
         <PageHero
+          accent="orange"
           chapter="Events"
           lines={["Join the", "action."]}
           photo={{ src: "/heroes/events.webp", alt: "A player strikes the ball towards goal as others chase on a sunlit futsal pitch", position: "center 26%" }}

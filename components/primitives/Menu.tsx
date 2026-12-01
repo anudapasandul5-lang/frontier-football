@@ -1,109 +1,95 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { phoneSrcSet } from "@/lib/phone-image";
+import { pages } from "@/lib/routes";
 
-/* A native modal keeps focus in the menu and returns it to the trigger on
-   Escape. Seven links since Community (L7). `focus` is the photo's
-   object-position: on a wide, short window object-cover trims the top and
-   bottom, so each photo keeps its faces (the contact shot keeps its players,
-   who stand low in the frame). */
-export const menuLinks = [
-  // Home: champions lifting trophies at night (owner swapped out the arena poster, 2026-11-27).
-  { href: "/", label: "Home", photo: "/home/moment-celebration.webp", focus: "center 30%" },
-  { href: "/who-we-are", label: "Who We Are", photo: "/heroes/who-main.webp", focus: "center 55%" },
-  { href: "/events", label: "Events", photo: "/heroes/events.webp", focus: "center 40%" },
-  { href: "/gallery", label: "Gallery", photo: "/heroes/gallery-phone.webp", focus: "70% 35%" },
-  { href: "/community", label: "Community", photo: "/heroes/community-pitch.webp", focus: "center top" },
-  { href: "/collaborate", label: "Collaborate", photo: "/heroes/collaborate-crowd.webp", focus: "center" },
-  { href: "/contact", label: "Contact", photo: "/heroes/contact.webp", focus: "center 40%" },
-];
+const partner = "/collaborate#talk";
 
+/* The header's links (Thariq feedback round, 2026-12-01: "make this a bar",
+   replacing the full-screen word menu). Desktop: the seven pages as text
+   links and the Partner button. Phone: a Menu button that opens a plain list
+   under the bar. It is a disclosure, not a modal: aria-expanded on the button,
+   Escape closes it and puts focus back on the button. */
 export function Menu({ instagram }: { instagram: { url: string; handle: string } | null }) {
-  const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
   const path = usePathname();
 
-  function keepFocusInside(event: React.KeyboardEvent<HTMLDialogElement>) {
-    if (event.key !== "Tab") return;
-    const links = [...event.currentTarget.querySelectorAll<HTMLElement>("a, button")];
-    const first = links[0];
-    const last = links.at(-1);
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last?.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first?.focus();
-    }
+  // The bar is transparent at the top of the page and night once scrolled (globals.css .site-header).
+  useEffect(() => {
+    const header = button.current?.closest("header");
+    if (!header) return;
+    const update = () => header.toggleAttribute("data-scrolled", window.scrollY > 40);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  function closeOnEscape(event: React.KeyboardEvent) {
+    if (event.key !== "Escape" || !open) return;
+    setOpen(false);
+    button.current?.focus();
   }
 
+  const current = (href: string) => (path === href ? "page" : undefined);
+
   return (
-    <>
-      <button
-        type="button"
-        aria-haspopup="dialog"
-        // Invoker commands open the dialog natively, so the menu works with
-        // JS off in browsers that support them; onClick covers the rest.
-        {...{ commandfor: "site-menu", command: "show-modal" }}
-        onClick={() => dialog.current?.showModal()}
-        aria-label="Menu"
-        className="btn flex size-12 cursor-pointer items-center justify-center bg-ink text-yellow ring-2 ring-yellow hover:bg-yellow hover:text-ink active:scale-[0.97]"
-      >
-        {/* Three lines, bigger and easier to spot than the word (plan, 2026-10-28), in the logo colours: yellow on ink, like the crest (owner, 2026-11-27). */}
-        <svg viewBox="0 0 24 24" aria-hidden="true" className="size-7 fill-none stroke-current [stroke-width:2.4]">
-          <path d="M4 7h16M4 12h16M4 17h16" />
-        </svg>
-      </button>
-      <dialog ref={dialog} id="site-menu" aria-label="Menu" className="menu" onKeyDown={keepFocusInside}>
-        <div className="relative z-10 mx-auto flex h-20 w-full max-w-[1450px] items-center justify-between px-4 md:px-8">
-          <a href="/" aria-label="Frontier Football, home" onClick={() => dialog.current?.close()}>
-            <img src="/brand/symbol-yellow.webp" alt="" width={370} height={360} className="h-14 w-auto" />
-          </a>
-          <button
-            type="button"
-            autoFocus
-            {...{ commandfor: "site-menu", command: "close" }}
-            onClick={() => dialog.current?.close()}
-            className="micro uppercase tracking-[0.12em] flex min-h-11 cursor-pointer items-center px-1 text-bone transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.97]"
-          >
-            Close
-          </button>
-        </div>
-        <nav aria-label="Pages" className="frame flex min-h-[calc(100dvh-5rem)] flex-col justify-between pb-8">
-          <ul className="flex flex-col pt-4 md:pt-2">
-            {menuLinks.map((link) => (
-              <li key={link.href} className="menu__item">
-                <img
-                  src={link.photo}
-                  srcSet={phoneSrcSet(link.photo)}
-                  sizes="100vw"
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  style={{ objectPosition: link.focus }}
-                  className="menu__photo pointer-events-none fixed inset-0 -z-10 size-full object-cover"
-                />
-                <a
-                  href={link.href}
-                  aria-current={path === link.href ? "page" : undefined}
-                  onClick={() => dialog.current?.close()}
-                  className="block w-max font-display text-[calc(clamp(2.5rem,13vw,4rem)*0.6)] leading-[1] font-bold uppercase transition-colors duration-150 hover:text-yellow aria-[current=page]:text-yellow md:text-[calc(min(8.5vw,10.5vh)*0.86)] md:leading-[0.92]"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div className="micro flex flex-wrap gap-x-6 gap-y-2 pt-8">
-            {instagram ? (
-              <a href={instagram.url} className="flex min-h-11 items-center underline-offset-4 hover:underline">
-                Instagram {instagram.handle}
+    <div className="flex items-center gap-[clamp(1rem,2vw,2rem)]" onKeyDown={closeOnEscape}>
+      <nav aria-label="Main" className="max-lg:hidden">
+        <ul className="flex items-center gap-[clamp(0.9rem,1.6vw,1.75rem)]">
+          {pages.map((p) => (
+            <li key={p.href}>
+              <a
+                href={p.href}
+                aria-current={current(p.href)}
+                className="flex min-h-11 items-center text-[0.95rem] font-medium whitespace-nowrap transition-colors duration-150 hover:text-yellow aria-[current=page]:text-yellow"
+              >
+                {p.label}
               </a>
-            ) : null}
-          </div>
-        </nav>
-      </dialog>
-    </>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <a href={partner} className="btn inline-flex min-h-11 items-center bg-yellow px-5 font-display text-button font-bold text-ink uppercase max-lg:hidden">
+        Partner
+      </a>
+      <button
+        ref={button}
+        type="button"
+        aria-expanded={open}
+        aria-controls="site-menu"
+        onClick={() => setOpen(!open)}
+        className="btn inline-flex min-h-11 cursor-pointer items-center border-2 border-yellow px-4 font-display text-button font-bold text-yellow uppercase lg:hidden"
+      >
+        {open ? "Close" : "Menu"}
+      </button>
+      <nav id="site-menu" aria-label="Pages" hidden={!open} className="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto bg-night lg:hidden">
+        <ul className="flex flex-col px-4 py-2">
+          {pages.map((p) => (
+            <li key={p.href} className="border-b border-bone/10">
+              <a
+                href={p.href}
+                aria-current={current(p.href)}
+                onClick={() => setOpen(false)}
+                className="flex min-h-12 items-center text-lg font-medium aria-[current=page]:text-yellow"
+              >
+                {p.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 px-4 pt-2 pb-6">
+          <a href={partner} onClick={() => setOpen(false)} className="btn inline-flex min-h-12 items-center bg-yellow px-6 font-display text-button font-bold text-ink uppercase">
+            Partner with us
+          </a>
+          {instagram ? (
+            <a href={instagram.url} className="micro flex min-h-11 items-center underline-offset-4 hover:underline">
+              Instagram {instagram.handle}
+            </a>
+          ) : null}
+        </div>
+      </nav>
+    </div>
   );
 }

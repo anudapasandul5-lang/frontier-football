@@ -17,7 +17,9 @@ const runPhotos: Record<string, { photo: string; photoAlt: string }> = {
   "Division 0": { photo: "/pages/run-division-0.webp", photoAlt: "Two players with controllers face a football video game screen at Division 0" },
 };
 
-export function Scrapbook({ data }: { data: Content }) {
+/* The five run entries in the approved order, shared by the board and the
+   replacement takes on /lab/run (Thariq feedback round, 2026-12-01). */
+export function runPins(data: Content) {
   const ground = data.competitions.find((item) => item.name === "Ground Zero");
   const turf = data.competitions.find((item) => item.name === "Turf Wars");
   const division = data.competitions.find((item) => item.name === "Division 0");
@@ -30,43 +32,59 @@ export function Scrapbook({ data }: { data: Content }) {
     { name: "Watch Parties", item: party, href: party ? "/gallery#watch-parties" : null },
     { name: "Division 0", item: division, href: albumHref(division) },
   ];
+  return pins.map((pin) => ({ ...pin, photo: pin.item?.photo ? { ...pin.item, ...runPhotos[pin.name] } : null }));
+}
 
+/* Confirmed facts only: parseContent drops every TODO field, so an unknown
+   date, venue or champion simply does not print. */
+function runFacts(name: string, data: Content) {
+  if (name === "4 x 4 Series") return { line: [data.seasons.length ? `${data.seasons.length} seasons` : null, data.seasons[0]?.venue], champion: null };
+  if (name === "Watch Parties") return { line: [data.watchAlongs.length ? `${data.watchAlongs.length} match nights` : null], champion: null };
+  const c = data.competitions.find((item) => item.name === name);
+  return { line: [c?.note, c?.venue, c?.date], champion: c?.champion ?? null };
+}
+
+/* The run so far as a photo grid (Thariq feedback round, 2026-12-01: "change
+   it completely to something else, not this board thing"; Anuda picked take F
+   on /lab/run). The 4 x 4 Series, the core format, gets the big tile; the DOM
+   keeps the approved order, so phones, screen readers and the keyboard read
+   Ground Zero first. Names sit on a dark fade; photos stay whole. */
+export function Scrapbook({ data }: { data: Content }) {
+  const pins = runPins(data);
   return (
-    <div className={styles.board}>
-      <svg className={`${styles.thread} ${styles.desktopThread}`} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M25 2.7 C6 11,86 8,75 19.4 C88 28,4 25,25 36.1 C6 45,93 42,75 52.8 C88 61,4 58,25 69.5" vectorEffect="non-scaling-stroke" />
-      </svg>
-      <svg className={`${styles.thread} ${styles.mobileThread}`} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M45 2 C4 9,89 13,54 22 C94 30,4 32,45 41 C4 49,93 51,54 60 C94 68,4 70,45 79" vectorEffect="non-scaling-stroke" />
-      </svg>
-      <ol className={styles.pins}>
-        {pins.map(({ name, item, href }, index) => {
-          const body = <>
-            <span className={styles.number} aria-hidden="true">{index + 1}</span>
-            {item?.photo ? <PinPhoto item={{ ...item, ...runPhotos[name] }} name={name} /> : null}
-            <strong>{name}{href ? <span aria-hidden="true">↗</span> : null}</strong>
-            {item && "photoCredit" in item && item.photoCredit ? <small className={styles.credit}>{item.photoCredit}</small> : null}
-          </>;
-          return (
-            <li className={styles.pin} key={name}>
-              <div className="scrapbook-reveal">
-                {href ? <Link href={href} className={styles.paper}>{body}</Link> : <div className={styles.paper}>{body}</div>}
-              </div>
-            </li>
-          );
-        })}
-      </ol>
-    </div>
+    <ol className="mt-[clamp(2.5rem,6vh,4rem)] grid list-none gap-4 p-0 md:grid-flow-dense md:grid-cols-4">
+      {pins.map(({ name, item, href, photo }) => {
+        const big = name === "4 x 4 Series";
+        const facts = runFacts(name, data);
+        const line = facts.line.filter(Boolean).join(" · ");
+        const credit = item && "photoCredit" in item ? item.photoCredit : null;
+        const body = <>
+          {photo ? <PinPhoto item={photo} name={name} /> : null}
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night via-night/70 to-transparent p-5 pt-16">
+            <strong className={`flex items-baseline justify-between gap-3 font-display leading-[0.9] font-bold uppercase ${big ? "text-[clamp(2rem,3.6vw,4rem)]" : "text-[clamp(1.25rem,1.6vw,1.75rem)]"}`}>
+              {name}{href ? <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span> : null}
+            </strong>
+            {big && line ? <p className="mt-3 text-base text-bone/70">{line}</p> : null}
+            {big && facts.champion ? <p className="mt-1"><span className="micro text-yellow">Champion</span> <span className="font-semibold">{facts.champion}</span></p> : null}
+            {credit ? <small className="mt-2 block text-xs text-bone/50">Photo: {credit}</small> : null}
+          </div>
+        </>;
+        const tile = "group relative block h-full overflow-hidden rounded-[var(--radius-photo)] bg-ink text-bone focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-yellow";
+        return (
+          <li key={name} className={`scrapbook-reveal ${big ? "md:col-span-2 md:col-start-1 md:row-span-2 md:row-start-1" : ""}`}>
+            {href ? <Link href={href} className={tile}>{body}</Link> : <div className={tile}>{body}</div>}
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 
 function PinPhoto({ item, name }: { item: Photo; name: string }) {
-  return <figure className={styles.photo}>
-    <img src={item.photo!} srcSet={item.photoCredit ? undefined : phoneSrcSet(item.photo!)}
-      sizes="(max-width: 700px) 86vw, 46vw" alt={item.photoAlt ?? name}
-      width={1200} height={750} loading="lazy" decoding="async"
-      className={item.photoCredit ? styles.credited : "scrapbook-photo"} />
-  </figure>;
+  return <img src={item.photo!} srcSet={item.photoCredit ? undefined : phoneSrcSet(item.photo!)}
+    sizes="(max-width: 767px) 100vw, 25vw" alt={item.photoAlt ?? name}
+    width={1200} height={750} loading="lazy" decoding="async"
+    className="block aspect-[1.6] h-full w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none" />;
 }
 
 export function SeriesSeasons({ seasons }: { seasons: Content["seasons"] }) {

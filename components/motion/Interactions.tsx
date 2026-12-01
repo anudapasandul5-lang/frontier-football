@@ -5,8 +5,6 @@ import { useEffect } from "react";
 /* The home page's microinteraction layer, wired by attributes so the acts stay
    server components:
 
-   - [data-tone="ink"|"bone"] on every canvas: the text colour there. The
-     floating header takes it on, so it reads on every field without a blend mode inventing off-palette colours.
    - [data-drift="-0.35"]: a row of type that slides with the scroll.
      Add data-drift-flat for a photo row that should slide without leaning.
    - [data-parallax="-0.18"]: drifts against the scroll.
@@ -22,21 +20,7 @@ export function Interactions() {
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
 
-    const tones = [...document.querySelectorAll<HTMLElement>("[data-tone]")];
-
-    const toneAt = (y: number) => {
-      // Last match wins: a pinned or sticky child sits later in the DOM.
-      let tone = "bone";
-      for (const el of tones) {
-        const r = el.getBoundingClientRect();
-        if (r.top <= y && r.bottom > y) tone = el.dataset.tone!;
-      }
-      return tone;
-    };
-
-    const header = document.querySelector<HTMLElement>("header[data-floating]");
-
-    /* Header tone: on scroll only. */
+    /* Scroll speed, for the marquee and skew. */
     let scrollY = window.scrollY;
     let velocity = 0;
     let lastScrollAt = performance.now();
@@ -46,11 +30,6 @@ export function Interactions() {
       velocity = dy / Math.max(1, now - lastScrollAt); // px per ms
       scrollY = window.scrollY;
       lastScrollAt = now;
-
-      if (header) {
-        header.dataset.uiTone = toneAt(header.offsetHeight + 1);
-        // Stays on screen while scrolling (owner, 2026-11-28: like the old Vercel site).
-      }
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });

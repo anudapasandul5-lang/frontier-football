@@ -26,6 +26,7 @@ export default function Styleguide() {
     <main>
       <div className="canvas-bone pb-16">
         <Nav />
+        <div aria-hidden="true" className="h-20" />
         <div className="frame flex flex-col gap-10 pt-16">
           <h1 className="font-serif text-[calc(clamp(2.5rem,6vw,4rem)*0.7)] leading-[0.95]">Styleguide.</h1>
           <TickRule />

@@ -1,26 +1,5 @@
-/* All-black site (2026-11-27): thread, season links and focus rings use bone/yellow on night; the paper cards stay light. */
-.board { position: relative; aspect-ratio: 1224 / 1600; margin-top: 72px; }
-.thread { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--color-bone); stroke-width: 1.5; pointer-events: none; }
-.mobileThread { display: none; }
-.pins { list-style: none; margin: 0; padding: 0; }
-.pin { position: absolute; width: 46%; isolation: isolate; }
-/* Straight, single sheets (2026-10-27): tilted, stacked paper read as messy.
-   Sides flipped and steps tightened (2026-10-28): 1 sits left, and each column's
-   gap is about 60px, not 220px of white. */
-.pin:nth-child(1) { left: 2%; top: 2.7%; }
-.pin:nth-child(2) { left: 52%; top: 19.4%; }
-.pin:nth-child(3) { left: 2%; top: 36.1%; }
-.pin:nth-child(4) { left: 52%; top: 52.8%; }
-.pin:nth-child(5) { left: 2%; top: 69.5%; }
-.paper { display: block; position: relative; padding: 12px 12px 22px; border: 1px solid var(--color-ink); background: var(--color-bone); color: var(--color-ink); text-decoration: none; transition: transform .35s var(--ease-out); }
-.photo { margin: 0; overflow: hidden; aspect-ratio: 1.6; }
-.photo img { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--color-ink); }
-.paper strong { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: var(--font-bricolage); font-variation-settings: "wdth" 75; font-weight: 800; font-size: clamp(28px,3.2vw,46px); line-height: 1; text-transform: uppercase; margin: 20px 6px 0; letter-spacing: -.02em; }
-.paper strong span { font-family: var(--font-geist); font-weight: 400; font-size: 32px; transition: transform .3s var(--ease-out); }
-.number { position: absolute; z-index: 2; width: 42px; height: 42px; top: -21px; left: calc(50% - 21px); display: grid; place-items: center; border-radius: 50%; border: 5px solid var(--color-bone); outline: 1px solid var(--color-ink); background: var(--color-ink); color: var(--color-bone); font-size: 15px; font-weight: 700; }
-.credit { display: block; margin: 12px 6px 0; font-size: 12px; }
-.paper:focus-visible, .season:focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 8px; }
-.pin:focus-within { z-index: 3; }
+/* All-black site (2026-11-27): season links and focus rings use bone/yellow on night. The run board that lived here was replaced by a photo grid (Tailwind, Scrapbook.tsx) on 2026-12-01. */
+.season:focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 8px; }
 .seasons { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 48px 28px; list-style: none; padding: 0; margin: 0; }
 .season { display: block; height: 100%; color: var(--color-bone); text-decoration: none; border-bottom: 1px solid var(--color-bone); }
 .season > img { display: block; width: 100%; aspect-ratio: 1.4; object-fit: contain; background: var(--color-ink); }
@@ -30,32 +9,11 @@
 .seasonDetails p { font-size: 15px; line-height: 1.5; margin: 0 0 12px; }
 .champion { padding-top: 12px; }
 .champion strong { display: block; font-family: var(--font-bricolage); font-size: 24px; }
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  a.paper:hover { transform: translateY(-7px); }
-  a.paper:hover strong span { transform: translate(3px,-3px); }
-}
 @media (max-width:1000px) and (min-width:701px) {
-  .board { aspect-ratio: 660 / 1000; }
-  .paper strong { font-size: 30px; }
   .seasons { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width:700px) {
-  .board { aspect-ratio: auto; height: clamp(1500px,410vw,2650px); margin-top: 48px; }
-  .desktopThread { display: none; }
-  .mobileThread { display: block; }
-  .pin { width: 86%; }
-  .pin:nth-child(1) { left: 2%; top: 2.4%; }
-  .pin:nth-child(2) { left: 11%; top: 21.6%; }
-  .pin:nth-child(3) { left: 2%; top: 40.8%; }
-  .pin:nth-child(4) { left: 11%; top: 60%; }
-  .pin:nth-child(5) { left: 2%; top: 79.2%; }
-  .paper { padding: 8px 8px 18px; }
-  .paper strong { font-size: 28px; margin: 16px 4px 0; }
-  .paper strong span { font-size: 25px; }
-  .number { width: 34px; height: 34px; top: -17px; left: calc(50% - 17px); border-width: 3px; }
-  .credit { margin: 10px 4px 0; }
   .seasons { grid-template-columns: minmax(0,1fr); gap: 32px; }
   .season > img { aspect-ratio: 1.5; }
   .seasonDetails h2 { font-size: 36px; }
 }
-@media (prefers-reduced-motion:reduce) { .paper, .paper strong span { transition: none; } }

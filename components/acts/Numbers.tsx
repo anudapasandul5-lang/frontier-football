@@ -1,6 +1,5 @@
 import raw from "@/content.js";
 import { parseContent, stats } from "@/lib/content-data";
-import { MicroLabel } from "@/components/primitives/MicroLabel";
 import { SplitReveal } from "@/components/primitives/SplitReveal";
 import { TickRule } from "@/components/primitives/TickRule";
 import { CountUpFigure } from "@/components/motion/CountUpFigure";
@@ -29,11 +28,6 @@ export function Numbers() {
   const data = parseContent(raw);
   const all = stats(data);
   if (all.length === 0) return null;
-
-  // No date recorded: no label, rather than "As of Invalid Date".
-  const asOf = all[0].asOf
-    ? new Date(`${all[0].asOf}T00:00:00Z`).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" })
-    : null;
 
   return (
     <section id="numbers" data-tone="bone" aria-labelledby="numbers-heading" className="canvas-night relative overflow-clip">
@@ -65,7 +59,7 @@ export function Numbers() {
               className="font-display text-display-l leading-[0.86] font-bold uppercase"
             />
             <div className="flex max-w-[44ch] flex-col gap-4">
-              {asOf ? <MicroLabel>As of {asOf}</MicroLabel> : null}
+              {/* "As of" date label removed (owner, 2026-12-01: "remove"); asOf stays in content.js. */}
               <p className="text-lead leading-relaxed text-bone">
                 {raw.milestones}
               </p>

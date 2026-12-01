@@ -58,7 +58,7 @@ export default async function HomeOption({ params }: { params: Promise<{ v: stri
       </p>
       <Intro />
       <SmoothScroll />
-      <Nav crestPriority floating />
+      <Nav crestPriority />
       <main data-still>
         <Hero />
         {option.body}

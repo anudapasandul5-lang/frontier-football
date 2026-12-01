@@ -39,15 +39,21 @@ export default function CommunityPage() {
   // wp-30 and wp-01 added last to fill the short final row (owner, 2026-11-28).
   // wp-29 (DSC_7669) and wp-30 (DSC_8333) replace wp-05 and wp-10: owner asked for photos the
   // site does not already use (2026-11-28). Both are new to the site; night not recorded.
-  const files: Record<string, number[]> = { ucl: [25, 2, 3, 26, 29, 1], final: [28, 7, 8, 9, 27, 30], eng: [11, 12, 13, 14], nor: [15, 16, 17, 18, 19], fra: [20, 21, 22, 23] };
+  const files: Record<string, number[]> = { ucl: [25, 2, 3, 26, 29, 1], final: [28, 7, 8, 9, 27, 31], eng: [11, 12, 13, 14], nor: [15, 16, 17, 18, 19], fra: [20, 21, 22, 23] };
   // wp-25 is the owner's group photo (2026-10-29). wp-27 and 28 are crops of DSC_2865 and
   // DSC_2906, night not recorded, so their alt text names no match.
-  const swapped = [14, 25, 26, 27, 28, 29, 30]; // wp-14 and wp-26: owner's DSC_7853 and an edited DSC_8650 (2026-10-29), night not recorded
+  const swapped = [14, 25, 26, 27, 28, 29, 31]; // wp-14 and wp-26: owner's DSC_7853 and an edited DSC_8650 (2026-10-29), night not recorded
   const highlights = order.map((key) => {
     const n = files[key].shift()!;
     const where = swapped.includes(n) ? "a" : `${night[key]}`;
     // wp-28 is a match-day photo by Ashan Senevirathne for ThePapare, not a watch party (owner, 2026-10-29).
-    const alt = n === 28 ? "Two fans pose together at a Frontier match day; photograph by ThePapare" : `Fans react together at ${where} watch party`;
+    // wp-31 (final watch party, highlight 214: the match on the big screen) replaces wp-30
+    // (owner, 2026-12-01: "change this picture", "the ball should be able to be seen", "it
+    // should be one from the watch parties").
+    const alt =
+      n === 28 ? "Two fans pose together at a Frontier match day; photograph by ThePapare"
+      : n === 31 ? "A fan holds up an Argentina flag in front of the big screen at the Spain v Argentina final watch party"
+      : `Fans react together at ${where} watch party`;
     const src = `/community/wp-${String(n).padStart(2, "0")}.webp`;
     return { src, alt, ...publicWebpSize(src) };
   });

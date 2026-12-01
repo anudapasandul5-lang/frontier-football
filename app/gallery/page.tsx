@@ -8,7 +8,6 @@ import { galleryChapters, type Chapter, type StoryAlbum } from "@/lib/gallery-st
 import { coverFor, reel, type ReelFrame } from "@/lib/highlights";
 import { NextPage } from "@/components/pages/NextPage";
 import { PageShell } from "@/components/pages/PageShell";
-import { Nav } from "@/components/primitives/Nav";
 import { SplitReveal } from "@/components/primitives/SplitReveal";import { phoneSrcSet } from "@/lib/phone-image";
 
 export const metadata: Metadata = { title: "Gallery" };
@@ -64,7 +63,6 @@ function ReelRow({ frames, drift, lead = false }: { frames: ReelFrame[]; drift: 
 function Reel() {
   return (
     <>
-    <Nav floating />
     <section data-tone="bone" data-chapter="Gallery" aria-labelledby="page-heading" className="canvas-night relative isolate flex min-h-svh flex-col gap-[clamp(1rem,3svh,2rem)] overflow-hidden pt-4 pb-6">
       {/* Hero photo behind the title and reel (owner, 2026-10-28): the phone
           filming the screen sits right, the title on the blurred left. */}
@@ -81,18 +79,19 @@ function Reel() {
       />
       <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/40 to-night/20" />
       <div aria-hidden="true" className="h-20 shrink-0" />
-      {/* Title a quarter smaller (owner, 2026-10-28).
-          Title and paragraph sit mid-height like the other page heroes
-          (PageHero); the paragraph replaced "The moments." (owner, 2026-10-29). */}
-      <div className="flex flex-1 flex-col justify-center px-[clamp(1rem,2.5vw,3rem)]">
+      {/* Title and paragraph match PageHero exactly (Thariq round, 2026-12-01:
+          one alignment rule): same headline size, same left edge, same start
+          height. The -1rem and the clamp offset this section's own pt-4 and gap. The paragraph
+          replaced "The moments." (owner, 2026-10-29). */}
+      <div className="flex flex-1 flex-col px-[clamp(1rem,2.5vw,3rem)] max-md:justify-center md:pt-[calc(38svh-5rem-1rem-clamp(1rem,3svh,2rem))]">
         <SplitReveal
           as="h1"
           id="page-heading"
           lines={["Gallery"]}
           lineClassName="last:text-yellow"
-          className="-ml-[0.045em] font-display text-[calc(min(clamp(3.375rem,18vw,15rem),24svh)*0.86)] leading-[0.84] font-bold uppercase"
+          className="font-display text-[calc(clamp(2.5rem,calc(7.4vw+36px),9.375rem)*0.6)] leading-[0.84] font-bold uppercase"
         />
-        <p className="mt-6 ml-[calc(clamp(1rem,6.5vw,5rem)-clamp(1rem,2.5vw,3rem))] max-w-[46ch] text-lead leading-[1.45] text-bone/90 lg:translate-y-[4px] [text-shadow:0_1px_10px_rgb(0_0_0/0.75)]">
+        <p className="mt-6 max-w-[46ch] text-lead leading-[1.45] text-bone/90 lg:translate-y-[4px] [text-shadow:0_1px_10px_rgb(0_0_0/0.75)]">
           {/* Facts from content.js: SZN 1-6, Ground Zero, Division 0, the watch
               parties, and aboutIntro's "two years in". */}
           Six seasons of the 4 x 4 Series, Ground Zero, Division 0 and every watch party in between. Two years of Frontier nights, one album at a time. Look closely. You might be in one.
@@ -121,25 +120,21 @@ function Cover({ album, className }: { album: StoryAlbum; className: string }) {
   );
 }
 
-/* No photo count or venue on the cards (plan, 2026-10-28). */
-function Meta({ album }: { album: StoryAlbum }) {
-  return album.pending ? <p className="micro !text-current/80">Photos coming soon</p> : <span />;
-}
-
-const open = (
-  <span className="micro !text-current inline-flex items-center gap-2">
-    Open album <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-  </span>
-);
-
 /* Seasons and tournaments as photo cards (owner, 2026-09-24: full-screen
    bands were too big, index rows hid the photos behind a hover). Three to a
-   row, 4:5, the name over the photo. An album whose own frames are
+   row, 4:5, the name over the photo. Four to a row from 1024px (owner, 2026-12-01:
+   "make the gallery cards smaller", "fix the look", then six a row was "too
+   small"). Every chapter uses these cards, watch parties too (owner,
+   2026-12-01: "make watch parties like that too"), three a row
+   ("but only three on each row") across the full width ("no big space
+   here"), each card near square from 1024px so it keeps the height he
+   picked. The foot is slim like the Who We Are run
+   grid, name and arrow, the champion under it. An album whose own frames are
    watermarked shows its clean Frontier photo if it has one; with none it is a
    yellow card carrying just the name. */
 function AlbumCards({ albums }: { albums: StoryAlbum[] }) {
   return (
-    <ul className="frame grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="frame grid gap-3 grid-cols-2 md:grid-cols-3 lg:grid-cols-3">
       {albums.map((album) => {
         // Watermarked albums have no clean cover; the inset (a clean Frontier
         // frame) stands in, never morphing, and with neither it is a yellow card.
@@ -153,57 +148,32 @@ function AlbumCards({ albums }: { albums: StoryAlbum[] }) {
           <li key={album.id}>
             <Card
               href={album.pending ? undefined! : `/albums/${album.id}`}
-              // Text at the foot (owner, 2026-10-29); crops keep the ball above it.
+              // Text on the photo, at the foot (owner, 2026-10-29; 2026-12-01: "put the text
+              // back on the photo"). 4:5 matches the season covers, so no ball is cropped off.
               className={`photo-frame group relative flex aspect-[4/5] flex-col justify-end overflow-hidden ${pic ? "text-bone" : "bg-yellow text-ink"}`}
             >
               {cover ? (
                 <Cover album={album} className="absolute inset-0 size-full object-cover object-[50%_30%] bg-night transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]" />
               ) : pic ? (
-                <img src={pic} srcSet={phoneSrcSet(pic)} sizes="(min-width: 768px) 33vw, 100vw" alt={album.photoAlt ?? ""} width={720} height={900} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover object-[50%_30%] bg-night transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]" />
+                <img src={pic} srcSet={phoneSrcSet(pic)} sizes="(min-width: 768px) 33vw, 50vw" alt={album.photoAlt ?? ""} width={720} height={900} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover object-[50%_30%] bg-night transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]" />
               ) : null}
-              {pic ? <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-night/90 via-night/15 via-40% to-transparent to-60%" /> : null}
-              <div className="relative flex flex-col gap-3 p-5 sm:p-6">
-                <h3 className="font-display text-display-m leading-[0.88] font-bold uppercase [text-wrap:balance]">{album.short ?? album.title}</h3>
+              {pic ? <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night via-night/60 to-transparent" /> : null}
+              <div className="relative flex flex-col gap-1 p-3 sm:p-5">
+                <h3 className="flex items-end justify-between gap-2 font-display text-[clamp(1.1rem,1.8vw,2rem)] leading-[0.95] font-bold uppercase [text-wrap:balance]">
+                  {album.short ?? album.title}
+                  {album.pending ? null : <span aria-hidden="true" className="text-[0.8em] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>}
+                </h3>
                 {album.champion ? (
-                  <p className="text-base leading-tight">
+                  <p className="text-xs leading-tight opacity-85 sm:text-base">
                     Champion <strong>{album.champion}</strong>
                   </p>
                 ) : null}
-                <div className={`flex items-center justify-between gap-4 border-t pt-3 ${pic ? "border-bone/30" : "border-ink/30"}`}>
-                  <Meta album={album} />
-                  {album.pending ? null : open}
-                </div>
+                {album.pending ? <p className="text-xs opacity-70">Photos coming soon</p> : null}
               </div>
             </Card>
           </li>
         );
       })}
-    </ul>
-  );
-}
-
-/* Watch parties are nights Frontier watched, not ran: smaller bands, side by
-   side, under one heading (stress test 1). The first two take half the row
-   each, the rest share thirds. */
-function WatchGrid({ albums }: { albums: StoryAlbum[] }) {
-  return (
-    <ul className="frame grid gap-2 min-[700px]:grid-cols-6 sm:gap-3">
-      {albums.map((album, i) => (
-        <li key={album.id} className={i < 2 ? "min-[700px]:col-span-3" : "min-[700px]:col-span-2"}>
-          <Link href={`/albums/${album.id}`} className={`photo-frame group relative block overflow-hidden text-bone ${i < 2 ? "h-[clamp(320px,62svh,620px)]" : "h-[clamp(300px,48svh,480px)]"}`}>
-            {/* Full-bleed cover, top-weighted so heads stay in (owner, 2026-11-28: match the old Vercel cards). */}
-            {album.photo ? <Cover album={album} className="absolute inset-0 size-full object-cover object-[50%_30%] bg-night transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]" /> : null}
-            <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-night/90 via-night/20 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-5 sm:p-6">
-              <h3 className="max-w-[16ch] font-display text-display-m leading-[0.9] font-bold uppercase [text-wrap:balance]">{album.title}</h3>
-              <div className="flex items-center justify-between gap-4 border-t border-bone/30 pt-3">
-                <Meta album={album} />
-                {open}
-              </div>
-            </div>
-          </Link>
-        </li>
-      ))}
     </ul>
   );
 }
@@ -216,11 +186,7 @@ function ChapterBlock({ chapter }: { chapter: Chapter }) {
           {chapter.label}
         </h2>
       </header>
-      {chapter.kind === "watch" ? (
-        <WatchGrid albums={chapter.albums} />
-      ) : (
-        <AlbumCards albums={chapter.albums} />
-      )}
+      <AlbumCards albums={chapter.albums} />
     </section>
   );
 }

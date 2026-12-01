@@ -112,7 +112,7 @@ export default function WhoWeAre() {
       </section>
 
       <section data-tone="bone" data-chapter="The run so far" aria-labelledby="run-heading" className="overflow-x-clip py-[clamp(2.5rem,7vh,4.5rem)]">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-12">
+        <div className="frame">
           <SplitReveal id="run-heading" lines={["The run so far"]} className="scroll-mt-24 font-display text-display-l leading-[0.86] font-bold uppercase" />
           <Scrapbook data={data} />
         </div>

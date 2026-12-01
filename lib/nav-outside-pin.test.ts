@@ -5,9 +5,9 @@ import { describe, expect, it } from "vitest";
 // Owner report (2026-11-28): the menu button vanished on Home. HeroHandoff's GSAP pin puts a
 // transform on its wrapper, and a transformed ancestor traps a position:fixed header inside it.
 const read = (rel: string) => fs.readFileSync(path.resolve(__dirname, "..", rel), "utf8");
-const MSG = "Render <Nav floating /> outside <HeroHandoff>, e.g. above <main> in the page.";
+const MSG = "Render <Nav /> outside <HeroHandoff>, e.g. above <main> in the page.";
 
-describe("floating nav stays outside HeroHandoff", () => {
+describe("fixed header stays outside HeroHandoff", () => {
   it("no component placed inside HeroHandoff renders the Nav", () => {
     for (const rel of ["components/acts/Hero.tsx", "components/acts/WhoWeAre.tsx"]) expect(read(rel), `${rel}: ${MSG}`).not.toMatch(/<Nav\b/);
   });

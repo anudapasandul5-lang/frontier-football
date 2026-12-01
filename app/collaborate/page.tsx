@@ -36,8 +36,9 @@ export default function Collaborate() {
         /* Source: Frontier's own event posters (Instagram cache, 2026-09-22 audit):
            4x4 Series at Athlete 360 Nugegoda, watch-alongs at Main Sports Bar. "Small-sided" = the 4x4 format. */
         <PageHero
+          accent="red"
           chapter="Collaborate"
-          lines={["Partner with us"]}
+          lines={["Partner with", "us"]}
           photo={{ src: "/heroes/collaborate-crowd.webp", alt: "Football fans react to a match together in a packed sports bar", position: "center" }}
         >
           Brands have shown up at Frontier tournaments, watch parties and Division 0. Here is who we reach and what a partner can do with us.
@@ -110,7 +111,7 @@ export default function Collaborate() {
       ) : null}
 
       {names.length > 0 ? (
-        <section data-tone="bone" data-chapter="Partners" aria-labelledby="partners-heading" className="canvas-bone relative overflow-hidden py-15 md:py-20">
+        <section data-tone="ink" data-chapter="Partners" aria-labelledby="partners-heading" className="canvas-white relative overflow-hidden py-15 md:py-20">
           {/* Full-width strip at the home page's logo size, no visible label (owner, 2026-10-28). */}
           <div className="relative">
             <h2 id="partners-heading" className="sr-only">Already alongside us</h2>
@@ -128,7 +129,7 @@ export default function Collaborate() {
                   <span className={type}>{p.name?.replace(/^@/, "")}</span>
                 );
                 // Same-size 4:3 logo tiles, baked in public/partners/tiles (owner, 2026-11-27).
-                const cell = p.logo ? `${item} aspect-[4/3] overflow-hidden rounded-[var(--radius-photo)] ring-1 ring-bone/15` : item;
+                const cell = p.logo ? `${item} aspect-[4/3] overflow-hidden rounded-[var(--radius-photo)]` : item;
                 return p.url ? (
                   <a key={p.name} href={p.url} className={`${cell} transition-opacity duration-150 hover:opacity-70`}>
                     {mark}

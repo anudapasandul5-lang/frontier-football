@@ -241,6 +241,14 @@
   color: var(--color-bone);
   --tone-muted: var(--color-muted);
 }
+/* White partner strip (Thariq round, 2026-12-01, pick A): partner logos sit
+   on white in their own colours, on Home and Collaborate. */
+@utility canvas-white {
+  --canvas: var(--color-bone);
+  background-color: var(--canvas);
+  color: var(--color-ink);
+  --tone-muted: var(--color-ink);
+}
 @utility canvas-green {
   --canvas: var(--color-green);
   background-color: var(--canvas);
@@ -285,15 +293,14 @@
   color: var(--tone-muted);
 }
 
-/* Container: ~1170px with wide gutters at 1920 (DESIGN.md), 16px on a phone. */
+/* Container: full width on the one side gutter the header, heroes and Home
+   use (16px phone, 38px at 1536, 48px from 1920). Was a centred 1170px box,
+   which put inner pages and the footer at 207px while the rest sat at 38px
+   (Thariq round, 2026-12-01: "fix all text alignment ... consistent
+   throughout all pages"). Text keeps its own ch caps for line length. */
 @utility frame {
   width: 100%;
-  max-width: 1170px;
-  margin-inline: auto;
-  padding-inline: 16px;
-  @media (width >= 48rem) {
-    padding-inline: 32px;
-  }
+  padding-inline: clamp(1rem, 2.5vw, 3rem);
 }
 
 @layer components {
@@ -413,62 +420,6 @@
    L0 PROTOTYPE (look approval only, branch l0-look). Menu, hard wipe and the
    View Transitions spike. Folded into real tickets once the owner approves.
    ------------------------------------------------------------------------- */
-
-/* Full-screen ink menu: a native modal <dialog>, so focus stays inside, the
-   page behind goes inert and Escape closes it with no JS. Opens with a hard
-   wipe down from the top, closes back up faster (asymmetric, emil). */
-.menu {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100dvh;
-  max-width: none;
-  max-height: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: var(--color-ink);
-  color: var(--color-bone);
-  overscroll-behavior: contain;
-}
-.menu::backdrop {
-  background: transparent;
-}
-:root[data-motion="on"] .menu {
-  clip-path: inset(0 0 0 0);
-  transition:
-    clip-path 420ms var(--ease-in-out),
-    display 420ms allow-discrete,
-    overlay 420ms allow-discrete;
-}
-:root[data-motion="on"] .menu:not([open]) {
-  clip-path: inset(0 0 100% 0);
-  transition-duration: 240ms;
-}
-@starting-style {
-  :root[data-motion="on"] .menu[open] {
-    clip-path: inset(0 0 100% 0);
-  }
-}
-/* The photo behind the hovered link. Desktop pointer only: on a phone the
-   menu is a plain list. */
-.menu__photo {
-  display: none;
-}
-@media (hover: hover) and (pointer: fine) {
-  .menu__photo {
-    display: block;
-    opacity: 0;
-    scale: 1.04;
-    transition:
-      opacity 200ms ease,
-      scale 600ms var(--ease-out);
-  }
-  .menu__item:is(:hover, :focus-within) .menu__photo {
-    opacity: 0.45;
-    scale: 1;
-  }
-}
 
 /* Hard image wipe: a diagonal broadcast-replay cut. A yellow slab crosses
    first, the photo follows 140ms behind it. The clip exists only in the
@@ -619,18 +570,22 @@
 }
 
 
-/* Floating header (home): fixed, tone-aware, hides on the way down. */
+/* Site header (Nav.tsx), fixed on every page. Transparent over the hero
+   (Anuda, 2026-12-01: "no border, it should be transparent"), with a soft
+   shade that fades to nothing so white links read over bright sky. Turns
+   night once the page scrolls (Menu sets data-scrolled) or the phone menu is
+   open, so links never sit on top of body text. */
 .site-header {
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
-  color: var(--color-ink);
-  transition:
-    color 250ms ease,
-    transform 450ms var(--ease-out);
+  background-color: transparent;
+  background-image: linear-gradient(rgb(10 10 10 / 0.55), transparent);
+  transition: background-color 0.3s ease;
 }
-.site-header[data-ui-tone="bone"] {
-  color: var(--color-bone);
+.site-header[data-scrolled],
+.site-header:has([aria-expanded="true"]) {
+  background-color: var(--color-night);
 }
 
 /* Hero weave: the wide gap between the two caps lines. It was the photo

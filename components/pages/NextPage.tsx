@@ -1,15 +1,9 @@
 import { Roll } from "@/components/primitives/Roll";
+import { pages } from "@/lib/routes";
 
 /* Every inner page ends by handing the reader on, in menu order, the way the
    home page's acts run into each other. The whole band is the link. */
-const order = [
-  { href: "/who-we-are", label: "Who We Are" },
-  { href: "/events", label: "Events" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/community", label: "Community" },
-  { href: "/collaborate", label: "Collaborate" },
-  { href: "/contact", label: "Contact" },
-];
+const order = pages.filter((p) => p.href !== "/");
 
 export function NextPage({ current }: { current: string }) {
   const i = order.findIndex((p) => p.href === current);

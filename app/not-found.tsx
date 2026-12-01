@@ -13,8 +13,8 @@ export default function NotFound() {
   return (
     <PageShell night>
       <section className="grid md:min-h-svh md:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]">
-        {/* The text column lines up with the nav and footer frame (1170px, centred) rather than the column edge. */}
-        <div className="frame flex flex-col justify-end py-12 md:justify-center md:py-20 min-[1170px]:pl-[calc((100vw-1170px)/2+32px)]">
+        {/* The text column uses the shared frame gutter, the same edge as the nav and footer. */}
+        <div className="frame flex flex-col justify-end py-12 md:justify-center md:py-20">
           <p className="micro">404 / Page not found</p>
           <h1 className="mt-5 font-display text-[calc(clamp(4rem,18vw,12rem)*0.6)] leading-[0.84] font-bold uppercase">
             Offside<span className="text-yellow">.</span>
