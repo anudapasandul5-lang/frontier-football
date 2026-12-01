@@ -281,7 +281,7 @@ const offers = (raw.collaborate as { offer: { photo: string; alt: string }[] }).
 const frames = (list: { src: string; alt: string }[]) => list.map((f) => photo(f.src, f.alt));
 
 const chapters: Chapter[] = [
-  { ...paths[0], frames: [paths[0].photo, ...frames(storyPhotos("4 x 4 Series")), ...frames(storyPhotos("Ground Zero").slice(0, 1))] },
+  { ...paths[0], frames: [paths[0].photo, ...frames(storyPhotos("4 x 4 Series")), ...frames(storyPhotos("Ground 0").slice(0, 1))] },
   { ...paths[1], frames: [paths[1].photo, ...frames(storyPhotos("Watch Parties"))] },
   { ...paths[2], frames: frames(offers) },
 ].map(({ photo: _photo, ...c }) => c);

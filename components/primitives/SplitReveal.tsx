@@ -14,6 +14,7 @@ export function SplitReveal({
   step = 55,
   smallStop = false,
   stopGap = false,
+  wordClass = {},
 }: {
   as?: ElementType;
   lines: string[];
@@ -25,6 +26,8 @@ export function SplitReveal({
   smallStop?: boolean;
   /* A small gap before the closing full stop; Akira sets it tight to the letter (owner, 2026-11-28). */
   stopGap?: boolean;
+  /* Colour single words, keyed by the word without its closing full stop (owner, 2026-12-02). */
+  wordClass?: Record<string, string>;
 }) {
   let i = 0;
   return (
@@ -38,7 +41,7 @@ export function SplitReveal({
           {line.split(" ").map((word, w, words) => (
             <Fragment key={w}>
               <span className="split__w">
-                <span className="split__i" style={{ "--d": `${i++ * step}ms` } as CSSProperties}>
+                <span className={`split__i ${wordClass[word.replace(/\.$/, "")] ?? ""}`} style={{ "--d": `${i++ * step}ms` } as CSSProperties}>
                   {smallStop && l === lines.length - 1 && w === words.length - 1 && word.endsWith(".") ? (
                     <>{word.slice(0, -1)}<span className={`text-[0.6em] ${stopGap ? "ml-[0.2em]" : ""}`}>.</span></>
                   ) : stopGap && l === lines.length - 1 && w === words.length - 1 && word.endsWith(".") ? (

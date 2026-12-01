@@ -23,7 +23,7 @@ export function Moment() {
       <div className="moment-stage mx-auto grid max-w-[1440px] items-center gap-8 bg-night px-4 py-[clamp(3.5rem,12vh,7rem)] md:grid-cols-[5fr_7fr] md:gap-[clamp(2rem,5vw,5rem)] md:px-8">
         <div>
           <span aria-hidden="true" className="mb-6 block h-1 w-16 bg-yellow" />
-          <p className="moment-label mb-6 font-display text-[calc(clamp(1.1rem,2.4vw,2.25rem)*0.77)] leading-[1] font-bold tracking-[0.04em] text-yellow uppercase">
+          <p className="moment-label mb-6 font-display text-[calc(clamp(1.1rem,2.4vw,2.25rem)*0.77)] leading-[1] font-bold text-yellow uppercase">
             Built by football. Powered by community.
           </p>
           <h2 id="moment-heading" className="font-serif text-[clamp(2.5rem,5.6vw,5.75rem)] leading-[0.9] text-bone uppercase text-balance">

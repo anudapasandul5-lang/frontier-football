@@ -4,9 +4,8 @@ import { competitionPhotos } from "@/lib/home-photos";
 import { phoneSrcSet } from "@/lib/phone-image";
 import { SplitReveal } from "@/components/primitives/SplitReveal";
 import { Roll } from "@/components/primitives/Roll";
-import { TickRule } from "@/components/primitives/TickRule";
 
-/* Act 5, one row per competition in time order: blue Ground Zero, teal Turf
+/* Act 5, one row per competition in time order: blue Ground 0, teal Turf
    Wars, green 4 x 4 Series, red Division 0.
 
    History, all owner calls: a pinned sideways slider (rejected twice,
@@ -41,7 +40,7 @@ export function Competitions() {
   const data = parseContent(raw);
   const competition = (name: string) => data.competitions.find((c) => c.name === name);
   const divisionZero = competition("Division 0");
-  const tournament = competition("Ground Zero");
+  const tournament = competition("Ground 0");
   const turfWars = competition("Turf Wars");
 
   const rows: Row[] = [];
@@ -105,7 +104,6 @@ export function Competitions() {
           with less dark between them (owner, 2026-11-27). The list shares that
           margin too, so it reads as part of the page, not a boxed insert. */}
       <div className="px-[clamp(1rem,2.5vw,3rem)]">
-        <TickRule />
         <SplitReveal
           as="h2"
           id="competitions-label"

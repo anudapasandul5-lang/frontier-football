@@ -64,18 +64,17 @@ function Reel() {
   return (
     <>
     <section data-tone="bone" data-chapter="Gallery" aria-labelledby="page-heading" className="canvas-night relative isolate flex min-h-svh flex-col gap-[clamp(1rem,3svh,2rem)] overflow-hidden pt-4 pb-6">
-      {/* Hero photo behind the title and reel (owner, 2026-10-28): the phone
-          filming the screen sits right, the title on the blurred left. */}
+      {/* Owner-picked watch-party group selfie, 2026-12-01. */}
       <img
-        src="/heroes/gallery-phone.webp"
-        srcSet={phoneSrcSet("/heroes/gallery-phone.webp")}
-        sizes="100vw"
-        alt="A fan films the big screen on a phone at a Frontier watch party at Main Sports Bar"
+        src="/heroes/gallery-selfie.webp"
+        srcSet={phoneSrcSet("/heroes/gallery-selfie.webp")}
+        sizes="(max-width: 767px) 150svh, 100vw"
+        alt="A fan holds a phone showing a group selfie at a Frontier watch party at Main Sports Bar"
         width={2400}
         height={1602}
         fetchPriority="high"
         decoding="async"
-        className="absolute inset-0 -z-10 size-full object-cover object-[70%_35%]"
+        className="absolute inset-0 -z-10 size-full object-cover object-center max-md:object-[35%_center]"
       />
       <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/40 to-night/20" />
       <div aria-hidden="true" className="h-20 shrink-0" />
@@ -83,7 +82,7 @@ function Reel() {
           one alignment rule): same headline size, same left edge, same start
           height. The -1rem and the clamp offset this section's own pt-4 and gap. The paragraph
           replaced "The moments." (owner, 2026-10-29). */}
-      <div className="flex flex-1 flex-col px-[clamp(1rem,2.5vw,3rem)] max-md:justify-center md:pt-[calc(38svh-5rem-1rem-clamp(1rem,3svh,2rem))]">
+      <div className="flex flex-1 flex-col px-[clamp(1rem,2.5vw,3rem)] pt-[max(0px,calc(clamp(2.5rem,6svh,4rem)-1rem-clamp(1rem,3svh,2rem)))] md:pt-[calc(70svh-5rem-1rem-clamp(1rem,3svh,2rem))]">
         <SplitReveal
           as="h1"
           id="page-heading"
@@ -92,9 +91,9 @@ function Reel() {
           className="font-display text-[calc(clamp(2.5rem,calc(7.4vw+36px),9.375rem)*0.6)] leading-[0.84] font-bold uppercase"
         />
         <p className="mt-6 max-w-[46ch] text-lead leading-[1.45] text-bone/90 lg:translate-y-[4px] [text-shadow:0_1px_10px_rgb(0_0_0/0.75)]">
-          {/* Facts from content.js: SZN 1-6, Ground Zero, Division 0, the watch
+          {/* Facts from content.js: SZN 1-6, Ground 0, Division 0, the watch
               parties, and aboutIntro's "two years in". */}
-          Six seasons of the 4 x 4 Series, Ground Zero, Division 0 and every watch party in between. Two years of Frontier nights, one album at a time. Look closely. You might be in one.
+          Six seasons of the 4 x 4 Series, Ground 0, Division 0 and every watch party in between. Two years of Frontier nights, one album at a time. Look closely. You might be in one.
         </p>
       </div>
       {/* Full-screen hero, reel along its foot (owner, 2026-10-28, later the
@@ -132,6 +131,12 @@ function Cover({ album, className }: { album: StoryAlbum; className: string }) {
    grid, name and arrow, the champion under it. An album whose own frames are
    watermarked shows its clean Frontier photo if it has one; with none it is a
    yellow card carrying just the name. */
+const cardPositions: Record<string, string> = {
+  "szn-2": "object-bottom",
+  "szn-3": "object-[58%_center]",
+  "wa-semi-eng-arg": "object-[40%_center]",
+};
+
 function AlbumCards({ albums }: { albums: StoryAlbum[] }) {
   return (
     <ul className="frame grid gap-3 grid-cols-2 md:grid-cols-3 lg:grid-cols-3">
@@ -153,14 +158,25 @@ function AlbumCards({ albums }: { albums: StoryAlbum[] }) {
               className={`photo-frame group relative flex aspect-[4/5] flex-col justify-end overflow-hidden ${pic ? "text-bone" : "bg-yellow text-ink"}`}
             >
               {cover ? (
-                <Cover album={album} className="absolute inset-0 size-full object-cover object-[50%_30%] bg-night transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]" />
+                <Cover album={album} className={`absolute inset-0 size-full object-cover ${cardPositions[album.id] ?? "object-[50%_30%]"} bg-night transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]`} />
               ) : pic ? (
                 <img src={pic} srcSet={phoneSrcSet(pic)} sizes="(min-width: 768px) 33vw, 50vw" alt={album.photoAlt ?? ""} width={720} height={900} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover object-[50%_30%] bg-night transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]" />
               ) : null}
+              {/* In the top corner, not under the name, so every name in a row sits on one line (owner, 2026-12-02). */}
+              {album.pending ? <p className="absolute top-3 left-3 rounded-full bg-night/70 px-2.5 py-1 text-xs text-bone sm:top-5 sm:left-5">Photos coming soon</p> : null}
               {pic ? <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night via-night/60 to-transparent" /> : null}
               <div className="relative flex flex-col gap-1 p-3 sm:p-5">
-                <h3 className="flex items-end justify-between gap-2 font-display text-[clamp(1.1rem,1.8vw,2rem)] leading-[0.95] font-bold uppercase [text-wrap:balance]">
-                  {album.short ?? album.title}
+                {/* One-name cards (Ground 0, Division 0) match the 4 x 4 Series size (owner, 2026-12-02). */}
+                <h3 className={`flex items-end justify-between gap-2 font-display ${album.id.startsWith("szn-") ? "text-yellow" : ""} ${album.id.startsWith("szn-") || !(album.short ?? album.title).includes(": ") ? "text-[clamp(1.5rem,2.6vw,2.75rem)]" : "text-[clamp(1.1rem,1.8vw,2rem)]"} leading-[0.95] font-bold uppercase [text-wrap:balance]`}>
+                  <span>
+                    {(() => {
+                      // "World Cup Semi-final: Spain vs France": the stage before the colon in yellow (owner, 2026-12-02).
+                      const name = album.short ?? album.title;
+                      const cut = name.indexOf(": ");
+                      // Names with no stage (Ground 0, Turf Wars, Division 0) are yellow whole (owner, 2026-12-02); not on a yellow card.
+                      return cut < 0 ? <span className={pic ? "text-yellow" : ""}>{name}</span> : (<><span className="block text-yellow">{name.slice(0, cut)}</span>{name.slice(cut + 2)}</>);
+                    })()}
+                  </span>
                   {album.pending ? null : <span aria-hidden="true" className="text-[0.8em] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>}
                 </h3>
                 {album.champion ? (
@@ -168,7 +184,6 @@ function AlbumCards({ albums }: { albums: StoryAlbum[] }) {
                     Champion <strong>{album.champion}</strong>
                   </p>
                 ) : null}
-                {album.pending ? <p className="text-xs opacity-70">Photos coming soon</p> : null}
               </div>
             </Card>
           </li>

@@ -3,15 +3,14 @@ import { recorded, whatsappHref, type Raw } from "./content-data";
 /* The Community page's logic (plan L7). Each button opens a prefilled WhatsApp
    enquiry to Frontier's number, never a form (CONTEXT.md). The league is planned,
    not open (2026-11-27), so the buttons ask to hear when it starts; they do not
-   register anyone. One for a team, one for a solo player, each with its own text so Frontier can tell them apart
-   before anyone types. An unrecorded message drops its button rather than
+   register anyone. One "Play with us" button for teams and solo players alike
+   (owner, 2026-12-02). An unrecorded message drops its button rather than
    opening a blank chat. */
 export function registrations(content: Raw) {
   const number = content?.contact?.whatsapp;
   const league = content?.league ?? {};
   return [
-    { label: "Ask about a team place", message: league.teamMessage },
-    { label: "Ask about playing solo", message: league.freeAgentMessage },
+    { label: "Play with us", message: league.playMessage }, // one button (owner, 2026-12-02)
   ].flatMap(({ label, message }) => {
     // whatsappHref still opens a chat with no text; that is not an enquiry.
     const href = recorded(message) ? whatsappHref(number, message) : null;

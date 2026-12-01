@@ -7,10 +7,9 @@
 import { phoneSrcSet } from "@/lib/phone-image";
 import { publicWebpSize } from "@/lib/webp-size";
 
-export type StripPhoto = { src: string; alt: string };
+export type StripPhoto = { src: string; alt: string; zoom?: number };
 
-/* Every photo whole, never cropped (owner, 2026-11-27): one justified row,
-   each photo as wide as its real shape needs, all the same height. */
+/* One justified row; photos stay whole unless the owner requests a zoom. */
 export function PhotoStrip({ photos }: { photos: StripPhoto[] }) {
   return (
     <section aria-label="Photographs" className="frame py-[clamp(2rem,6vh,3.5rem)]">
@@ -19,8 +18,8 @@ export function PhotoStrip({ photos }: { photos: StripPhoto[] }) {
         {photos.map((p, i) => {
           const { w, h } = publicWebpSize(p.src);
           return (
+            <div key={p.src} style={{ flexGrow: w / h, flexBasis: 0, aspectRatio: `${w} / ${h}` }} className={`photo-frame min-w-0 overflow-hidden rounded-[var(--radius-photo)] ${i === 0 ? "max-sm:basis-full!" : ""}`}>
             <img
-              key={p.src}
               src={p.src}
               srcSet={phoneSrcSet(p.src)}
               sizes={i === 0 ? "(min-width: 640px) 33vw, 100vw" : "(min-width: 640px) 33vw, 50vw"}
@@ -29,9 +28,10 @@ export function PhotoStrip({ photos }: { photos: StripPhoto[] }) {
               height={h}
               loading="lazy"
               decoding="async"
-              style={{ flexGrow: w / h, flexBasis: 0 }}
-              className={`photo-depth block h-auto min-w-0 ${i === 0 ? "max-sm:basis-full!" : ""}`}
+              style={{ scale: p.zoom }}
+              className="block h-full w-full bg-night object-contain"
             />
+            </div>
           );
         })}
       </div>

@@ -43,15 +43,15 @@
 
 export default {
   // Signed-off website copy containing event facts (owner, 2026-10-07).
-  milestones: "It started with Ground Zero. Then came Turf Wars, the 4 x 4 Series, watch parties and Division 0, our FC 26 tournament. Every one added another chapter. The numbers below show how far it has come.",
+  milestones: "It started with Ground 0. Then came Turf Wars, the 4 x 4 Series, watch parties and Division 0, our FC 26 tournament. Every one added another chapter. The numbers below show how far it has come.",
   // Each story's collage on the Community page. Photos must be landscape.
   communityStories: [
-    { name: "Ground Zero", body: "It all began here. One night on turf in Colombo, in 2024. Players came with something to prove, the crowd came to see it, and nobody who was there forgot it. Every Frontier night since traces back to this one.",
+    { name: "Ground 0", body: "It all began here. One night on turf in Colombo, in 2024. Players came with something to prove, the crowd came to see it, and nobody who was there forgot it. Every Frontier night since traces back to this one.",
     credit: "Photos: ThePapare",
     photos: [
-      { src: "/pages/story-ground-zero-1.webp", alt: "Two players race for the ball in a women's match at Ground Zero" },
-      { src: "/pages/story-ground-zero-2.webp", alt: "A player drives at two defenders at Ground Zero" },
-      { src: "/pages/story-ground-zero-3.webp", alt: "Two players square up over the ball at Ground Zero" },
+      { src: "/pages/story-ground-zero-1.webp", alt: "Two players race for the ball in a women's match at Ground 0" },
+      { src: "/pages/story-ground-zero-2.webp", alt: "A player drives at two defenders at Ground 0" },
+      { src: "/pages/story-ground-zero-3.webp", alt: "Two players square up over the ball at Ground 0" },
     ] },
     { name: "4 x 4 Series", body: "Six seasons. One venue. The same turf, new rivalries every season, and a place that started to feel like home. Every season added more faces, more goals and more stories worth telling.",
     photos: [
@@ -121,7 +121,7 @@ export default {
       // `npm run albums:papare -- szn-5`. Photographer marks and credit remain
       // visible on the selected photograph and the complete album.
       albumId: "szn-5",
-      champion: "Panadura",
+      champion: "Panadura FC", // owner, 2026-12-02
       note: "TODO",
       runnerUp: "TODO",
       goldenBoot: "TODO",
@@ -241,8 +241,9 @@ export default {
       // Frontier's first tournament, from before the rebrand. Shown with no
       // year, on purpose. It ran as the "Frontier Futsal Tournament" (that is
       // ThePapare's title for the album); the owner renamed it here on
-      // 2026-09-24, then Ground Zero on 2026-10-07. The albumId stays unchanged.
-      name: "Ground Zero",
+      // 2026-09-24, then Ground 0 on 2026-10-07. The albumId stays unchanged.
+      // Shown as "Ground 0", not "Ground Zero" (owner, 2026-12-02).
+      name: "Ground 0",
       // The photos are ThePapare's (album 10932), imported with
       // `npm run albums:papare -- frontier-futsal`. They are watermarked, so
       // the album credits "Photos: ThePapare" and they are never used as a
@@ -260,7 +261,7 @@ export default {
       // Deshan/ThePapare watermark and credit kept. Refreshed 2026-10-28 from
       // the owner's photo folder: the champions with the trophy.
       photo: "/champions/ground-zero.webp",
-      photoAlt: "The Ground Zero champions hold the trophy at Club Fusion; photograph by ThePapare",
+      photoAlt: "The Ground 0 champions hold the trophy at Club Fusion; photograph by ThePapare",
       photoCredit: "Milinda Deshan / ThePapare",
       date: "TODO",
       // Club Fusion signage is visible in ThePapare's photos. Confirm before
@@ -270,7 +271,7 @@ export default {
     },
     {
       // Back on the site (owner, 2026-10-07: "add turf wars throughout the
-      // site"). It ran after Ground Zero and before the 4x4 Series.
+      // site"). It ran after Ground 0 and before the 4x4 Series.
       name: "Turf Wars",
       beforeSeries: true,
       // TODO: the owner is sending the Google Drive photo folder. Add it to
@@ -345,10 +346,12 @@ export default {
   // which is what it did before anybody said when they happened.
   watchAlongsAfter: 5,
 
+  // Names per the owner, 2026-12-02: the stage before the colon prints in yellow.
   watchAlongs: [
     {
       // The name shown on the card. This is the one line that must be filled in.
-      name: "Final: Spain vs Argentina",
+      // Shown as "WC 2026 ..." (owner, 2026-12-02); alt text keeps "World Cup" for screen readers.
+      name: "WC 2026 Final: Spain vs Argentina",
       // Which album on this site the "View photos" button opens. It matches a
       // file in public/albums/, written by `npm run albums:sync`. Leave it as
       // "TODO" and the card still shows, saying the photos are on the way.
@@ -365,7 +368,7 @@ export default {
       driveFolder: "https://drive.google.com/drive/folders/1hOfEz1uHcPT0fx8Ca4Dv86bhcj7WMMsU",
     },
     {
-      name: "Semi-final: England vs Argentina",
+      name: "WC 2026 Semi-final: England vs Argentina",
       albumId: "wa-semi-eng-arg",
       note: "TODO",
       photo: "/champions/wa-semi-eng-arg.webp",
@@ -375,7 +378,7 @@ export default {
       driveFolder: "https://drive.google.com/drive/folders/1MFdyJn1AwLtSq_Flkg8PB_EqFX1a15CV",
     },
     {
-      name: "Semi-final: Spain vs France",
+      name: "WC 2026 Semi-final: Spain vs France",
       albumId: "wa-semi-esp-fra",
       note: "TODO",
       photo: "/champions/wa-semi-esp-fra.webp",
@@ -385,7 +388,7 @@ export default {
       driveFolder: "https://drive.google.com/drive/folders/15y_x5dnOdsGQvmjPm0JaIqeLpoGWB5BM",
     },
     {
-      name: "Norway vs England",
+      name: "WC 2026 Quarter-final: Norway vs England",
       albumId: "wa-norway-england",
       note: "TODO",
       photo: "/champions/wa-norway-england.webp",
@@ -397,7 +400,7 @@ export default {
     {
       // Not part of the same run of matches as the four above, but it is still
       // a night in front of a screen, so it belongs in this group.
-      name: "UCL Final Night",
+      name: "Champions League Final: Arsenal vs PSG", // "Night" dropped (owner, 2026-12-02)
       albumId: "wa-ucl-final-night",
       note: "TODO",
       photo: "/champions/wa-ucl-final-night.webp",
@@ -676,6 +679,8 @@ export default {
   // existed: Address, Nutrimax, Athlete 360, Reignite, Iodex). Logos with their
   // own coloured ground keep it; the rest sit on white. A new logo needs a
   // 640x480 tile the same way, or it will not match the others.
+  // 2026-12-02, owner: logos must read the same size. After adding or
+  // replacing a tile, run `node scripts/partner-tiles.mjs` to resize it to match, the site shows the tile itself (no circle, owner 2026-12-02).
   // TO ADD A PARTNER: copy a { ... } line and change the name.
   // TO REMOVE ONE: delete its line.
   // ==========================================================================
@@ -700,6 +705,9 @@ export default {
     { name: "The Vibe", brand: "The Vibe, styled by Abans", logo: "/partners/tiles/the-vibe.webp", url: "TODO" },
     { name: "Crepe Runner", logo: "/partners/tiles/crepe-runner.webp", url: "TODO" },
     { name: "Pixels N Pints", logo: "/partners/tiles/pixels-n-pints.webp", url: "TODO" },
+    // Added 2026-12-02 on the owner's word. Logo: Wikimedia Commons
+    // File:Under_armour_logo.svg (public domain).
+    { name: "Under Armour", logo: "/partners/tiles/under-armour.svg", url: "TODO" },
   ],
 
   // ==========================================================================
@@ -757,10 +765,10 @@ export default {
   //   details   the facts a team needs before registering. Each one shows as a
   //             label and a value. Replace every TODO with the real answer;
   //             a TODO row is left off the page.
-  //   teamMessage / freeAgentMessage
-  //             what gets typed into WhatsApp for the person, one per button,
-  //             so you can tell a team from a free agent before they type.
-  //             Sent to contact.whatsapp below. Leave one as "TODO" and its
+  //   playMessage
+  //             what gets typed into WhatsApp for the person behind the one
+  //             "Play with us" button (owner, 2026-12-02: one button, not two).
+  //             Sent to contact.whatsapp below. Leave it as "TODO" and the
   //             button disappears.
   // ==========================================================================
   league: {
@@ -779,8 +787,7 @@ export default {
       { label: "Entry", value: "TODO" },
     ],
     // Enquiries, not registrations (the league is not open yet).
-    teamMessage: "Hi Frontier, I'd like to hear when Sunday Socials open. I have a team.",
-    freeAgentMessage: "Hi Frontier, I'd like to hear when Sunday Socials open. I'm a solo player looking for a team.",
+    playMessage: "Hi Frontier, I'd like to play. Please tell me when Sunday Socials open.",
   },
 
   links: [
@@ -912,34 +919,39 @@ export default {
     // would be two rule breaks at once. It waits for the owner.
     // UPDATE 2026-09-22: the owner confirmed Red Bull (branding, activation and
     // drinks at Alpha Tournament; not paid), so it is now in PARTNERS below.
+    // 2026-12-02, owner: longer bodies. Each added line uses only facts recorded
+    // in this file (partners notes, Division 0 announcement); no new claims.
+    // Owner, 2026-12-02: no partner names in Enhanced visibility or Branding;
+    // their example lines became plain offers.
     offer: [
       {
         title: "Enhanced visibility",
-        body: "Be in front of football fans at the event and in the posts after it. Hype Bam was in fans’ hands at our watch parties at Main Sports Bar.",
+        body: "Be in front of football fans at the event and in the posts after it. Your product can be in fans’ hands at our watch parties and in the photos we share after. Our photos and posts carry the night to the people who could not be there.",
         photo: "/pages/offer-visibility-can.webp",
         alt: "A fan drinks a Hype Bam energy drink at a Frontier watch party at Main Sports Bar",
       },
       {
         title: "Community engagement",
-        body: "Meet fans face to face. Our watch parties bring supporters together in their team’s colours, flags and all.",
+        body: "Meet fans face to face. Our watch parties bring supporters together in their team’s colours, flags and all. From 4 x 4 Series match days to big-game nights at Main Sports Bar, you talk to fans where they already are.",
         photo: "/pages/collab-community.webp",
         alt: "Supporters pose with Argentina flags at the World Cup final watch party",
       },
       {
         title: "Customizable opportunities",
-        body: "Show up in the way that suits your product. Iodex showed up pitch-side under the floodlights; Red Bull ran branding, an activation and drinks at the Alpha Tournament.",
+        // Owner, 2026-12-02: no partner names in this one.
+        body: "Show up in the way that suits your product: pitch-side under the floodlights, a branded activation, drinks on the night or a stand on site. Tell us what you want to try and we will shape it around the event.",
         photo: "/pages/offer-custom.webp",
         alt: "A hand holds up an Iodex spray under the pitch floodlights",
       },
       {
         title: "Product distribution",
-        body: "Put your product in players’ hands. Partner prize boxes went to the winners at the SZN 6 presentation.",
+        body: "Put your product in players’ hands. Partner prize boxes went to the winners at the SZN 6 presentation. Drinks, samples or prizes: fans try your product on the night, not just see it.",
         photo: "/pages/collab-prizes.webp",
         alt: "A player receives an award and a partner prize box at the SZN 6 presentation",
       },
       {
         title: "Branding opportunities",
-        body: "Put your name on the night, on site and online. Division 0, our PS5 FC26 tournament, was co-presented with Seixed and Address.lk.",
+        body: "Put your name on the night, on site and online. Your name can sit beside ours on the event poster and the announcement posts.",
         photo: "/pages/collab-partner-can.webp",
         alt: "Hype cans beside Frontier and Main Sports Bar cards at the UCL final watch party",
       },

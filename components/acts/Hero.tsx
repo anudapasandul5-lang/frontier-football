@@ -44,14 +44,14 @@ export function Hero() {
         <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 -inset-y-16 -z-10 bg-[radial-gradient(ellipse_at_50%_70%,rgba(10,10,10,0.8),rgba(10,10,10,0.4)_45%,transparent_70%)]" />
         <div className="flex flex-col items-center">
           {/* Tighter word gaps: Akira's space is wide (owner, 2026-11-28). */}
-          {/* One line from laptop width up (owner, 2026-11-28); the line is ~27x the font size wide, so 3.3vw fits. Phones wrap. */}
-          <h1 className="max-w-[20ch] font-display [word-spacing:-0.12em] text-[calc(clamp(2.5rem,5.2vw,5rem)*0.7)] leading-[0.88] font-bold text-bone uppercase lg:max-w-none lg:text-[min(3.3vw,4.5rem)] lg:whitespace-nowrap">
+          {/* One line from laptop width up (owner, 2026-11-28); the line is ~27x the font size wide, so 3.3vw fits. Phones wrap. Smaller, 2.6vw (owner, 2026-12-02). */}
+          <h1 className="max-w-[20ch] font-display text-[calc(clamp(2.5rem,5.2vw,5rem)*0.6)] leading-[0.88] font-bold text-bone uppercase lg:max-w-none lg:text-[min(2.6vw,3.5rem)] lg:whitespace-nowrap">
             Football, community and {/* Gap before the full stop (owner, 2026-11-28): Akira sets it tight to the E. */}
             <span className="text-yellow">culture<span className="ml-[0.12em]">.</span></span>
           </h1>
           <p className="mt-5 max-w-[48ch] text-lead text-muted [text-shadow:0_1px_12px_rgba(10,10,10,0.9)]">
             {/* Concrete line (2026-11-27): "platform" already appears twice further down Home. */}
-            Tournaments, watch parties and football culture in Colombo, since <span className="text-yellow">2024.</span>
+            Transforming football culture in Sri&nbsp;Lanka since <span className="text-yellow">2024.</span>
           </p>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-3">

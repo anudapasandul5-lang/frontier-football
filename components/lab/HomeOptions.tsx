@@ -158,7 +158,7 @@ const wall: WallPhoto[] = [
   ["partner", "/pages/offer-visibility-can.webp", "A fan drinks a Hype Bam energy drink at a Frontier watch party at Main Sports Bar"],
   ["play", "/champions/szn-3.webp", "Ramadan FC with medals and the 4 x 4 Series SZN 3 trophy"],
   ["watch", "/pages/collab-community.webp", "Supporters pose with Argentina flags at the World Cup final watch party"],
-  ["play", "/pages/story-ground-zero-2.webp", "A player drives at two defenders at Ground Zero"],
+  ["play", "/pages/story-ground-zero-2.webp", "A player drives at two defenders at Ground 0"],
   ["partner", "/pages/collab-prizes.webp", "A player receives an award and a partner prize box at the SZN 6 presentation"],
   ["watch", "/champions/wa-ucl-final-night.webp", "Two supporters embrace during the Champions League final watch party"],
   ["play", "/champions/division-0.webp", "The Division 0 winner holds the trophy beside a Frontier screen at Pixels N Pints"],

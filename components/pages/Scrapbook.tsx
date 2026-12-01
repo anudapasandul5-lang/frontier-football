@@ -7,27 +7,26 @@ type Photo = { photo: string | null; photoAlt: string | null; photoCredit?: stri
 type Album = { albumId: string | null; driveFolder: string | null };
 const albumHref = (item?: Album) => item?.albumId ? `/albums/${encodeURIComponent(item.albumId)}` : item?.driveFolder;
 
-/* Timeline photos are cropped for the frame's 1.6:1 shape. Ground Zero keeps
+/* Timeline photos are cropped for the frame's 1.6:1 shape. Ground 0 keeps
    its watermark whole; Division 0 uses the owner's selected event photo. */
 const runPhotos: Record<string, { photo: string; photoAlt: string }> = {
-  "Ground Zero": { photo: "/pages/run-ground-zero.webp", photoAlt: "Two players race for the ball in a women's match at Ground Zero; photograph by ThePapare" },
+  "Ground 0": { photo: "/pages/run-ground-zero.webp", photoAlt: "Two players race for the ball in a women's match at Ground 0; photograph by ThePapare" },
   "Turf Wars": { photo: "/pages/run-turf-wars.webp", photoAlt: "Turf Wars players and organisers together with a trophy at Club Fusion" },
   "4 x 4 Series": { photo: "/pages/run-4x4.webp", photoAlt: "SZN 6 runners-up with their medals and the trophy" },
   "Watch Parties": { photo: "/pages/run-watch-parties.webp", photoAlt: "A supporter laughs with her friends at the Norway v England watch party" },
   "Division 0": { photo: "/pages/run-division-0.webp", photoAlt: "Two players with controllers face a football video game screen at Division 0" },
 };
 
-/* The five run entries in the approved order, shared by the board and the
+/* Turf Wars left this grid (owner, 2026-12-02); it stays in the gallery.
+   The run entries in the approved order, shared by the board and the
    replacement takes on /lab/run (Thariq feedback round, 2026-12-01). */
 export function runPins(data: Content) {
-  const ground = data.competitions.find((item) => item.name === "Ground Zero");
-  const turf = data.competitions.find((item) => item.name === "Turf Wars");
+  const ground = data.competitions.find((item) => item.name === "Ground 0");
   const division = data.competitions.find((item) => item.name === "Division 0");
   const series = [...data.seasons].sort((a, b) => b.season - a.season).find((item) => item.photo);
   const party = data.watchAlongs.find((item) => item.photo);
   const pins = [
-    { name: "Ground Zero", item: ground, href: albumHref(ground) },
-    { name: "Turf Wars", item: turf, href: albumHref(turf) },
+    { name: "Ground 0", item: ground, href: albumHref(ground) },
     { name: "4 x 4 Series", item: series, href: data.seasons.length ? "/who-we-are/4x4-series" : null },
     { name: "Watch Parties", item: party, href: party ? "/gallery#watch-parties" : null },
     { name: "Division 0", item: division, href: albumHref(division) },
@@ -46,22 +45,24 @@ function runFacts(name: string, data: Content) {
 
 /* The run so far as a photo grid (Thariq feedback round, 2026-12-01: "change
    it completely to something else, not this board thing"; Anuda picked take F
-   on /lab/run). The 4 x 4 Series, the core format, gets the big tile; the DOM
+   on /lab/run). 4 x 4 Series and Watch Parties are two same-size tall tiles,
+   then Ground 0 and Division 0 stack at the end (owner, 2026-12-02); the DOM
    keeps the approved order, so phones, screen readers and the keyboard read
-   Ground Zero first. Names sit on a dark fade; photos stay whole. */
+   Ground 0 first. Names sit on a dark fade; photos stay whole. */
 export function Scrapbook({ data }: { data: Content }) {
   const pins = runPins(data);
   return (
-    <ol className="mt-[clamp(2.5rem,6vh,4rem)] grid list-none gap-4 p-0 md:grid-flow-dense md:grid-cols-4">
+    <ol className="mt-[clamp(2.5rem,6vh,4rem)] grid list-none gap-4 p-0 md:grid-flow-dense md:grid-cols-3">
       {pins.map(({ name, item, href, photo }) => {
         const big = name === "4 x 4 Series";
+        const tall = name in TALL;
         const facts = runFacts(name, data);
         const line = facts.line.filter(Boolean).join(" · ");
         const credit = item && "photoCredit" in item ? item.photoCredit : null;
         const body = <>
-          {photo ? <PinPhoto item={photo} name={name} /> : null}
+          {photo ? <PinPhoto item={photo} name={name} tall={tall} /> : null}
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night via-night/70 to-transparent p-5 pt-16">
-            <strong className={`flex items-baseline justify-between gap-3 font-display leading-[0.9] font-bold uppercase ${big ? "text-[clamp(2rem,3.6vw,4rem)]" : "text-[clamp(1.25rem,1.6vw,1.75rem)]"}`}>
+            <strong className={`flex items-baseline justify-between gap-3 font-display leading-[0.9] font-bold uppercase ${tall ? "text-[clamp(1.5rem,2.2vw,2.25rem)]" : "text-[clamp(1.25rem,1.6vw,1.75rem)]"}`}>
               {name}{href ? <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span> : null}
             </strong>
             {big && line ? <p className="mt-3 text-base text-bone/70">{line}</p> : null}
@@ -71,7 +72,7 @@ export function Scrapbook({ data }: { data: Content }) {
         </>;
         const tile = "group relative block h-full overflow-hidden rounded-[var(--radius-photo)] bg-ink text-bone focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-yellow";
         return (
-          <li key={name} className={`scrapbook-reveal ${big ? "md:col-span-2 md:col-start-1 md:row-span-2 md:row-start-1" : ""}`}>
+          <li key={name} className={`scrapbook-reveal ${big ? "md:col-start-1 md:row-span-2 md:row-start-1" : tall ? "md:col-start-2 md:row-span-2 md:row-start-1" : ""}`}>
             {href ? <Link href={href} className={tile}>{body}</Link> : <div className={tile}>{body}</div>}
           </li>
         );
@@ -80,7 +81,20 @@ export function Scrapbook({ data }: { data: Content }) {
   );
 }
 
-function PinPhoto({ item, name }: { item: Photo; name: string }) {
+// Tall tiles swap in a portrait photo from md up (0.74-0.8 wide), so it fills the
+// tall tile nearly edge to edge uncropped. One alt covers both photos of each tile.
+const TALL: Record<string, { src: string; alt: string }> = {
+  "4 x 4 Series": { src: "/pages/gallery-szn-6.webp", alt: "Players on the turf at 4 x 4 Series SZN 6" },
+  "Watch Parties": { src: "/community/wp-18.webp", alt: "Supporters laugh and cheer together at the Norway v England watch party" },
+};
+
+function PinPhoto({ item, name, tall = false }: { item: Photo; name: string; tall?: boolean }) {
+  if (tall) return <picture>
+    <source media="(min-width: 768px)" srcSet={TALL[name].src} />
+    <img src={item.photo!} srcSet={phoneSrcSet(item.photo!)} sizes="100vw" alt={TALL[name].alt}
+      width={1200} height={750} loading="lazy" decoding="async"
+      className="block aspect-[1.6] w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none md:absolute md:inset-0 md:aspect-auto md:h-full" />
+  </picture>;
   return <img src={item.photo!} srcSet={item.photoCredit ? undefined : phoneSrcSet(item.photo!)}
     sizes="(max-width: 767px) 100vw, 25vw" alt={item.photoAlt ?? name}
     width={1200} height={750} loading="lazy" decoding="async"

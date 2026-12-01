@@ -387,59 +387,59 @@ export const highlights: Record<string, Highlight[]> = {
 export type ReelFrame = { src: string; w: number; h: number; alt: string; albumId: string | null };
 export const reel: ReelFrame[] = [
   {
-    "src": "/gallery/reel/szn-6-160.webp",
-    "w": 630,
-    "h": 420,
-    "alt": "A player strikes the ball under the floodlights at 4 x 4 Series SZN 6",
-    "albumId": "szn-6"
-  },
-  {
-    "src": "/gallery/reel/wa-final-esp-arg-55.webp",
+    "src": "/gallery/reel/wa-ucl-final-night-185.webp",
     "w": 629,
     "h": 420,
-    "alt": "Friends watch the World Cup final from the terrace",
-    "albumId": "wa-final-esp-arg"
+    "alt": "A supporter in a Barcelona shirt claps as fans watch behind him",
+    "albumId": "wa-ucl-final-night"
   },
   {
-    "src": "/gallery/reel/szn-1-85.webp",
+    "src": "/gallery/reel/szn-1-47.webp",
     "w": 630,
     "h": 420,
-    "alt": "Players contest a header at 4 x 4 Series SZN 1",
+    "alt": "Two players challenge for the ball beside the net",
     "albumId": "szn-1"
   },
   {
-    "src": "/gallery/reel/wa-semi-eng-arg-12.webp",
-    "w": 629,
-    "h": 420,
-    "alt": "Supporters watch England v Argentina in a packed bar",
-    "albumId": "wa-semi-eng-arg"
-  },
-  {
-    "src": "/gallery/reel/szn-4-40.webp",
-    "w": 629,
-    "h": 420,
-    "alt": "Partner prize boxes and a trophy at 4 x 4 Series SZN 4",
-    "albumId": "szn-4"
-  },
-  {
-    "src": "/gallery/reel/wa-norway-england-62.webp",
+    "src": "/gallery/reel/wa-norway-england-104.webp",
     "w": 631,
     "h": 420,
-    "alt": "Supporters watch the Norway v England match from their table",
+    "alt": "Fans throw their arms up during the Norway v England match",
     "albumId": "wa-norway-england"
   },
   {
-    "src": "/gallery/reel/szn-3-93.webp",
+    "src": "/gallery/reel/szn-4-863.webp",
     "w": 629,
     "h": 420,
-    "alt": "Players close in on the ball at 4 x 4 Series SZN 3",
+    "alt": "Players raise a trophy together at the side of the pitch",
+    "albumId": "szn-4"
+  },
+  {
+    "src": "/gallery/reel/wa-ucl-final-night-23.webp",
+    "w": 629,
+    "h": 420,
+    "alt": "Two friends hug during the Champions League final",
+    "albumId": "wa-ucl-final-night"
+  },
+  {
+    "src": "/gallery/reel/szn-3-126.webp",
+    "w": 629,
+    "h": 420,
+    "alt": "Two players stretch for the ball on a sunlit pitch",
     "albumId": "szn-3"
   },
   {
-    "src": "/gallery/reel/szn-2-609.webp",
+    "src": "/gallery/reel/wa-final-esp-arg-118.webp",
+    "w": 629,
+    "h": 420,
+    "alt": "Supporters smile for the camera at the final watch party",
+    "albumId": "wa-final-esp-arg"
+  },
+  {
+    "src": "/gallery/reel/szn-2-612.webp",
     "w": 630,
     "h": 420,
-    "alt": "A goalkeeper reaches towards the ball at 4 x 4 Series SZN 2",
+    "alt": "A goalkeeper and teammates greet each other on the pitch",
     "albumId": "szn-2"
   },
   {
@@ -470,32 +470,36 @@ export function coverFor(album: { id: string; champion: string | null; photo: st
    keep the season's winners photo from content.js (owner, 2026-10-28:
    DSC_1124 for the SZN 2 card). The two pictures differ, so no card morph. */
 const ownerCovers: Record<string, { src: string; alt: string }> = {
+  "wa-semi-eng-arg": { src: "/pages/gallery-england-argentina-fan.webp", alt: "A fan cheers with his arms raised in front of the big screen at the England v Argentina watch party" },
+  "wa-semi-esp-fra": { src: "/pages/gallery-spain-france-friends.webp", alt: "Two friends smile together, one giving a thumbs-up, at the Spain v France watch party" },
   // Its own file, so the Events champions photo can change without it.
   "szn-1": { src: "/pages/gallery-szn-1.webp", alt: "Gaurav, number 8, and a player in white go up for a header at 4 x 4 Series SZN 1" },
   // Portrait frames from each album, cropped 4:5 to clear the badges
   // (owner, 2026-10-28: "find vertical thumbnails").
-  // Owner, 2026-10-29: DSC_0910, cropped above the corner logo.
-  "szn-2": { src: "/pages/gallery-szn-2.webp", alt: "A player in black dribbles between two players in orange bibs at 4 x 4 Series SZN 2" },
-  // Owner, 2026-10-29: DSC_0851, cropped to the player and ball, 15% brighter.
-  "szn-3": { src: "/pages/gallery-szn-3.webp", alt: "A player in black runs onto the ball under the floodlights at 4 x 4 Series SZN 3" },
+  // Owner, 2026-12-01: DSC_1425, verified in the SZN 2 Drive album.
+  "szn-2": { src: "/pages/gallery-szn-2-penalty.webp", alt: "Harith, number 10, shoots towards goal at 4 x 4 Series SZN 2" },
+  // Owner, 2026-12-01: supplied DSC_0739.
+  "szn-3": { src: "/pages/gallery-szn-3-shot.webp", alt: "A player in a green bib shoots towards goal under the floodlights at 4 x 4 Series SZN 3" },
   // Owner, 2026-10-29: DSC_2022, full height so the ball and keeper stay whole.
   "szn-4": { src: "/pages/gallery-szn-4.webp", alt: "A player in red shoots at the goalkeeper at 4 x 4 Series SZN 4" },
-  // Owner, 2026-10-29: ThePapare frame (2fccf70b). The top 136px repeats the
-  // photo's own fence rows (no blur) so the head lines up with SZN 4 and 6.
-  "szn-5": { src: "/pages/gallery-szn-5.webp", alt: "A player in an orange bib controls the ball at 4 x 4 Series SZN 5; photograph by Ashan Senevirathne for ThePapare" },
+  // Owner supplied both SZN 5 picks, 2026-12-01; photographer marks stay intact.
+  "szn-5": { src: "/pages/gallery-szn-5-owner.webp", alt: "A player in grey controls the ball at 4 x 4 Series SZN 5; photograph by Ashan Senevirathne for ThePapare" },
   // Owner, 2026-11-02: ThePapare frame a7250da5 (Milinda Deshan), cropped 4:5
   // from the top so the ball, feet and watermark stay whole.
-  "frontier-futsal": { src: "/pages/gallery-ground-zero.webp", alt: "A player in white stretches to win the ball from number 80 at Ground Zero; photograph by Milinda Deshan for ThePapare" },
-  // Owner, 2026-10-29: DSC_8533, zoomed on the keeper and the ball.
-  "szn-6": { src: "/pages/gallery-szn-6.webp", alt: "The goalkeeper winds up to kick the ball at 4 x 4 Series SZN 6" },  // Owner, 2026-12-01: album photo 177 (Drive 12TJ0difpEVs9AGA_OOGwVHLoPeU1I69D), card and hero.
-  "wa-ucl-final-night": { src: "/heroes/album-wa-ucl-final-night.webp", alt: "Fans jump up and cheer at the Champions League final watch party" },
+  "frontier-futsal": { src: "/pages/gallery-ground-zero.webp", alt: "A player in white stretches to win the ball from number 80 at Ground 0; photograph by Milinda Deshan for ThePapare" },
+  // Owner supplied the SZN 6 thumbnail, 2026-12-01.
+  "szn-6": { src: "/pages/gallery-szn-6-owner.webp", alt: "A player in grey winds up to strike the ball at 4 x 4 Series SZN 6; photograph by Ashan Senevirathne for ThePapare" },  // Owner, 2026-12-01: album photo 177 (Drive 12TJ0difpEVs9AGA_OOGwVHLoPeU1I69D), card and hero.
+  "wa-ucl-final-night": { src: "/pages/gallery-ucl-final-night-4010.webp", alt: "Friends in Arsenal shirts smile for the camera at the Champions League final watch party" },
 };
 
 /* Album page heroes the owner picked, separate from the card and from the
    Events champions photo (owner, 2026-10-28: _DSC4295 for SZN 1, which has
    no winners photo). */
 const ownerHeroes: Record<string, { src: string; alt: string }> = {
-  "szn-1": { src: "/heroes/album-szn-1.webp", alt: "A player in white heads the ball between players in red and black at 4 x 4 Series SZN 1" },  "wa-ucl-final-night": ownerCovers["wa-ucl-final-night"],
+  "szn-5": ownerCovers["szn-5"],
+  "wa-semi-esp-fra": { src: "/heroes/album-spain-france-friends.webp", alt: "Four friends smile with their arms around each other at the Spain v France watch party" },
+  "szn-1": { src: "/heroes/album-szn-1.webp", alt: "A player in white heads the ball between players in red and black at 4 x 4 Series SZN 1" },
+  "wa-ucl-final-night": { src: "/heroes/album-wa-ucl-final-night.webp", alt: "Fans jump up and cheer at the Champions League final watch party" },
 };
 
 /* Lead with the album cover, then its owner-picked inset. SZN5 now uses a

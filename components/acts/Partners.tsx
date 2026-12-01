@@ -1,10 +1,9 @@
 import raw from "@/content.js";
 import { parseContent, partners } from "@/lib/content-data";
 import { Marquee } from "@/components/primitives/Marquee";
-import { TickRule } from "@/components/primitives/TickRule";
 
 // Logo and text-fallback share one height band so the strip keeps one rhythm.
-const item = "mr-[clamp(1rem,2.5vw,2rem)] flex h-[clamp(3.5rem,7vw,6.5rem)] shrink-0 items-center";
+const item = "mr-[clamp(1rem,2.5vw,2rem)] flex h-[clamp(5.5rem,11vw,9.5rem)] shrink-0 items-center";
 const type = "font-display text-display-m leading-none font-bold whitespace-nowrap uppercase";
 
 
@@ -27,7 +26,6 @@ export function Partners({ cta = true }: { cta?: boolean } = {}) {
   return (
     <section aria-labelledby="partners-heading" data-tone="ink" data-chapter="Collaborate" className="canvas-white flex flex-col gap-[clamp(2rem,6vh,4rem)] py-[clamp(2rem,5vh,3.5rem)]">
       <div className="px-[clamp(1rem,2.5vw,3rem)]">
-        <TickRule />
         {/* Same title scale as Milestones and Events (cohesion pass, 2026-11-27).
             The button sits beside the title on desktop so it no longer floats alone under the Pause control (2026-11-28). */}
         <div className="mt-[clamp(1.5rem,4vh,2.5rem)] flex flex-wrap items-end justify-between gap-6">
@@ -48,9 +46,9 @@ export function Partners({ cta = true }: { cta?: boolean } = {}) {
           ) : (
             <span className={type}>{p.brand ?? p.name?.replace(/^@/, "")}</span>
           );
-          // Each logo is a same-size 4:3 tile baked from the real file (public/partners/tiles),
-          // the same as the Collaborate page (owner, 2026-11-27).
-          const cell = p.logo ? `${item} aspect-[4/3] overflow-hidden rounded-[var(--radius-photo)]` : item;
+          // Each logo is a same-size 4:3 tile (public/partners/tiles), no circle,
+          // the same as the Collaborate page (owner, 2026-12-02).
+          const cell = p.logo ? `${item} aspect-[4/3]` : item;
           return p.url ? (
             <a key={p.name} href={p.url} className={`${cell} transition-opacity duration-150 hover:opacity-70`}>
               {mark}

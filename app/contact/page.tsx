@@ -27,13 +27,14 @@ export default function Contact() {
       hero={
         <PageHero
           chapter="Contact"
+          brand
           lines={["Get in", "touch."]}
-          photo={{ src: "/heroes/contact.webp", alt: "Four players smile with their arms around each other at a Frontier event", position: "center 40%" }}
+          photo={{ src: "/brand/lockup-yellow.webp", alt: "Frontier Football" }}
           paragraphClassName="lg:-translate-y-[2px]"
           actions={
             <>
               {email ? (
-                <a href={`mailto:${email}`} className={`${heroButton} bg-yellow text-ink hover:bg-bone`}>
+                <a href={`mailto:${email}`} className={`${heroButton} bg-yellow text-ink hover:bg-yellow/90`}>
                   Email us
                 </a>
               ) : null}
@@ -43,7 +44,7 @@ export default function Contact() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="WhatsApp us (opens in a new tab)"
-                  className={`${heroButton} border-2 border-bone hover:bg-bone hover:text-ink`}
+                  className={`${heroButton} border-2 border-yellow text-yellow hover:bg-yellow hover:text-ink`}
                 >
                   WhatsApp us
                 </a>

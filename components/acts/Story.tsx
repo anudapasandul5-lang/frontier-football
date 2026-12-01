@@ -3,7 +3,6 @@ import raw from "@/content.js";
 import { phoneSrcSet } from "@/lib/phone-image";
 import { publicWebpSize } from "@/lib/webp-size";
 import { Roll } from "@/components/primitives/Roll";
-import { TickRule } from "@/components/primitives/TickRule";
 import { Manifesto as ManifestoLine } from "@/components/motion/Manifesto";
 
 /* Home, act 2 (option K "Studio", picked by the owner 2026-11-30): the about
@@ -34,7 +33,8 @@ const paths = [
     cta: "Watch with us",
     body: "The big games hit different when you watch them together. Strangers turned into friends, every goal got a roar.",
     // Owner, 2026-11-30 (final round): the owner's own photo, two friends roaring at a goal, arm in arm.
-    photo: photo("/pages/watch-roar.webp", "Two friends roar at a goal, arm in arm, in a packed crowd at a Frontier watch party"),
+    // Owner, 2026-12-02: the Norway v England photo, as on the gallery card.
+    photo: photo("/champions/wa-norway-england.webp", "Supporters leap up with their arms raised at the Norway v England watch party"),
   },
   {
     key: "partner",
@@ -88,7 +88,6 @@ export function Paths() {
 export function Story() {
   return (
     <section aria-labelledby="story-heading" data-tone="bone" className={`canvas-night ${pad} py-[clamp(3.5rem,11vh,7rem)]`}>
-      <TickRule />
       {/* Take 2 (owner, 2026-11-30): no label, the line starts at the page edge in line with
           the photos. The line is ~61em long, so 26em keeps it to three lines on every desktop. */}
       <h2 id="story-heading" className="mt-[clamp(1.5rem,4vh,2.5rem)] mb-[clamp(3rem,9vh,6rem)] max-w-[26em] font-serif text-[clamp(1.75rem,3.2vw,3.5rem)] leading-[1.06] font-normal text-balance">
@@ -104,7 +103,6 @@ export function Story() {
 export function Ways() {
   return (
     <section aria-label="Play, watch or partner" data-tone="bone" className={`canvas-night ${pad} py-[clamp(3.5rem,11vh,7rem)]`}>
-      <TickRule />
       <div className="mt-[clamp(1.5rem,4vh,2.5rem)]">
         <Paths />
       </div>

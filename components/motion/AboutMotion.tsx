@@ -78,5 +78,5 @@ function storyMotion(root: Element) {
   const duel = story.querySelector(".story-duel");
   const photo = story.querySelector(".story-photo");
   if (!duel || !photo) return;
-  gsap.fromTo(photo, { clipPath: "inset(48% 0% 48% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.6, ease: "expo.inOut", scrollTrigger: once(duel, "top 80%") });
+  gsap.fromTo(photo, { clipPath: "inset(48% 0% 48% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.8, ease: "expo.out", scrollTrigger: once(duel, "top 85%") });
 }

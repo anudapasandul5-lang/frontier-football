@@ -1,4 +1,9 @@
 {
+  "/heroes/album-spain-france-friends.webp": [
+    800,
+    1200,
+    2400
+  ],
   "/heroes/album-szn-1.webp": [
     800,
     1200,
@@ -39,6 +44,16 @@
     1200,
     2400
   ],
+  "/heroes/events-candid.webp": [
+    800,
+    1200,
+    2400
+  ],
+  "/heroes/events-penalty.webp": [
+    800,
+    1200,
+    2400
+  ],
   "/heroes/events.webp": [
     800,
     1200,
@@ -49,7 +64,17 @@
     1200,
     2400
   ],
+  "/heroes/gallery-selfie.webp": [
+    800,
+    1200,
+    2400
+  ],
   "/heroes/gallery.webp": [
+    800,
+    1200,
+    2400
+  ],
+  "/heroes/who-friends.webp": [
     800,
     1200,
     2400
@@ -268,12 +293,42 @@
     1200,
     1600
   ],
+  "/pages/events-dharani-shot.webp": [
+    800,
+    1200,
+    1600
+  ],
   "/pages/events-keeper.webp": [
     800,
     1200,
     1600
   ],
+  "/pages/events-reignite-shot.webp": [
+    800,
+    1200,
+    2400
+  ],
+  "/pages/events-sideline.webp": [
+    800,
+    1200,
+    2400
+  ],
   "/pages/events-strike.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/pages/events-szn3-four.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/pages/gallery-england-argentina-fan.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/pages/gallery-spain-france-friends.webp": [
     800,
     1200,
     1600
@@ -282,10 +337,20 @@
     800,
     1178
   ],
+  "/pages/gallery-szn-2-penalty.webp": [
+    800,
+    1200,
+    1600
+  ],
   "/pages/gallery-szn-2.webp": [
     800,
     1200,
     1232
+  ],
+  "/pages/gallery-szn-3-shot.webp": [
+    800,
+    1200,
+    1600
   ],
   "/pages/gallery-szn-3.webp": [
     800,
@@ -296,6 +361,20 @@
     800,
     1200,
     1232
+  ],
+  "/pages/gallery-szn-5-owner.webp": [
+    800,
+    1200,
+    1280
+  ],
+  "/pages/gallery-szn-6-owner.webp": [
+    800,
+    1200,
+    1280
+  ],
+  "/pages/gallery-ucl-final-night-4010.webp": [
+    800,
+    1200
   ],
   "/pages/menu-collaborate.webp": [
     800,
@@ -572,6 +651,61 @@
     800,
     1200,
     1800
+  ],
+  "/community/faces-final-group.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/faces-final-pair.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/faces-szn2-team.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/faces-szn3-medals.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/faces-szn3-team.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/faces-ucl-crowd.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/faces-ucl-friends.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/owner-3962.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/owner-4011.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/owner-4014.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/owner-9085.webp": [
+    800,
+    1200,
+    1600
   ],
   "/community/wp-01.webp": [
     800,

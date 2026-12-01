@@ -1,0 +1,54 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# deps + build
+node_modules/
+dist/
+.vite/
+
+# source media — huge, not part of the site build.
+# Lives on disk at "Data and references/" and is read during development only.
+Data and references/
+generated-images/
+
+# vendored skills
+.claude/
+
+# editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# vendored agent skills (see skills-lock.json to restore)
+.agents/
+
+# next
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+out-nojs/
+
+# vercel CLI link + graft's local graph cache (regenerable: `graft build`)
+.vercel
+/graft/
+
+# vitest JSON reporter output
+.vitest/
+
+.vitest/
+
+# screenshot runs: keep the notes, skip the 180 MB of frames
+docs/home-refine-2026-11-27/*
+!docs/home-refine-2026-11-27/*.md
+
+.vercel
+.env*
+
+# Deploy upload only: docs and screenshots are not part of the site build (2026-12-02).
+docs/
+*.png
+!public/**/*.png
+!app/**/*.png

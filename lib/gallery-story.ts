@@ -84,8 +84,6 @@ function pendingAlbum(entry: Entry, title: string): StoryAlbum | null {
   };
 }
 
-const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-
 export function galleryChapters(raw: Raw, facts: AlbumFacts): Chapter[] {
   const data = parseContent(raw);
   const keep = (a: StoryAlbum | null): a is StoryAlbum => a !== null;
@@ -103,9 +101,8 @@ export function galleryChapters(raw: Raw, facts: AlbumFacts): Chapter[] {
         .filter(keep),
     },
     { id: "watch-parties", label: "Watch parties", kind: "watch", albums: data.watchAlongs.filter((w) => w.name).map((w) => album(w, w.name!, null, facts)).filter(keep) },
-    ...data.competitions
-      .filter((c) => !c.beforeSeries)
-      .map((c): Chapter => ({ id: slug(c.name!) || "competition", label: c.name!, kind: "feature", albums: [competition(c)].filter(keep) })),
+    // Division 0 (PS5 FC26) and any later game tournament sit under one heading (owner, 2026-12-02).
+    { id: "fifa-tournaments", label: "FIFA tournaments", kind: "feature", albums: data.competitions.filter((c) => !c.beforeSeries).map(competition).filter(keep) },
   ];
   return chapters.filter((c) => c.albums.length > 0);
 }

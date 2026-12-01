@@ -11,28 +11,20 @@ const content = {
   watchAlongs: [{ name: "Final: Spain vs Argentina", albumId: "wa-final-esp-arg" }],
   contact: { whatsapp: "+94 77 442 6120", email: "Info.frontierfootball@gmail.com" },
   league: {
-    teamMessage: "Hi Frontier, I'd like to register a team for the Sunday Football League.",
-    freeAgentMessage: "Hi Frontier, I'd like to join the Sunday Football League as a free agent.",
+    playMessage: "Hi Frontier, I'd like to play. Please tell me when Sunday Socials open.",
   },
 };
 
 describe("registrations", () => {
-  it("gives each button its own prefilled WhatsApp text to Frontier's number", () => {
-    const [team, freeAgent] = registrations(content);
-    expect(team).toEqual({
-      label: "Ask about a team place",
-      href: `https://wa.me/94774426120?text=${encodeURIComponent(content.league.teamMessage)}`,
-    });
-    expect(freeAgent).toEqual({
-      label: "Ask about playing solo",
-      href: `https://wa.me/94774426120?text=${encodeURIComponent(content.league.freeAgentMessage)}`,
-    });
-    expect(team.href).not.toBe(freeAgent.href);
+  it("gives one Play with us button with prefilled WhatsApp text to Frontier's number", () => {
+    expect(registrations(content)).toEqual([{
+      label: "Play with us",
+      href: `https://wa.me/94774426120?text=${encodeURIComponent(content.league.playMessage)}`,
+    }]);
   });
 
-  it("drops a button whose message is unrecorded rather than opening a blank chat", () => {
-    const result = registrations({ ...content, league: { ...content.league, freeAgentMessage: "TODO" } });
-    expect(result.map((r) => r.label)).toEqual(["Ask about a team place"]);
+  it("drops the button when its message is unrecorded rather than opening a blank chat", () => {
+    expect(registrations({ ...content, league: { playMessage: "TODO" } })).toEqual([]);
   });
 
   it("offers no buttons when no WhatsApp number is recorded", () => {

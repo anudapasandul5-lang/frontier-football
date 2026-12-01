@@ -43,10 +43,12 @@ export default function WhoWeAre() {
         <PageHero
           chapter="Who we are"
           lines={["Who we", "are."]}
-          photo={{ src: "/heroes/who-main.webp", alt: "Three smiling friends pose together at the Main Sports Bar during a Frontier watch party", position: "center 55%" }}
+          photo={{ src: "/heroes/who-friends.webp", alt: "Four friends smile together around a table at a Frontier watch party", position: "center 40%" }}
           paragraphClassName="lg:translate-y-[1px]"
         >
-          {raw.aboutIntro}
+          {raw.aboutIntro.split(/(Colombo in 2024|Sri[ \u00a0]Lankan football)/).map((part, i) =>
+            i % 2 ? <mark key={i} className="box-decoration-clone rounded-[0.12em] bg-yellow/15 px-[0.12em] text-inherit">{part}</mark> : part
+          )}
         </PageHero>
       }
     >
@@ -54,7 +56,7 @@ export default function WhoWeAre() {
         photos={[
           { src: "/who/crew-rain.webp", alt: "Seven friends sit close and smile on a low wall in the rain, one holding a microphone" },
           { src: "/who/crew-trophies.webp", alt: "Seven people in Frontier and team shirts pose behind a gold trophy and boot awards on a table" },
-          { src: "/who/crew-hypebam.webp", alt: "Five people in 4 x 4 Series shirts, one wearing a medal, pose under an orange Hype Bam tent" },
+          { src: "/who/crew-hypebam.webp", alt: "Five people in 4 x 4 Series shirts, one wearing a medal, pose under an orange Hype Bam tent", zoom: 1.4 },
         ]}
       />
 
@@ -69,7 +71,7 @@ export default function WhoWeAre() {
             looked before"); the block is centred, the stagger inside it kept. */}
         <div className="frame relative">
           <div className="text-center">
-            <SplitReveal id="who-heading" lines={["Our story"]} className="font-display text-display-l leading-[0.85] font-bold uppercase" />
+            <SplitReveal id="who-heading" lines={["Our story"]} lineClassName="[&>span:last-child]:text-yellow" className="font-display text-display-l leading-[0.85] font-bold uppercase" />
             <p className="story-fade mx-auto mt-8 max-w-[46ch] text-balance text-lead leading-relaxed">
               Frontier Football is a platform for Sri&nbsp;Lanka’s football community. We spotlight talent and bring together everyone who loves the game.
             </p>
@@ -97,7 +99,8 @@ export default function WhoWeAre() {
               alt="A man in a cap, seen from behind, wears a Frontier Futsal crest shirt and holds a microphone under the floodlights"
               width={1280}
               height={1920}
-              loading="lazy"
+              // Owner, 2026-12-02: "load the image faster". Fetched with the page, not on scroll.
+              loading="eager"
               decoding="async"
               className="story-photo mx-auto block h-auto max-h-[85svh] w-auto max-w-full"
             />
@@ -113,7 +116,7 @@ export default function WhoWeAre() {
 
       <section data-tone="bone" data-chapter="The run so far" aria-labelledby="run-heading" className="overflow-x-clip py-[clamp(2.5rem,7vh,4.5rem)]">
         <div className="frame">
-          <SplitReveal id="run-heading" lines={["The run so far"]} className="scroll-mt-24 font-display text-display-l leading-[0.86] font-bold uppercase" />
+          <SplitReveal id="run-heading" lines={["The run so far"]} lineClassName="[&>span:last-child]:text-yellow" className="scroll-mt-24 font-display text-display-l leading-[0.86] font-bold uppercase" />
           <Scrapbook data={data} />
         </div>
       </section>

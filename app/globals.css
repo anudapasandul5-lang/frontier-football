@@ -90,7 +90,10 @@
   .font-display {
     text-transform: uppercase;
     font-weight: 400;
-    letter-spacing: 0;
+    /* Owner 2026-12-01: breathable letters, one value site-wide; no per-element tracking. */
+    letter-spacing: 0.08em;
+    /* Akira's space is 0.56em with the tracking; this brings word gaps to ~0.2em, matching the gap-x-[0.2em] between split heading lines. */
+    word-spacing: -0.37em;
   }
 
   /* No lone last words on headings, fewer one-word last lines in text (jury 2026-11-27). */
@@ -421,8 +424,8 @@
    View Transitions spike. Folded into real tickets once the owner approves.
    ------------------------------------------------------------------------- */
 
-/* Hard image wipe: a diagonal broadcast-replay cut. A yellow slab crosses
-   first, the photo follows 140ms behind it. The clip exists only in the
+/* Hard image wipe: a diagonal broadcast-replay cut. The yellow slab that
+   crossed first was removed by the owner, 2026-12-02. The clip exists only in the
    pre-state MotionGate sets, so JS off or reduced motion shows the photo. */
 :root[data-motion="on"] .wipe.is-pre .wipe__layer {
   clip-path: polygon(0 0, 0 0, -25% 100%, 0 100%);
@@ -431,22 +434,6 @@
   clip-path: polygon(0 0, 125% 0, 100% 100%, 0 100%);
   transition: clip-path 700ms var(--ease-in-out) var(--wipe-delay, 0ms);
 }
-/* The slab exists only for the cut: never at rest (JS off, reduced motion),
-   and it fades once the photo has crossed, so a slow or failed Drive image
-   leaves ink, not a yellow screen. */
-.wipe__flash {
-  display: none;
-}
-:root[data-motion="on"] .wipe__flash {
-  display: block;
-}
-:root[data-motion="on"] .wipe.is-revealed .wipe__flash {
-  opacity: 0;
-  transition:
-    clip-path 700ms var(--ease-in-out),
-    opacity 200ms ease 900ms;
-}
-
 /* Stat bars on home: each bar draws in from the left, staggered by
    --bar-delay. Clip only in the MotionGate pre-state, so JS off or reduced
    motion shows full bars. */
@@ -570,22 +557,11 @@
 }
 
 
-/* Site header (Nav.tsx), fixed on every page. Transparent over the hero
-   (Anuda, 2026-12-01: "no border, it should be transparent"), with a soft
-   shade that fades to nothing so white links read over bright sky. Turns
-   night once the page scrolls (Menu sets data-scrolled) or the phone menu is
-   open, so links never sit on top of body text. */
+/* Solid black nav bar on every page (owner, 2026-12-01). */
 .site-header {
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
-  background-color: transparent;
-  background-image: linear-gradient(rgb(10 10 10 / 0.55), transparent);
-  transition: background-color 0.3s ease;
-}
-.site-header[data-scrolled],
-.site-header:has([aria-expanded="true"]) {
-  background-color: var(--color-night);
 }
 
 /* Hero weave: the wide gap between the two caps lines. It was the photo
@@ -605,7 +581,6 @@
   /* Owner 2026-10-27: smaller, well clear of the photo (was min(10vw, 20svh),
      which ran past its column). */
   font-size: calc(clamp(2.5rem, min(7vw, 15svh), 8.5rem) * 0.7);
-  letter-spacing: -0.02em;
   /* Optical edge: the C's built-in side space set the big lines a few px in
      from the paragraph and button below. */
   margin-left: -0.03em;

@@ -28,7 +28,7 @@ describe("galleryChapters", () => {
   const chapters = galleryChapters(data, facts);
 
   it("tells the story in order: before the series, the series, watch parties, then later competitions", () => {
-    expect(chapters.map((c) => c.id)).toEqual(["origins", "series", "watch-parties", "division-0"]);
+    expect(chapters.map((c) => c.id)).toEqual(["origins", "series", "watch-parties", "fifa-tournaments"]);
   });
 
   it("orders seasons oldest first and gives each a short number", () => {

@@ -7,13 +7,10 @@ import { NextPage } from "@/components/pages/NextPage";
 import { PageHero } from "@/components/pages/PageHero";
 import { PageShell } from "@/components/pages/PageShell";
 import { SplitReveal } from "@/components/primitives/SplitReveal";
-import { Marquee } from "@/components/primitives/Marquee";
 import { phoneSrcSet } from "@/lib/phone-image";
 
-// Same rhythm as the home page's partner strip (components/acts/Partners.tsx).
-// Same logo band as the home Partners strip.
-const item = "mr-[clamp(1rem,2.5vw,2rem)] flex h-[clamp(3.5rem,7vw,6.5rem)] shrink-0 items-center";
-const type = "font-display text-display-m leading-none font-bold whitespace-nowrap uppercase text-current";
+// A partner with no logo file shows its name in the grid cell.
+const type = "font-display text-display-m leading-none font-bold text-center uppercase";
 
 export const metadata: Metadata = { title: "Collaborate" };
 
@@ -36,7 +33,8 @@ export default function Collaborate() {
         /* Source: Frontier's own event posters (Instagram cache, 2026-09-22 audit):
            4x4 Series at Athlete 360 Nugegoda, watch-alongs at Main Sports Bar. "Small-sided" = the 4x4 format. */
         <PageHero
-          accent="red"
+          // "us" in yellow, like every other hero (owner, 2026-12-02).
+          accent="yellow"
           chapter="Collaborate"
           lines={["Partner with", "us"]}
           photo={{ src: "/heroes/collaborate-crowd.webp", alt: "Football fans react to a match together in a packed sports bar", position: "center" }}
@@ -73,19 +71,61 @@ export default function Collaborate() {
         </section>
       ) : null}
 
+      {/* Logos sit above "Why partner with us" (owner, 2026-12-02). Every partner
+          at once in a still grid with a visible heading, not a moving strip
+          (owner, 2026-12-02: "a full partner list"). The home page keeps its strip. */}
+      {names.length > 0 ? (
+        <section data-tone="ink" data-chapter="Partners" aria-labelledby="partners-heading" className="canvas-white py-[clamp(2.5rem,7vh,4.5rem)]">
+          <div className="frame">
+            <SplitReveal
+              id="partners-heading"
+              lines={["Our partners"]}
+              className="mb-10 text-center font-display text-display-l leading-[0.88] font-bold uppercase"
+            />
+            {/* Small same-size logos in centred rows, like FLOST8's partner wall, but no circles (owner, 2026-12-02). */}
+            <ul className="flex flex-wrap justify-center gap-x-[clamp(0.75rem,2vw,1.75rem)] gap-y-4">
+              {names.map((p) => {
+                const mark = p.logo ? (
+                  <img src={p.logo} alt={p.brand ?? p.name ?? ""} loading="lazy" decoding="async" className="size-full object-contain" />
+                ) : (
+                  <span className={type}>{(p.brand ?? p.name)?.replace(/^@/, "")}</span>
+                );
+                const cell = "flex aspect-[4/3] items-center justify-center";
+                return (
+                  <li key={p.name} className="w-[clamp(6rem,10vw,9rem)]">
+                    {p.url ? (
+                      <a href={p.url} className={`${cell} transition-opacity duration-150 hover:opacity-70`}>
+                        {mark}
+                      </a>
+                    ) : (
+                      <span className={cell}>{mark}</span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="mt-10 flex justify-center">
+              <a href="#talk" className="btn inline-flex min-h-12 items-center rounded-full border-2 border-ink px-6 font-display text-button font-bold uppercase hover:bg-ink hover:text-bone">
+                Partner with us
+              </a>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       {offer.length > 0 ? (
-        <section data-tone="bone" data-chapter="What a partner gets" aria-labelledby="offer-heading" className="frame py-[clamp(2.5rem,7vh,4.5rem)]">
+        <section data-tone="bone" data-chapter="Why partner with us" aria-labelledby="offer-heading" className="frame py-[clamp(2.5rem,7vh,4.5rem)]">
           <SplitReveal
             id="offer-heading"
-            lines={["What a partner gets"]}
+            lines={["Why partner with us"]} // owner, 2026-12-02 (was "What a partner gets")
             className="mb-10 font-display text-display-l leading-[0.88] font-bold uppercase"
           />
           {/* Zigzag (owner reference, 2026-10-07): card 1 text left and photo
               right, then alternating. On a phone the photo always sits on top. The
-              words line up with the top of the photo (owner, 2026-11-28). */}
+              words sit at the middle of the photo, as on Sunday Socials (owner, 2026-12-02). */}
           <ol className="border-t-2 border-current">
             {offer.map((row, i) => (
-              <li key={row.title} className="grid items-start gap-6 border-b border-current/20 py-[clamp(2rem,6vh,3.5rem)] md:grid-cols-2 md:gap-[clamp(2rem,5vw,5rem)]">
+              <li key={row.title} className="grid items-center gap-6 border-b border-current/20 py-[clamp(2rem,6vh,3.5rem)] md:grid-cols-2 md:gap-[clamp(2rem,5vw,5rem)]">
                 {row.photo ? (
                   <img
                     src={row.photo}
@@ -110,40 +150,6 @@ export default function Collaborate() {
         </section>
       ) : null}
 
-      {names.length > 0 ? (
-        <section data-tone="ink" data-chapter="Partners" aria-labelledby="partners-heading" className="canvas-white relative overflow-hidden py-15 md:py-20">
-          {/* Full-width strip at the home page's logo size, no visible label (owner, 2026-10-28). */}
-          <div className="relative">
-            <h2 id="partners-heading" className="sr-only">Already alongside us</h2>
-            <Marquee label="Frontier partners" seconds={45}>
-              {names.map((p) => {
-                const mark = p.logo ? (
-                  <img
-                    src={p.logo}
-                    alt={p.name ?? ""}
-                    loading="lazy"
-                    decoding="async"
-                    className="size-full object-contain"
-                  />
-                ) : (
-                  <span className={type}>{p.name?.replace(/^@/, "")}</span>
-                );
-                // Same-size 4:3 logo tiles, baked in public/partners/tiles (owner, 2026-11-27).
-                const cell = p.logo ? `${item} aspect-[4/3] overflow-hidden rounded-[var(--radius-photo)]` : item;
-                return p.url ? (
-                  <a key={p.name} href={p.url} className={`${cell} transition-opacity duration-150 hover:opacity-70`}>
-                    {mark}
-                  </a>
-                ) : (
-                  <span key={p.name} className={cell}>
-                    {mark}
-                  </span>
-                );
-              })}
-            </Marquee>
-          </div>
-        </section>
-      ) : null}
 
       {/* The page's action, again at the foot, on the yellow the hero button
           uses. The card keeps its own sr-only heading; the big line is display. */}

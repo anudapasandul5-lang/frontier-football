@@ -1,6 +1,5 @@
 import { Roll } from "@/components/primitives/Roll";
 import { SplitReveal } from "@/components/primitives/SplitReveal";
-import { TickRule } from "@/components/primitives/TickRule";
 
 /* Act 9. The home page ends on a choice: the Sunday League line (moved here
    from Who We Are by the owner, 2026-11-27) and a way to get in touch. The
@@ -43,7 +42,6 @@ export function Closing() {
       data-chapter="Next"
       className="bg-yellow text-ink px-[clamp(1rem,2.5vw,3rem)] pt-[clamp(2rem,5vh,3.5rem)] pb-[clamp(1rem,3vh,2rem)]"
     >
-      <TickRule />
       {/* Copy sits in the middle of the photo's height again (owner, 2026-11-28: "move it how it was before"). */}
       <div className="mt-[clamp(1.5rem,4vh,2.5rem)] grid items-center gap-[clamp(1.5rem,4vw,4rem)] md:grid-cols-12">
         <TeamPhoto />

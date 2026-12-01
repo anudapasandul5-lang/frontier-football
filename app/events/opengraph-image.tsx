@@ -6,5 +6,5 @@ export const contentType = ogContentType;
 export const dynamic = "force-static";
 
 export default function Image() {
-  return ogCard({ title: "Events", photo: "/heroes/events.webp" });
+  return ogCard({ title: "Tournaments", photo: "/heroes/events.webp" });
 }

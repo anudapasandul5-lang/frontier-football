@@ -9,7 +9,7 @@ import { SplitReveal } from "@/components/primitives/SplitReveal";
 import { phoneSrcSet } from "@/lib/phone-image";
 import { PhotoStrip } from "@/components/pages/PhotoStrip";
 
-export const metadata: Metadata = { title: "Events" };
+export const metadata: Metadata = { title: "Tournaments" };
 
 /* The player's page, in night mode (L6). The results wall leads: every season
    and competition Frontier has run, a muted dash for anything not recorded
@@ -27,10 +27,9 @@ export default function EventsPage() {
         /* Source: owner, 2026-09-22 - the Sunday evening session (content.js
            sessions) backs "every week"; the monthly 4x4 Series is the bigger thing. */
         <PageHero
-          accent="orange"
-          chapter="Events"
-          lines={["Join the", "action."]}
-          photo={{ src: "/heroes/events.webp", alt: "A player strikes the ball towards goal as others chase on a sunlit futsal pitch", position: "center 26%" }}
+          chapter="Tournaments"
+          lines={["Where champions", "are made."]} // was "Join the action." (owner, 2026-12-02)
+          photo={{ src: "/heroes/events-penalty.webp", alt: "A player steps up to take a penalty as the goalkeeper waits on the line", position: "52% 75%" }}
           paragraphClassName="lg:-translate-y-[3px]"
         >
           {/* One short paragraph, worded from the Sunday Socials proposal deck
@@ -41,9 +40,11 @@ export default function EventsPage() {
     >
       <PhotoStrip
         photos={[
-          { src: "/pages/events-strike.webp", alt: "A player in white strikes the ball along the fence as players in bibs close in" },
-          { src: "/pages/events-keeper.webp", alt: "Players celebrate with a high-five under floodlights at a 4 x 4 Series match" },
-          { src: "/pages/events-day-match.webp", alt: "Muusa, number 1, winds up to shoot as the goalkeeper crouches and the referee watches" },
+          // Owner swapped in DSC_0940 for events-reignite-shot (2026-12-02).
+          { src: "/pages/events-szn3-four.webp", alt: "Four players stand side by side on the pitch at 4 x 4 Series SZN 3, the goalkeeper holding the ball and smiling" },
+          { src: "/pages/events-sideline.webp", alt: "A player in white walks beside the blue pitch net as spectators watch; Reignite photograph", zoom: 1.2 },
+          // Owner swapped in DSC_2452 for events-day-match (2026-12-02).
+          { src: "/pages/events-dharani-shot.webp", alt: "Dharani, number 5, winds up to strike the ball on the floodlit pitch as the goalkeeper watches" },
         ]}
       />
 

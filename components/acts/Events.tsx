@@ -1,6 +1,5 @@
 import type { upcomingEvents } from "@/lib/content-data";
 import { ResultsTable, Unrecorded } from "@/components/primitives/ResultsTable";
-import { TickRule } from "@/components/primitives/TickRule";
 
 type Event = ReturnType<typeof upcomingEvents>[number];
 
@@ -14,7 +13,6 @@ export function Events({ events }: { events: Event[] }) {
   return (
     <section id="events" data-tone="bone" aria-labelledby="events-heading" className="canvas-ink pb-[clamp(2.5rem,8vh,5rem)]">
       <div className="frame flex flex-col gap-[clamp(2.5rem,8vh,5rem)]">
-        <TickRule />
         <h2
           id="events-heading"
           className="font-display text-display-l leading-[0.88] font-bold uppercase"
