@@ -91,7 +91,7 @@ export default function WhoWeAre() {
               <em className="story-line block italic md:pl-[2em]">The platform was.</em>
             </p>
           </blockquote>
-          <div className="story-duel grid gap-8 md:grid-cols-[45fr_55fr] md:items-center md:gap-[clamp(2rem,5vw,5rem)]">
+          <div className="story-duel grid gap-8 md:grid-cols-[45fr_55fr] md:items-start md:gap-[clamp(2rem,5vw,5rem)]">
             <img
               src="/who/story-shirt.webp"
               srcSet={phoneSrcSet("/who/story-shirt.webp")}

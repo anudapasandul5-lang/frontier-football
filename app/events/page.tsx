@@ -106,13 +106,13 @@ export default function EventsPage() {
                   <div className="col-span-2 min-w-0 sm:col-span-1">
                     {/* The number sits over the name, not on the photo (jury 2026-11-27). */}
                     <span className="mb-2 inline-block bg-yellow px-1.5 py-0.5 font-display text-xs font-bold text-ink tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                    <h3 className="font-display text-[calc(clamp(1.125rem,1rem+1vw,1.875rem)*0.77)] leading-none uppercase">{row.name}</h3>
+                    <h3 className="font-display text-lead-l leading-none uppercase">{row.name}</h3>
                     {meta ? <p className="micro mt-2">{meta}</p> : null}
                   </div>
                   <div className="min-w-0 sm:col-start-2 md:col-start-3">
-                    <p className="micro">Champion</p>
+                    <p className="micro">{row.id === "division-0" ? "Champion" : "Champions;"}</p>
                     {row.champion ? (
-                      <p className="hof-champ mt-1 font-display text-[calc(clamp(1.5rem,1.1rem+2.4vw,3.5rem)*0.72)] leading-[0.9] font-bold text-yellow uppercase transition-transform duration-500 ease-[var(--ease-out)] group-hover:translate-x-1.5">
+                      <p className="hof-champ mt-1 font-display text-lead-l leading-[0.9] font-bold text-yellow uppercase transition-transform duration-500 ease-[var(--ease-out)] group-hover:translate-x-1.5">
                         {row.champion}
                       </p>
                     ) : (

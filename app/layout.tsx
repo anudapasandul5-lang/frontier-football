@@ -43,6 +43,10 @@ export const viewport: Viewport = { themeColor: "#171717" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${serif.variable} ${sans.variable} ${bricolage.variable}`}>
+      <head>
+        <link rel="preload" href="/fonts/akira-expanded-demo.otf" as="font" type="font/otf" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/inter-vf.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
       <body>
         {/* First tab stop on every page: jumps past the nav (Web Interface
             Guidelines, T5 2026-09-22). Hidden until focused. */}

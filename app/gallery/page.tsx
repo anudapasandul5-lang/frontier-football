@@ -133,7 +133,6 @@ function Cover({ album, className }: { album: StoryAlbum; className: string }) {
    yellow card carrying just the name. */
 const cardPositions: Record<string, string> = {
   "szn-2": "object-bottom",
-  "szn-3": "object-[58%_center]",
   "wa-semi-eng-arg": "object-[40%_center]",
 };
 
@@ -147,6 +146,11 @@ function AlbumCards({ albums }: { albums: StoryAlbum[] }) {
         const picked = coverFor(album);
         const cover = album.treatment === "photo" || picked?.src.startsWith("/pages/gallery-") ? picked : null;
         const pic = cover?.src ?? album.inset;
+        const coverFit = album.id === "szn-3"
+          ? "object-cover object-center"
+          : album.id === "szn-5" || album.id === "szn-6"
+            ? "object-contain"
+            : `object-cover ${cardPositions[album.id] ?? "object-[50%_30%]"} transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]`;
         // A pending album has no page yet: same card, not a link.
         const Card = album.pending ? "div" : Link;
         return (
@@ -158,9 +162,9 @@ function AlbumCards({ albums }: { albums: StoryAlbum[] }) {
               className={`photo-frame group relative flex aspect-[4/5] flex-col justify-end overflow-hidden ${pic ? "text-bone" : "bg-yellow text-ink"}`}
             >
               {cover ? (
-                <Cover album={album} className={`absolute inset-0 size-full object-cover ${cardPositions[album.id] ?? "object-[50%_30%]"} bg-night transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]`} />
+                <Cover album={album} className={`absolute inset-0 size-full bg-night ${coverFit}`} />
               ) : pic ? (
-                <img src={pic} srcSet={phoneSrcSet(pic)} sizes="(min-width: 768px) 33vw, 50vw" alt={album.photoAlt ?? ""} width={720} height={900} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover object-[50%_30%] bg-night transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]" />
+                <img src={pic} srcSet={phoneSrcSet(pic)} sizes="(min-width: 768px) 33vw, 50vw" alt={album.photoAlt ?? ""} width={720} height={900} loading="lazy" decoding="async" className={`absolute inset-0 size-full bg-night ${album.pending ? "object-contain" : "object-cover object-[50%_30%] transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]"}`} />
               ) : null}
               {/* In the top corner, not under the name, so every name in a row sits on one line (owner, 2026-12-02). */}
               {album.pending ? <p className="absolute top-3 left-3 rounded-full bg-night/70 px-2.5 py-1 text-xs text-bone sm:top-5 sm:left-5">Photos coming soon</p> : null}

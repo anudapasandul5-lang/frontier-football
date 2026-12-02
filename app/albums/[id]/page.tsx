@@ -50,8 +50,13 @@ export default async function AlbumPage({ params }: { params: Promise<{ id: stri
         <PageHero
           chapter={album.short ?? album.title}
           lines={lines}
-          photo={{ src: cover.src, alt: cover.alt, // SZN 2's team photo has little room above the heads (owner, 2026-10-28).
-            position: id === "szn-2" ? "center top" : "center 35%", credit: albumStory(data, id)?.photoCredit ?? undefined }}
+          layout={id === "szn-5" ? "split" : undefined}
+          photo={{
+            src: cover.src,
+            alt: cover.alt,
+            position: id === "szn-2" ? "center top" : "center 35%",
+            credit: id === "szn-5" ? "Ashan Senevirathne / ThePapare" : albumStory(data, id)?.photoCredit ?? undefined,
+          }}
           transition={cover.morph ? `album-cover-${album.id}` : undefined}
           actions={
             <>

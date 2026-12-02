@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { liftIntroAfter } from "@/lib/intro";
 
 /* The night-arena hero, ported from the Astro rebuild (Desktop/Work/ff,
    src/lib/arena.js) on 2026-11-27. three.js loads after first paint; the
@@ -25,14 +24,6 @@ export function HeroArena() {
   const host = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
 
-  // Lift the Home loading screen (lib/intro.ts) once the hero is ready.
-  const lift = () => {
-    window.setTimeout(() => document.documentElement.setAttribute("data-ready", ""), liftIntroAfter(performance.now()));
-  };
-  useEffect(() => {
-    if (ready) lift();
-  }, [ready]);
-
   useEffect(() => {
     const controller = new AbortController();
     let arena: Arena | null = null;
@@ -42,10 +33,9 @@ export function HeroArena() {
         if (controller.signal.aborted) return mounted?.dispose();
         arena = mounted ?? null;
         heroArena.current = arena;
-        if (!arena) lift(); // no WebGL: the poster stays, so stop waiting
         arena?.setProgress(0);
       })
-      .catch(lift); // poster remains
+      .catch(() => {}); // Keep the poster if WebGL fails.
     return () => {
       controller.abort();
       arena?.dispose();
@@ -56,9 +46,10 @@ export function HeroArena() {
   return (
     <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[#050505]">
       <div ref={host} className="absolute inset-0 [&_canvas]:block [&_canvas]:!size-full" />
-      <picture className={`absolute inset-0 transition-opacity duration-300 ${ready ? "pointer-events-none opacity-0" : ""}`}>
+      {/* Stills captured from this arena so the first paint matches the live scene. */}
+      <picture className={`pointer-events-none absolute inset-0 ${ready ? "invisible" : ""}`}>
         <source media="(max-width: 760px)" srcSet="/brand/arena-poster-phone.webp" />
-        <img src="/brand/arena-poster-desktop.webp" alt="" width={1440} height={900} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover" />
+        <img src="/brand/arena-poster-desktop.webp" alt="" width={1920} height={850} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover" />
       </picture>
     </div>
   );

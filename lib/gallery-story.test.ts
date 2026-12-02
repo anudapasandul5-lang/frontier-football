@@ -1,3 +1,5 @@
+import { fileURLToPath } from "node:url";
+import sharp from "sharp";
 import { describe, it, expect } from "vitest";
 import { galleryChapters, nextAlbum } from "./gallery-story";
 
@@ -47,6 +49,12 @@ describe("galleryChapters", () => {
     expect(turf.count).toBe(0);
     expect(turf.inset).toBe("/champions/turf-wars.webp");
     expect(chapters[0].albums[0].pending).toBe(false);
+  });
+
+  it("uses an opaque rectangular photo for the Turf Wars champions", async () => {
+    const file = fileURLToPath(new URL("../public/champions/turf-wars-champions.webp", import.meta.url));
+    const photo = await sharp(file).metadata();
+    expect(photo.hasAlpha, "Export the Turf Wars team as a rectangular photo without the poster's circular cutout.").toBe(false);
   });
 
   it("never prints an unrecorded champion", () => {

@@ -282,10 +282,8 @@ export default {
       // Owner, 2026-10-28 (was Panthera FC).
       champion: "Galacticos FC",
       runnerUp: "TODO",
-      // The winners' photo from before the removal (restored from git).
-      // Swap for a pick from the Drive folder once it arrives.
-      photo: "/champions/turf-wars.webp",
-      photoAlt: "Turf Wars players and organisers together with a trophy at Club Fusion",
+      photo: "/champions/turf-wars-champions.webp",
+      photoAlt: "Galacticos FC players hold the Frontier Turf Wars trophy",
       // Source: Frontier's own Turf Wars poster (Instagram cache, 2026-09-22):
       // "Club Fusion, Boralesgamuwa, July 26th 2025".
       date: "26 July 2025",

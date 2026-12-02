@@ -5,7 +5,6 @@ import { Partners } from "@/components/acts/Partners";
 import { Ways } from "@/components/acts/Story";
 import { WhoWeAre } from "@/components/acts/WhoWeAre";
 import { Interactions } from "@/components/motion/Interactions";
-import { Intro } from "@/components/motion/Intro";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Footer } from "@/components/primitives/Footer";
 import { Nav } from "@/components/primitives/Nav";
@@ -16,7 +15,6 @@ import { Nav } from "@/components/primitives/Nav";
 export default function Home() {
   return (
     <>
-      <Intro />
       <SmoothScroll />
       <Nav crestPriority />
       {/* data-still: only the hero and Milestones (#numbers) animate on Home; no section

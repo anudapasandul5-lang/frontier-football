@@ -473,22 +473,23 @@ const ownerCovers: Record<string, { src: string; alt: string }> = {
   "wa-semi-eng-arg": { src: "/pages/gallery-england-argentina-fan.webp", alt: "A fan cheers with his arms raised in front of the big screen at the England v Argentina watch party" },
   "wa-semi-esp-fra": { src: "/pages/gallery-spain-france-friends.webp", alt: "Two friends smile together, one giving a thumbs-up, at the Spain v France watch party" },
   // Its own file, so the Events champions photo can change without it.
-  "szn-1": { src: "/pages/gallery-szn-1.webp", alt: "Gaurav, number 8, and a player in white go up for a header at 4 x 4 Series SZN 1" },
+  // Owner, 2026-12-02: supplied _DSC4412 from the SZN 1 Drive album.
+  "szn-1": { src: "/pages/gallery-szn-1-owner.webp", alt: "A player in a black number 30 shirt shoots at 4 x 4 Series SZN 1" },
   // Portrait frames from each album, cropped 4:5 to clear the badges
   // (owner, 2026-10-28: "find vertical thumbnails").
   // Owner, 2026-12-01: DSC_1425, verified in the SZN 2 Drive album.
   "szn-2": { src: "/pages/gallery-szn-2-penalty.webp", alt: "Harith, number 10, shoots towards goal at 4 x 4 Series SZN 2" },
-  // Owner, 2026-12-01: supplied DSC_0739.
-  "szn-3": { src: "/pages/gallery-szn-3-shot.webp", alt: "A player in a green bib shoots towards goal under the floodlights at 4 x 4 Series SZN 3" },
+  // Owner supplied DSC_0929.
+  "szn-3": { src: "/pages/gallery-szn-3-shot.webp", alt: "Players in black shirts huddle beside the goal at 4 x 4 Series SZN 3" },
   // Owner, 2026-10-29: DSC_2022, full height so the ball and keeper stay whole.
   "szn-4": { src: "/pages/gallery-szn-4.webp", alt: "A player in red shoots at the goalkeeper at 4 x 4 Series SZN 4" },
-  // Owner supplied both SZN 5 picks, 2026-12-01; photographer marks stay intact.
-  "szn-5": { src: "/pages/gallery-szn-5-owner.webp", alt: "A player in grey controls the ball at 4 x 4 Series SZN 5; photograph by Ashan Senevirathne for ThePapare" },
+  // Owner supplied this photo for the card and album hero.
+  "szn-5": { src: "/pages/gallery-szn-5-strike.webp", alt: "A player in grey prepares to strike the ball. Photograph by Ashan Senevirathne for ThePapare." },
   // Owner, 2026-11-02: ThePapare frame a7250da5 (Milinda Deshan), cropped 4:5
   // from the top so the ball, feet and watermark stay whole.
   "frontier-futsal": { src: "/pages/gallery-ground-zero.webp", alt: "A player in white stretches to win the ball from number 80 at Ground 0; photograph by Milinda Deshan for ThePapare" },
-  // Owner supplied the SZN 6 thumbnail, 2026-12-01.
-  "szn-6": { src: "/pages/gallery-szn-6-owner.webp", alt: "A player in grey winds up to strike the ball at 4 x 4 Series SZN 6; photograph by Ashan Senevirathne for ThePapare" },  // Owner, 2026-12-01: album photo 177 (Drive 12TJ0difpEVs9AGA_OOGwVHLoPeU1I69D), card and hero.
+  // Owner supplied DSC_8906.
+  "szn-6": { src: "/pages/gallery-szn-6-owner.webp", alt: "Players gather on the pitch under the floodlights at 4 x 4 Series SZN 6" },
   "wa-ucl-final-night": { src: "/pages/gallery-ucl-final-night-4010.webp", alt: "Friends in Arsenal shirts smile for the camera at the Champions League final watch party" },
 };
 

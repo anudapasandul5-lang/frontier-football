@@ -137,6 +137,30 @@ export default function CommunityPage() {
         src: "/community/owner-9085.webp",
         alt: "Five players stand arm in arm on the pitch at night and smile at the camera",
       },
+      {
+        src: "/gallery/highlights/wa-ucl-final-night/12.webp",
+        alt: "Three friends sit together at the UCL Final Night watch party",
+      },
+      {
+        src: "/gallery/highlights/szn-3/438.webp",
+        alt: "A team poses together under the floodlights at 4 x 4 Series SZN 3",
+      },
+      {
+        src: "/gallery/highlights/wa-final-esp-arg/118.webp",
+        alt: "Friends smile for the camera at the Spain v Argentina final watch party",
+      },
+      {
+        src: "/gallery/highlights/szn-6/108.webp",
+        alt: "Players pose together beside the pitch at 4 x 4 Series SZN 6",
+      },
+      {
+        src: "/gallery/highlights/wa-final-esp-arg/9.webp",
+        alt: "Three supporters pose together at the Spain v Argentina final watch party",
+      },
+      {
+        src: "/gallery/highlights/wa-ucl-final-night/104.webp",
+        alt: "Supporters sit together at the UCL Final Night watch party",
+      },
     ].map((photo) => ({ ...photo, ...publicWebpSize(photo.src) })),
   );
 
@@ -238,28 +262,38 @@ export default function CommunityPage() {
             lines={["Highlights"]}
             className="mb-10 font-display text-display-l leading-[0.88] font-bold uppercase"
           />
-          {/* Keep every supplied photo visible; the filler keeps a short last row at row height. */}
-          <div className="photo-frame flex flex-wrap gap-3 [--row-h:clamp(140px,22vw,300px)] after:grow-[999] after:content-['']">
-            {highlights.map((p) => (
-              <img
-                key={p.src}
-                width={p.w}
-                height={p.h}
-                style={{
-                  flexGrow: p.w / p.h,
-                  flexBasis: `calc(${p.w / p.h} * var(--row-h))`,
-                  aspectRatio: `${p.w} / ${p.h}`,
-                }}
-                src={p.src}
-                srcSet={phoneSrcSet(p.src)}
-                sizes="(min-width: 768px) 33vw, 50vw"
-                alt={p.alt}
-                loading="lazy"
-                decoding="async"
-                referrerPolicy="no-referrer"
-                className="block h-auto min-w-0"
-              />
-            ))}
+          <div className="photo-frame grid gap-3">
+            {Array.from({ length: Math.ceil(highlights.length / 4) }, (_, row) => {
+              const photos = highlights.slice(row * 4, row * 4 + 4);
+              return (
+                <div key={photos[0].src} className="flex flex-col gap-3 lg:flex-row">
+                  {[photos.slice(0, 2), photos.slice(2)].filter((pair) => pair.length > 0).map((pair) => (
+                    <div
+                      key={pair[0].src}
+                      className={`flex min-w-0 gap-3 ${pair.length > 1 ? "lg:basis-3" : "lg:basis-0"}`}
+                      style={{ flexGrow: pair.reduce((total, photo) => total + photo.w / photo.h, 0) }}
+                    >
+                      {pair.map((photo) => (
+                        <img
+                          key={photo.src}
+                          width={photo.w}
+                          height={photo.h}
+                          style={{ flex: `${photo.w / photo.h} 1 0`, aspectRatio: `${photo.w} / ${photo.h}` }}
+                          src={photo.src}
+                          srcSet={phoneSrcSet(photo.src)}
+                          sizes="(min-width: 1024px) 30vw, 50vw"
+                          alt={photo.alt}
+                          loading="lazy"
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          className="block h-auto min-w-0"
+                        />
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

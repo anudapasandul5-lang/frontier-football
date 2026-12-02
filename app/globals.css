@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /* Brand kit fonts (2026-11-28 preview). Akira is the free demo file: personal use only, license before launch. */
-@font-face { font-family: "Akira Expanded"; src: url("/fonts/akira-expanded-demo.otf") format("opentype"); font-display: swap; }
-@font-face { font-family: "Inter Brand"; src: url("/fonts/inter-vf.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Akira Expanded"; src: url("/fonts/akira-expanded-demo.otf") format("opentype"); font-display: optional; }
+@font-face { font-family: "Inter Brand"; src: url("/fonts/inter-vf.woff2") format("woff2"); font-weight: 100 900; font-display: optional; }
 
 /* v2 tokens: United's system (docs/design/united/DESIGN.md) with Frontier's own
    yellow. Every chromatic field colour is for WHOLE VIEWPORTS only; see
