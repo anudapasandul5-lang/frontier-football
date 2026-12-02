@@ -169,18 +169,19 @@ function AlbumCards({ albums }: { albums: StoryAlbum[] }) {
               {album.pending ? <p className="absolute top-3 left-3 rounded-full bg-night/70 px-2.5 py-1 text-xs text-bone sm:top-5 sm:left-5">Photos coming soon</p> : null}
               {pic ? <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night via-night/60 to-transparent" /> : null}
               <div className="relative flex flex-col gap-1 p-3 sm:p-5">
-                {/* One-name cards (Ground 0, Division 0) match the 4 x 4 Series size (owner, 2026-12-02). */}
-                <h3 className={`flex items-end justify-between gap-2 font-display ${album.id.startsWith("szn-") ? "text-yellow" : ""} ${album.id.startsWith("szn-") || !(album.short ?? album.title).includes(": ") ? "text-[clamp(1.5rem,2.6vw,2.75rem)]" : "text-[clamp(1.1rem,1.8vw,2rem)]"} leading-[0.95] font-bold uppercase [text-wrap:balance]`}>
+                {/* One-name cards (Ground 0, Division 0) match the 4 x 4 Series size (owner, 2026-12-02); on a phone they drop to 1rem so "Ground 0" fits one line, and the arrow wraps under it. */}
+                <h3 className={`flex flex-wrap items-end justify-between gap-2 font-display ${album.id.startsWith("szn-") ? "text-yellow" : ""} ${album.id.startsWith("szn-") ? "text-[clamp(1.5rem,2.6vw,2.75rem)]" : !(album.short ?? album.title).includes(": ") ? "text-[1rem] sm:text-[clamp(1.5rem,2.6vw,2.75rem)]" : "text-[clamp(1.1rem,1.8vw,2rem)]"} leading-[0.95] font-bold uppercase [text-wrap:balance]`}>
                   <span>
                     {(() => {
                       // "World Cup Semi-final: Spain vs France": the stage before the colon in yellow (owner, 2026-12-02).
-                      const name = album.short ?? album.title;
+                      // A trailing number stays on its word, so "Ground 0" never wraps to "Ground / 0" on a phone (owner, 2026-12-02).
+                      const name = (album.short ?? album.title).replace(/ (\d+)$/, " $1");
                       const cut = name.indexOf(": ");
                       // Names with no stage (Ground 0, Turf Wars, Division 0) are yellow whole (owner, 2026-12-02); not on a yellow card.
                       return cut < 0 ? <span className={pic ? "text-yellow" : ""}>{name}</span> : (<><span className="block text-yellow">{name.slice(0, cut)}</span>{name.slice(cut + 2)}</>);
                     })()}
                   </span>
-                  {album.pending ? null : <span aria-hidden="true" className="text-[0.8em] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>}
+                  {album.pending ? null : <span aria-hidden="true" className="ml-auto text-[0.8em] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>}
                 </h3>
                 {album.champion ? (
                   <p className="text-xs leading-tight opacity-85 sm:text-base">

@@ -473,8 +473,8 @@ const ownerCovers: Record<string, { src: string; alt: string }> = {
   "wa-semi-eng-arg": { src: "/pages/gallery-england-argentina-fan.webp", alt: "A fan cheers with his arms raised in front of the big screen at the England v Argentina watch party" },
   "wa-semi-esp-fra": { src: "/pages/gallery-spain-france-friends.webp", alt: "Two friends smile together, one giving a thumbs-up, at the Spain v France watch party" },
   // Its own file, so the Events champions photo can change without it.
-  // Owner, 2026-12-02: supplied _DSC4412 from the SZN 1 Drive album.
-  "szn-1": { src: "/pages/gallery-szn-1-owner.webp", alt: "A player in a black number 30 shirt shoots at 4 x 4 Series SZN 1" },
+  // Owner, 2026-12-02: back to the header photo (the _DSC4412 swap was reverted).
+  "szn-1": { src: "/pages/gallery-szn-1.webp", alt: "Gaurav, number 8, and a player in white go up for a header at 4 x 4 Series SZN 1" },
   // Portrait frames from each album, cropped 4:5 to clear the badges
   // (owner, 2026-10-28: "find vertical thumbnails").
   // Owner, 2026-12-01: DSC_1425, verified in the SZN 2 Drive album.

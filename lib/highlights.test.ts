@@ -46,7 +46,7 @@ describe("coverFor", () => {
   });
   it("gives an owner-picked card cover to the card only, never the hero", () => {
     const album = { id: "szn-1", champion: "Ramadan FC", photo: "/champions/szn-1.webp", photoAlt: "x" };
-    expect(coverFor(album)?.src).toBe("/pages/gallery-szn-1-owner.webp");
+    expect(coverFor(album)?.src).toBe("/pages/gallery-szn-1.webp");
     expect(coverFor(album, "full")?.src).toBe("/champions/szn-1.webp");
   });
   it("falls back to the stored photo when an album has no highlights, else null", () => {

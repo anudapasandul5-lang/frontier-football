@@ -109,6 +109,18 @@ export default function WhoWeAre() {
               <p className="max-w-[46ch] text-lead leading-relaxed">
                 We build the space where players shine, get recognised and grow, in a community that goes well beyond casual play. Through tournaments, collaborations and digital content, football culture and brands meet here. What we build is never just a single event or a standard watch party, it is a deeply connected ecosystem for people who live and breathe the sport.
               </p>
+              {/* Owner, 2026-12-02: fill the empty space under the story with a second photo. */}
+              <img
+                src="/home/moment-celebration.webp"
+                srcSet={phoneSrcSet("/home/moment-celebration.webp")}
+                sizes="(min-width: 768px) 55vw, 100vw"
+                alt="A winning team in medals lifts trophies and prize boxes overhead under a green tent at night"
+                width={1600}
+                height={1066}
+                loading="lazy"
+                decoding="async"
+                className="mt-8 block h-auto w-full"
+              />
             </div>
           </div>
         </div>
