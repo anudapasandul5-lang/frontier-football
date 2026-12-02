@@ -148,9 +148,8 @@ function AlbumCards({ albums }: { albums: StoryAlbum[] }) {
         const pic = cover?.src ?? album.inset;
         const coverFit = album.id === "szn-3"
           ? "object-cover object-center"
-          : album.id === "szn-5" || album.id === "szn-6"
-            ? "object-contain"
-            : `object-cover ${cardPositions[album.id] ?? "object-[50%_30%]"} transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]`;
+          // SZN 5 and 6 fill the card like SZN 1-4 (owner, 2026-12-02: "make this image fit properly, same with season 6").
+          : `object-cover ${cardPositions[album.id] ?? "object-[50%_30%]"} transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]`;
         // A pending album has no page yet: same card, not a link.
         const Card = album.pending ? "div" : Link;
         return (
