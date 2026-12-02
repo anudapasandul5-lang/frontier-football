@@ -41,6 +41,7 @@ describe("parseContent", () => {
       goldenGlove: "A Keeper",
       note: "A note",
       photo: "/champions/szn-4.webp",
+      widePhoto: null,
       photoAlt: "A description",
       photoCredit: null,
       date: null,
@@ -117,6 +118,7 @@ describe("parseContent", () => {
       champion: null,
       runnerUp: null,
       photo: "/champions/turf-wars.webp",
+      widePhoto: null,
       photoAlt: null,
       photoCredit: null,
       date: null,
@@ -920,5 +922,15 @@ describe("resultRows", () => {
       { id: "turf-wars", name: "Turf Wars", date: "26 July 2025", venue: "Club Fusion", champion: null, runnerUp: null, photos: null, photo: null, photoAlt: null, photoCredit: null },
       { id: "division-0", name: "Division 0", date: null, venue: null, champion: null, runnerUp: null, photos: "https://drive.google.com/d", photo: null, photoAlt: null, photoCredit: null },
     ]);
+  });
+  it("uses a competition's wide photo in the row when it has one", () => {
+    const data = parseContent({
+      seasons: [],
+      competitions: [
+        { name: "Turf Wars", photo: "/tall.webp", widePhoto: "/wide.webp" },
+        { name: "Division 0", photo: "/only.webp", widePhoto: "TODO" },
+      ],
+    });
+    expect(resultRows(data).map((r) => r.photo)).toEqual(["/wide.webp", "/only.webp"]);
   });
 });

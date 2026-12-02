@@ -199,6 +199,7 @@ export default {
       // 03 Group Photos, DSC_1827, 2026-10-20). The team is not named in the
       // photo. Champion from Arshad (WhatsApp, 2026-10-20): "szn 1-3 RFC".
       photo: "/champions/szn-2.webp",
+      widePhoto: "/champions/szn-2-wide.webp",
       photoAlt: "Players pose with the 4 x 4 Series Champions trophy at SZN 2",
       date: "TODO",
       venue: "Athlete 360",
@@ -283,6 +284,7 @@ export default {
       champion: "Galacticos FC",
       runnerUp: "TODO",
       photo: "/champions/turf-wars-champions.webp",
+      widePhoto: "/champions/turf-wars-champions-wide.webp",
       photoAlt: "Galacticos FC players hold the Frontier Turf Wars trophy",
       // Source: Frontier's own Turf Wars poster (Instagram cache, 2026-09-22):
       // "Club Fusion, Boralesgamuwa, July 26th 2025".
@@ -308,6 +310,7 @@ export default {
       // The winner holding the trophy at Pixels N Pints (photo supplied by the
       // owner in chat, 2026-10-20).
       photo: "/champions/division-0.webp",
+      widePhoto: "/champions/division-0-wide.webp",
       photoAlt: "The Division 0 winner holds the trophy beside a Frontier screen at Pixels N Pints",
       date: "TODO",
       venue: "Pixels N Pints",

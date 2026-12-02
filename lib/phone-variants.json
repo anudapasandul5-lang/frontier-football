@@ -548,6 +548,11 @@
     1200,
     1600
   ],
+  "/champions/division-0-wide.webp": [
+    800,
+    1200,
+    1872
+  ],
   "/champions/division-0.webp": [
     800,
     1200,
@@ -562,6 +567,11 @@
     800,
     1200,
     1600
+  ],
+  "/champions/szn-2-wide.webp": [
+    800,
+    1200,
+    1872
   ],
   "/champions/szn-2.webp": [
     800,
@@ -582,6 +592,11 @@
     800,
     1200,
     2400
+  ],
+  "/champions/turf-wars-champions-wide.webp": [
+    800,
+    1200,
+    1872
   ],
   "/champions/turf-wars-champions.webp": [
     800,

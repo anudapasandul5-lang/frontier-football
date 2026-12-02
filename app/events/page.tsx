@@ -81,8 +81,11 @@ export default function EventsPage() {
                 >
                   {/* A yellow edge grows in on hover: the row lifting out of the wall. */}
                   <span aria-hidden="true" className="absolute inset-y-0 -left-[clamp(0.5rem,1.5vw,1.25rem)] w-1 origin-bottom scale-y-0 bg-yellow transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-y-100 max-md:hidden" />
-                  <div className="photo-frame relative col-span-2 self-start overflow-hidden sm:col-span-1 sm:row-span-3 md:row-span-1 md:self-center">
+                  <div className="relative col-span-2 self-start sm:col-span-1 sm:row-span-3 md:row-span-1 md:self-center">
+                    {/* Owner, 2026-12-02: every photo here has the same rounded corners. The photo
+                        keeps its own shape (never cropped) and rounds itself, centred in the 3:2 slot. */}
                     {row.photo ? (
+                      <div className="relative aspect-[3/2] w-full">
                       <img
                         src={row.photo}
                         srcSet={phoneSrcSet(row.photo)}
@@ -92,10 +95,11 @@ export default function EventsPage() {
                         height={900}
                         loading="lazy"
                         decoding="async"
-                        className="block aspect-[3/2] w-full bg-night object-contain transition-transform duration-500 ease-[var(--ease-out)] md:group-hover:scale-[1.04]"
+                        className="absolute inset-x-0 inset-y-0 m-auto block h-auto max-h-full w-auto max-w-full rounded-[var(--radius-photo)] transition-transform duration-500 ease-[var(--ease-out)] md:group-hover:scale-[1.04]"
                       />
+                      </div>
                     ) : (
-                      <div aria-hidden="true" className="grid aspect-[3/2] w-full place-items-center bg-bone/[0.06] text-yellow/60">
+                      <div aria-hidden="true" className="grid aspect-[3/2] w-full place-items-center rounded-[var(--radius-photo)] bg-bone/[0.06] text-yellow/60">
                         <svg viewBox="0 0 24 24" className="size-6" fill="currentColor">
                           <path d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7L12 17.3 5.8 21.1l1.6-7L2 9.3l7.1-.7z" />
                         </svg>

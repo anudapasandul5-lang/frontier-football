@@ -38,6 +38,8 @@ function parseSeason(raw: Raw) {
     // or empty src would make the browser request the page itself and draw a
     // broken-image icon inside the card.
     photo: recorded(raw.photo),
+    // Same as a competition's widePhoto: a 3:2 copy for the Hall of Fame row.
+    widePhoto: recorded(raw.widePhoto),
     photoAlt: recorded(raw.photoAlt),
     photoCredit: recorded(raw.photoCredit),
     // When it ran and where. Both were added for the About page's journey and
@@ -66,6 +68,9 @@ function parseCompetition(raw: Raw) {
     champion: recorded(raw.champion),
     runnerUp: recorded(raw.runnerUp),
     photo: recorded(raw.photo),
+    // A 3:2 copy for the Tournaments Hall of Fame row, when `photo` is not 3:2
+    // (the gallery card wants 4:5, the row frame 3:2; never crop either).
+    widePhoto: recorded(raw.widePhoto),
     photoAlt: recorded(raw.photoAlt),
     photoCredit: recorded(raw.photoCredit),
     // The album on this site that this card's "View photos" button opens —
@@ -539,8 +544,8 @@ function photosHref(row: { albumId: string | null; driveFolder: string | null })
    season has a date yet. Sort by date once they do. */
 export function resultRows(data: Content) {
   return [
-    ...data.seasons.map((s) => ({ id: `szn-${s.season}`, name: seasonName(s.season), ...s })),
-    ...data.competitions.map((c) => ({ id: c.name!.toLowerCase().replace(/[^a-z0-9]+/g, "-"), ...c, name: c.name! })),
+    ...data.seasons.map((s) => ({ id: `szn-${s.season}`, name: seasonName(s.season), ...s, photo: s.widePhoto ?? s.photo })),
+    ...data.competitions.map((c) => ({ id: c.name!.toLowerCase().replace(/[^a-z0-9]+/g, "-"), ...c, name: c.name!, photo: c.widePhoto ?? c.photo })),
   ].map((row) => ({
     id: row.id,
     name: row.name,
