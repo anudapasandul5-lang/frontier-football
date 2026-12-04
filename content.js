@@ -71,7 +71,7 @@ export default {
       { src: "/pages/story-division-0-2.webp", alt: "Friends sit together on sofas, one holding a controller, at Pixels N Pints" },
     ] },
   ],
-  aboutIntro: "Frontier Football started in Colombo in 2024 with one night on turf and a simple dream: Sri\u00a0Lankan football deserves the biggest stage. Two years in, it is a large, growing community.",
+  aboutIntro: "Frontier Football started in Colombo in 2024 with one night on turf and a simple dream: Sri\u00a0Lankan football deserves the biggest stage. Two years in, and growing every day.",
 
   // Every season of the 4x4 Series, newest first.
   seasons: [

@@ -72,8 +72,10 @@ export default function WhoWeAre() {
         <div className="frame relative">
           <div className="text-center">
             <SplitReveal id="who-heading" lines={["Our story"]} lineClassName="[&>span:last-child]:text-yellow" className="font-display text-display-l leading-[0.85] font-bold uppercase" />
-            <p className="story-fade mx-auto mt-8 max-w-[46ch] text-balance text-lead leading-relaxed">
-              Frontier Football is a platform for Sri&nbsp;Lanka’s football community. We spotlight talent and bring together everyone who loves the game.
+            {/* Owner 2026-12-04: two lines on wider screens, one sentence each (both ~67 characters). */}
+            <p className="story-fade mx-auto mt-8 max-w-[46ch] text-balance text-lead leading-relaxed lg:max-w-none">
+              <span className="lg:block">Frontier Football is a platform for Sri&nbsp;Lanka’s football community.</span>{" "}
+              <span className="lg:block">We spotlight talent and bring together everyone who loves the game.</span>
             </p>
           </div>
           <blockquote className="story-quote relative mx-auto my-[clamp(1.5rem,5vh,3rem)] w-fit py-[clamp(1.5rem,4vh,2.5rem)]">
