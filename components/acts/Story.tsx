@@ -112,7 +112,7 @@ export function Ways() {
 
 /* A breath between Milestones and Partners: three words, as big as the page
    allows, in the story colours. Watch uses a lighter
-   Hyper Blue: #172bff on night is 2.66:1, under the 3:1 large-text floor; #4757ff is 3.9:1. */
+   Hyper Blue: #172bff on night is 2.66:1, under the 3:1 large-text floor; #3373ff (Hyper Blue nudged toward azure so it reads blue, not purple; owner 2026-12-04) is 4.7:1. */
 export function Manifesto() {
   return (
     <section aria-labelledby="manifesto-heading" data-tone="bone" className={`canvas-night ${pad} pt-[clamp(5rem,18vh,12rem)] pb-[clamp(3rem,10vh,7rem)]`}>
@@ -121,7 +121,7 @@ export function Manifesto() {
         // Owner, 2026-11-30: three words, after the Pinterest "Play. Compete. Connect." pins;
         // the long line was already in Who We Are.
         text="Play. Watch. Partner."
-        accents={{ play: "text-green", watch: "text-[#4757ff]", partner: "text-yellow" }}
+        accents={{ play: "text-green", watch: "text-[#3373ff]", partner: "text-yellow" }}
       />
     </section>
   );

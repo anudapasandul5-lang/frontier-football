@@ -40,6 +40,10 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#171717" };
 
+// Compares a word set in the display stack with the same word in the fallback stack.
+// Different widths mean Akira is the face in use.
+const akiraCheck = `(function(){var d=document;function t(){var a=d.createElement("span"),b=d.createElement("span"),s="position:absolute;visibility:hidden;white-space:nowrap;font-size:100px;font-family:";a.textContent=b.textContent="MMMM";a.style.cssText=s+'"Akira Expanded","Inter Brand",sans-serif';b.style.cssText=s+'"Inter Brand",sans-serif';d.body.append(a,b);d.documentElement.classList.toggle("font-akira",a.offsetWidth!==b.offsetWidth);a.remove();b.remove()}t();d.fonts&&d.fonts.addEventListener("loadingdone",t)})()`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${serif.variable} ${sans.variable} ${bricolage.variable}`}>
@@ -56,6 +60,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
+        {/* Marks <html> with .font-akira only while Akira actually renders, so the tight
+            display word-spacing never applies to the fallback face (globals.css). */}
+        <script dangerouslySetInnerHTML={{ __html: akiraCheck }} />
         {children}
         <MotionGate />
       </body>

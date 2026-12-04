@@ -48,8 +48,9 @@ export function WhoWeAre() {
           id="who-heading"
           lines={["A platform for Sri\u00a0Lanka’s football community."]}
           // Owner, 2026-12-02: bigger, and Sri Lanka yellow, football red, community purple.
-          // The kit has no purple; #7a5cff is a violet that keeps 4.5:1 on night (Hyper Blue text does not).
-          wordClass={{ "Sri Lanka’s": "text-yellow", football: "text-red", community: "text-[#7a5cff]" }}
+          // Owner 2026-12-04: blue, not purple. #3373ff is Hyper Blue nudged toward azure so it reads blue
+          // (#172bff sits on the screen's violet-leaning blue primary) and keeps 4.7:1 on night.
+          wordClass={{ "Sri Lanka’s": "text-yellow", football: "text-red", community: "text-[#3373ff]" }}
           className="max-w-[18ch] font-display text-title leading-[0.88] font-bold text-balance uppercase md:max-w-[44vw] md:text-[clamp(2.5rem,4.4vw,4.75rem)]"
         />
         <p className="mt-5 max-w-[46ch] text-lead leading-relaxed text-bone">

@@ -34,9 +34,11 @@
   --color-ink: #171717; /* brand kit v3: Jet Black */
   --color-yellow: #ffea00; /* brand kit v3: Racing Yellow */
   --color-green: #ff3d00; /* brand kit v3: Turbo Orange (token name kept) */
-  --color-blue: #172bff; /* brand kit v3: Hyper Blue */
+  /* Hyper Blue. Kit value #172bff (hue 235) sits on the screen's blue primary and reads purple on
+     real displays (owner, 2026-12-04); #0047ff (hue 223) reads blue and keeps bone text at 6.3:1. */
+  --color-blue: #0047ff;
   --color-red: #e60046; /* brand kit v3: Power Red */
-  --color-teal: #172bff; /* brand kit v3: Hyper Blue (token name kept) */
+  --color-teal: #0047ff; /* Hyper Blue, see --color-blue (token name kept) */
   --color-muted: #a3a3a3; /* secondary text on ink */
   --color-label: #525252; /* micro-labels on bone */
   --color-night: #0a0a0a; /* night mode: near-black under Jet Black */
@@ -92,8 +94,13 @@
     font-weight: 400;
     /* Owner 2026-12-01: breathable letters, one value site-wide; no per-element tracking. */
     letter-spacing: 0.08em;
-    /* Akira's space is 0.56em with the tracking; this brings word gaps to ~0.2em, matching the gap-x-[0.2em] between split heading lines. */
-    word-spacing: -0.37em;
+  }
+  /* Akira's space measures 0.36em (0.44em with the tracking; the old -0.37em assumed 0.56em and left ~0.07em,
+     so words looked joined). -0.24em brings word gaps to ~0.2em, matching the gap-x-[0.2em] between split heading lines.
+     Only when Akira is really on screen (class set in layout.tsx): with font-display: optional a first visit
+     often keeps the fallback face, whose space is narrower than 0.37em, and words ran together (owner, 2026-12-04). */
+  .font-akira .font-display {
+    word-spacing: -0.24em;
   }
 
   /* No lone last words on headings, fewer one-word last lines in text (jury 2026-11-27). */
