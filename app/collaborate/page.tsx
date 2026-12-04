@@ -105,7 +105,8 @@ export default function Collaborate() {
               })}
             </ul>
             <div className="mt-10 flex justify-center">
-              <a href="#talk" className="btn inline-flex min-h-12 items-center rounded-full border-2 border-ink px-6 font-display text-button font-bold uppercase hover:bg-ink hover:text-bone">
+              <a href="#talk" className="btn inline-flex min-h-12 items-center rounded-full border-2 border-blue px-6 font-display text-button font-bold text-blue uppercase hover:bg-blue hover:text-bone">
+                {/* Owner 2026-12-04: more Hyper Blue; #172bff on the white wall is about 7.4:1. */}
                 Partner with us
               </a>
             </div>

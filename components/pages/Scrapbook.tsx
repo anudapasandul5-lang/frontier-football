@@ -13,7 +13,7 @@ const runPhotos: Record<string, { photo: string; photoAlt: string }> = {
   "Ground 0": { photo: "/pages/run-ground-zero.webp", photoAlt: "Two players race for the ball in a women's match at Ground 0; photograph by ThePapare" },
   "Turf Wars": { photo: "/pages/run-turf-wars.webp", photoAlt: "Turf Wars players and organisers together with a trophy at Club Fusion" },
   "4 x 4 Series": { photo: "/pages/run-4x4.webp", photoAlt: "SZN 6 runners-up with their medals and the trophy" },
-  "Watch Parties": { photo: "/pages/run-watch-parties.webp", photoAlt: "A supporter laughs with her friends at the Norway v England watch party" },
+  "Watch Parties": { photo: "/pages/run-watch-wide.webp", photoAlt: "A young supporter throws both arms up and shouts at the Norway v England watch party" },
   "Division 0": { photo: "/pages/run-division-0.webp", photoAlt: "Two players with controllers face a football video game screen at Division 0" },
 };
 
@@ -85,7 +85,8 @@ export function Scrapbook({ data }: { data: Content }) {
 // tall tile nearly edge to edge uncropped. One alt covers both photos of each tile.
 const TALL: Record<string, { src: string; alt: string }> = {
   "4 x 4 Series": { src: "/pages/gallery-szn-6.webp", alt: "Players on the turf at 4 x 4 Series SZN 6" },
-  "Watch Parties": { src: "/community/wp-18.webp", alt: "Supporters laugh and cheer together at the Norway v England watch party" },
+  // Owner pick 2026-12-04 (option 3 of 6): run-watch-tall/-wide are crops of champions/wa-norway-england.webp.
+  "Watch Parties": { src: "/pages/run-watch-tall.webp", alt: "A young supporter throws both arms up and shouts at the Norway v England watch party" },
 };
 
 function PinPhoto({ item, name, tall = false }: { item: Photo; name: string; tall?: boolean }) {

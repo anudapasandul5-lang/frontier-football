@@ -115,14 +115,15 @@ export default function Contact() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Frontier Football on ${link.name} (opens in a new tab)`}
-                        className="flex h-14 items-center gap-3 rounded-full border-2 border-ink px-5 transition-colors hover:bg-ink hover:text-yellow"
+                        className="group flex h-14 items-center gap-3 rounded-full border-2 border-ink px-5 transition-colors hover:border-blue hover:bg-blue hover:text-bone"
                       >
                         {icon ? (
                           <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6 fill-current">
                             <path d={icon} />
                           </svg>
                         ) : null}
-                        <span className="micro">{link.handle ?? link.name}</span>
+                        {/* .micro sets its own muted colour, so it turns bone with the blue hover too (2026-12-04). */}
+                        <span className="micro group-hover:text-bone">{link.handle ?? link.name}</span>
                       </a>
                     </li>
                   );

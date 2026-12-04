@@ -46,14 +46,16 @@ export function WhoWeAre() {
       <div className="mt-[clamp(1.5rem,4vw,4rem)] md:absolute md:inset-x-0 md:top-0 md:mt-0 md:px-[clamp(1rem,2.5vw,3rem)] md:pt-[max(calc(5rem+1.5rem),30svh)]">
         <SplitReveal
           id="who-heading"
-          lines={["A platform for Sri\u00a0Lanka’s football community."]}
+          // No-break space after "A": at 768px the narrow column left "A" alone on the first line (2026-12-04).
+          lines={["A platform for Sri\u00a0Lanka’s football community."]}
           // Owner, 2026-12-02: bigger, and Sri Lanka yellow, football red, community purple.
-          // Owner 2026-12-04: blue, not purple. #3373ff is Hyper Blue nudged toward azure so it reads blue
-          // (#172bff sits on the screen's violet-leaning blue primary) and keeps 4.7:1 on night.
-          wordClass={{ "Sri Lanka’s": "text-yellow", football: "text-red", community: "text-[#3373ff]" }}
+          // Owner 2026-12-04: community in exact Hyper Blue #172bff (asked for this value after seeing #4757ff).
+          // Known: 2.66:1 on night, under the 3:1 large-text floor; owner's brand call.
+          wordClass={{ "Sri Lanka’s": "text-yellow", football: "text-red", community: "text-blue" }}
           className="max-w-[18ch] font-display text-title leading-[0.88] font-bold text-balance uppercase md:max-w-[44vw] md:text-[clamp(2.5rem,4.4vw,4.75rem)]"
         />
-        <p className="mt-5 max-w-[46ch] text-lead leading-relaxed text-bone">
+        {/* Gap grows with the heading (20px on phones, ~32px at 1920) instead of a flat 20px (2026-12-04). */}
+        <p className="mt-[clamp(1.25rem,1.7vw,2rem)] max-w-[46ch] text-lead leading-relaxed text-bone">
           A place for players, fans and brands to show up, get seen and be part of something bigger than the final whistle.
         </p>
       </div>

@@ -79,8 +79,8 @@ export default function EventsPage() {
                   data-reveal
                   className="hof-row group relative grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-3 border-b border-bone/25 py-[clamp(1.25rem,3vh,1.75rem)] sm:grid-cols-[12rem_minmax(0,1fr)] md:grid-cols-[clamp(12rem,22vw,19rem)_minmax(0,1fr)_minmax(0,1fr)_7rem] md:items-center md:gap-x-8"
                 >
-                  {/* A yellow edge grows in on hover: the row lifting out of the wall. */}
-                  <span aria-hidden="true" className="absolute inset-y-0 -left-[clamp(0.5rem,1.5vw,1.25rem)] w-1 origin-bottom scale-y-0 bg-yellow transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-y-100 max-md:hidden" />
+                  {/* A Hyper Blue edge grows in on hover: the row lifting out of the wall (blue: owner 2026-12-04). */}
+                  <span aria-hidden="true" className="absolute inset-y-0 -left-[clamp(0.5rem,1.5vw,1.25rem)] w-1 origin-bottom scale-y-0 bg-blue transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-y-100 max-md:hidden" />
                   <div className="relative col-span-2 self-start sm:col-span-1 sm:row-span-3 md:row-span-1 md:self-center">
                     {/* Owner, 2026-12-02: every photo here has the same rounded corners. The photo
                         keeps its own shape (never cropped) and rounds itself, centred in the 3:2 slot. */}
@@ -109,7 +109,7 @@ export default function EventsPage() {
                   </div>
                   <div className="col-span-2 min-w-0 sm:col-span-1">
                     {/* The number sits over the name, not on the photo (jury 2026-11-27). */}
-                    <span className="mb-2 inline-block bg-yellow px-1.5 py-0.5 font-display text-xs font-bold text-ink tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="mb-2 inline-block bg-blue px-1.5 py-0.5 font-display text-xs font-bold text-bone tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                     <h3 className="font-display text-lead-l leading-none uppercase">{row.name}</h3>
                     {meta ? <p className="micro mt-2">{meta}</p> : null}
                   </div>

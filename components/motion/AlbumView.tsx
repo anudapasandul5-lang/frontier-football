@@ -18,7 +18,7 @@ import {
 } from "@/lib/album-data";
 
 // Square icon buttons on the dark lightbox; 48px keeps them thumb-sized.
-const button = "flex size-12 cursor-pointer items-center justify-center border border-bone/40 font-display text-2xl leading-none text-bone transition-colors hover:border-yellow hover:text-yellow";
+const button = "flex size-12 cursor-pointer items-center justify-center border border-bone/40 font-display text-2xl leading-none text-bone transition-colors hover:border-blue hover:bg-blue";
 
 type Credit = ReturnType<typeof albumCredit>;
 type Story = NonNullable<ReturnType<typeof albumStory>>;

@@ -1,9 +1,11 @@
-﻿// Export the running site into FigCraft files, one per screen size, one frame per page.
-// Usage: node scripts/figcraft-export.mjs <outDir> [baseUrl]   (needs `npm run dev` or start running)
+// Export the running site into FigCraft files, one per screen size, one frame per page.
+// Usage: node scripts/figcraft-export.mjs <outDir> [baseUrl]   (needs `npm run dev` or `npm run serve` running)
+// Only some pages: FIGCRAFT_ROUTES=/who-we-are,/gallery node scripts/figcraft-export.mjs ...
 // Layout is read from headless Chrome with reduced motion. Photos, SVG icons and gradients are
 // rendered alone by Chrome to PNG so crops, filters and colours match; boxes and text stay editable.
-// shortcut: web fonts are not installed, so headings use Bahnschrift Condensed, body Arial and
-// serif Times New Roman; install the real fonts and change FONT_MAP to match exactly.
+// Fonts (2026-12-04): Akira Expanded, Inter and Instrument Serif must be installed for FigCraft to
+// match the site; without them FigCraft substitutes. Words in a different colour or style from the
+// rest of their block (yellow "are.", italic runs) become styled ranges of the same text layer.
 import puppeteer from "puppeteer-core";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -13,7 +15,7 @@ const OUT = path.resolve(process.argv[2] ?? "docs/figcraft");
 const BASE = process.argv[3] ?? "http://localhost:3000";
 const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const CLI = "C:/Program Files/FigCraft/figcraft-cli.exe";
-const ROUTES = [
+const ALL_ROUTES = [
   ["Home", "/"],
   ["Who We Are", "/who-we-are"],
   ["Events", "/events"],
@@ -23,22 +25,28 @@ const ROUTES = [
   ["Contact", "/contact"],
   ["4 x 4 Series", "/who-we-are/4x4-series"],
 ];
+const only = process.env.FIGCRAFT_ROUTES?.split(",").map((s) => s.trim()).filter(Boolean);
+const ROUTES = only ? ALL_ROUTES.filter(([, route]) => only.includes(route)) : ALL_ROUTES;
+if (!ROUTES.length) throw new Error(`FIGCRAFT_ROUTES matched no page. Known: ${ALL_ROUTES.map(([, r]) => r).join(", ")}`);
 const SIZES = [
   ["desktop", 1440, 900],
   ["phone", 400, 860],
 ];
 
+// Maps a computed font-family stack to an installed family and style. The first family in the stack
+// decides: display text is "Akira Expanded", "Inter Brand", ...; serif is the next/font Instrument Serif.
 function fontFor(family, weight, italic) {
-  const f = family.toLowerCase();
+  const f = family.split(",")[0].toLowerCase();
+  if (f.includes("akira")) return ["Akira Expanded", "Super Bold"];
+  if (f.includes("instrument") || (f.includes("serif") && !f.includes("sans"))) {
+    return ["Instrument Serif", italic ? "Italic" : "Regular"];
+  }
   if (f.includes("bricolage") || f.includes("arial narrow")) {
     const w = weight >= 700 ? "Bold " : weight >= 600 ? "SemiBold " : "";
     return ["Bahnschrift", `${w}Condensed`];
   }
-  const bold = weight >= 600;
-  if (f.includes("instrument") || f.includes("serif") && !f.includes("sans")) {
-    return ["Times New Roman", [bold && "Bold", italic && "Italic"].filter(Boolean).join(" ") || "Regular"];
-  }
-  return ["Arial", [bold && "Bold", italic && "Italic"].filter(Boolean).join(" ") || "Regular"];
+  const w = weight >= 700 ? "Bold" : weight >= 600 ? "SemiBold" : weight >= 500 ? "Medium" : "Regular";
+  return ["Inter", italic ? (w === "Regular" ? "Italic" : `${w} Italic`) : w];
 }
 
 // Runs inside the page: returns layers in paint order, page coordinates.
@@ -115,11 +123,16 @@ function collect() {
     const words = [];
     textFlow(el, words, { trailingSpace: false });
     if (!words.length) return;
+    // Same line when the boxes overlap vertically by half the smaller one: a smaller full stop
+    // (smallStop headings) sits lower than its word but is still on that line.
     const lines = [];
     for (const w of words) {
       const line = lines.at(-1);
-      if (line && Math.abs(w.r.top - line.top) < w.r.height * 0.5) line.words.push(w);
-      else lines.push({ top: w.r.top, words: [w] });
+      const overlap = line ? Math.min(line.bottom, w.r.bottom) - Math.max(line.top, w.r.top) : 0;
+      if (line && overlap > Math.min(line.bottom - line.top, w.r.height) * 0.5) {
+        line.words.push(w);
+        line.bottom = Math.max(line.bottom, w.r.bottom);
+      } else lines.push({ top: w.r.top, bottom: w.r.bottom, words: [w] });
     }
     const cs = getComputedStyle(words[0].p);
     const size = parseFloat(cs.fontSize);
@@ -128,9 +141,33 @@ function collect() {
     if (!col) return;
     const left = Math.min(...words.map((w) => w.r.left));
     const right = Math.max(...words.map((w) => w.r.right));
-    const text = lines.map((l) => l.words.map((w, i) => (i && w.space ? " " : "") + w.word).join("")).join("\n");
+    // Build the text and remember each word's range, colour and font, so words styled differently
+    // from the block's first word (coloured accents, italic runs) can be restyled after creation.
+    // Figma has no word-spacing, and gaps between flex lines are not characters, so every gap
+    // becomes one space whose letter-spacing makes it exactly as wide as on the site.
+    const ls0 = cs.letterSpacing === "normal" ? 0 : parseFloat(cs.letterSpacing);
+    let text = "";
+    const runs = [];
+    lines.forEach((l, li) => {
+      if (li) text += "\n";
+      l.words.sort((a, b) => a.r.left - b.r.left);
+      l.words.forEach((w, i) => {
+        const wcs = getComputedStyle(w.p), wc = rgba(wcs.color);
+        if (i) {
+          const prev = l.words[i - 1], gap = w.r.left - prev.r.right, pcs = getComputedStyle(prev.p);
+          if (w.space || gap > parseFloat(pcs.fontSize) * 0.12) {
+            ctx.font = `${pcs.fontStyle} ${pcs.fontWeight} ${pcs.fontSize} ${pcs.fontFamily}`;
+            const spaceLs = gap - ctx.measureText(" ").width;
+            if (Math.abs(spaceLs - ls0) > 0.3) runs.push({ start: text.length, end: text.length + 1, letterSpacing: +spaceLs.toFixed(2) });
+            text += " ";
+          }
+        }
+        runs.push({ start: text.length, end: text.length + w.word.length, color: wc?.hex ?? col.hex, family: wcs.fontFamily, weight: +wcs.fontWeight, italic: wcs.fontStyle === "italic", size: parseFloat(wcs.fontSize) });
+        text += w.word;
+      });
+    });
     list.push({
-      t: "text", text,
+      t: "text", text, runs,
       x: left + sx, y: words[0].r.top + sy - (lh - words[0].r.height) / 2, w: right - left,
       size, lh, ls: cs.letterSpacing === "normal" ? 0 : parseFloat(cs.letterSpacing),
       family: cs.fontFamily, weight: +cs.fontWeight, italic: cs.fontStyle === "italic",
@@ -214,13 +251,29 @@ async function exportSize(browser, [label, width, height]) {
   const page = await context.newPage();
   await page.setViewport({ width, height, deviceScaleFactor: 2 });
   await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
+  // No transitions in the export: headless Chrome does not advance them in this tab, so the
+  // word-spacing change when .font-akira is added stayed at its start value (0) and headings
+  // came out with gaps 0.24em too wide (2026-12-04). Final values must apply at once.
+  await page.evaluateOnNewDocument(() => {
+    const css = "*,*::before,*::after{transition:none!important}";
+    const add = () => document.head.append(Object.assign(document.createElement("style"), { textContent: css }));
+    document.head ? add() : document.addEventListener("DOMContentLoaded", add);
+  });
   const iso = await context.newPage();
   await iso.setViewport({ width: 2000, height: 2000, deviceScaleFactor: 2 });
   await iso.setContent(`<base href="${BASE}"><style>html,body{margin:0;background:transparent}</style><div id="h" style="position:relative"></div>`);
   const steps = [{ command: "page.rename", params: { name: `${label} ${width}px` } }];
   let id = 2, frameX = 0, images = 0;
+  // Akira uses font-display: optional, so a cold first load can lay out in the fallback face.
+  // One warm-up load caches it; each page then checks the .font-akira marker from app/layout.tsx.
+  await page.goto(BASE + ROUTES[0][1], { waitUntil: "networkidle0", timeout: 120000 });
+  await page.evaluate(() => document.fonts.ready);
   for (const [title, route] of ROUTES) {
     await page.goto(BASE + route, { waitUntil: "networkidle0", timeout: 120000 });
+    await page.evaluate(() => document.fonts.ready);
+    if (!(await page.evaluate(() => document.documentElement.classList.contains("font-akira")))) {
+      throw new Error(`${title}: Akira Expanded did not load, so headings would be measured in the fallback font`);
+    }
     // Scroll through so lazy images and reveal-on-scroll sections load, then back to the top.
     const total = await page.evaluate(() => document.scrollingElement.scrollHeight);
     for (let y = 0; y < total; y += height * 0.7) {
@@ -262,6 +315,17 @@ async function exportSize(browser, [label, width, height]) {
             props: { name: it.name, fontFamily, fontStyle, fontSize: it.size, lineHeight: it.lh, letterSpacing: it.ls, textAlign: it.align, fill: it.color, opacity: +it.op.toFixed(3), textAutoResize: "widthAndHeight" },
           },
         });
+        for (const run of it.runs ?? []) {
+          const style = {};
+          if (run.letterSpacing !== undefined) style.letterSpacing = run.letterSpacing;
+          else {
+            const [runFamily, runStyle] = fontFor(run.family, run.weight, run.italic);
+            if (run.color !== it.color) style.textFills = [run.color];
+            if (runFamily !== fontFamily || runStyle !== fontStyle) Object.assign(style, { fontFamily: runFamily, fontStyle: runStyle });
+            if (Math.abs(run.size - it.size) > 0.5) style.fontSize = run.size;
+          }
+          if (Object.keys(style).length) steps.push({ command: "text.style", params: { id, start: run.start, end: run.end, ...style } });
+        }
       } else {
         const file = path.join(assets, `${slug}-${++images}.png`);
         if (it.t === "shot") {

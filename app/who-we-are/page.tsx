@@ -23,7 +23,7 @@ const h2 = "font-display text-title leading-[0.9] font-bold uppercase";
 function PitchLines() {
   const line = { pathLength: 1, className: "pitch-line" };
   return (
-    <svg aria-hidden="true" viewBox="0 0 1000 1400" preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[2000px] w-screen -translate-x-1/2 -translate-y-1/2 fill-none stroke-bone/[0.09] [stroke-width:3]">
+    <svg aria-hidden="true" viewBox="0 0 1000 1400" preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[2000px] w-screen -translate-x-1/2 -translate-y-1/2 fill-none stroke-blue/[0.35] [stroke-width:3]">
       <rect {...line} x="40" y="40" width="920" height="1320" />
       <path {...line} d="M40 700H960" />
       <circle {...line} cx="500" cy="700" r="150" />
@@ -78,19 +78,22 @@ export default function WhoWeAre() {
               <span className="lg:block">We spotlight talent and bring together everyone who loves the game.</span>
             </p>
           </div>
-          <blockquote className="story-quote relative mx-auto my-[clamp(1.5rem,5vh,3rem)] w-fit py-[clamp(1.5rem,4vh,2.5rem)]">
+          {/* Phones: opening mark above-left, closing mark below-right, mirrored (owner, 2026-12-04).
+              From md up, the owner's FigCraft design (Downloads/Who We Are.png, 2026-12-04): the quote sits
+              closer to the intro, line 2 is right-aligned under line 1, and the marks hang beside the text,
+              the opening one level with the top of "Talent", the closing one just under "was.".
+              Offsets were measured from rendered pixels (the marks' ink sits high in their boxes). */}
+          <blockquote className="story-quote relative mx-auto mt-[clamp(1.5rem,5vh,3rem)] mb-[clamp(1rem,3vh,2rem)] w-fit pt-[var(--mark-room)] pb-[var(--mark-room)] [--mark:calc(clamp(6rem,14vw,12rem)*0.7)] [--mark-room:calc(var(--mark)*0.42)] md:mt-[clamp(1.5rem,4vh,2.5rem)] md:pt-0 md:pb-[calc(var(--mark)*0.22)]">
             <PitchLines />
-            <span aria-hidden="true" className="story-mark pointer-events-none absolute -top-[0.38em] left-0 font-serif text-[calc(clamp(6rem,14vw,12rem)*0.7)] leading-none text-yellow select-none">
+            <span aria-hidden="true" className="story-mark pointer-events-none absolute top-[calc(var(--mark)*-0.02)] left-[calc(var(--mark)*-0.3)] font-serif text-[length:var(--mark)] leading-none text-yellow select-none md:top-[calc(var(--mark)*-0.16)] md:right-[calc(100%+var(--mark)*0.16)] md:left-auto">
               &ldquo;
             </span>
-            {/* The closing mark mirrors the opening one: same size, at the
-                bottom right, so the pair bookends the line. */}
-            <span aria-hidden="true" className="story-mark pointer-events-none absolute -right-[0.42em] -bottom-[0.62em] font-serif text-[calc(clamp(6rem,14vw,12rem)*0.7)] leading-none text-yellow select-none">
+            <span aria-hidden="true" className="story-mark pointer-events-none absolute right-[calc(var(--mark)*-0.33)] bottom-[calc(var(--mark)*-0.57)] font-serif text-[length:var(--mark)] leading-none text-yellow select-none md:right-auto md:bottom-[calc(var(--mark)*-0.63)] md:left-[calc(100%+var(--mark)*0.2)]">
               &rdquo;
             </span>
-            <p className="relative font-serif text-[calc(clamp(2.5rem,7vw,6.5rem)*0.7)] leading-[0.98] text-bone">
+            <p className="relative font-serif text-[calc(clamp(2.5rem,7vw,6.5rem)*0.7)] leading-[0.98] text-bone md:leading-[0.94]">
               <span className="story-line block">Talent was never missing.</span>{" "}
-              <em className="story-line block italic md:pl-[2em]">The platform was.</em>
+              <em className="story-line block italic md:text-right">The platform was.</em>
             </p>
           </blockquote>
           <div className="story-duel grid gap-8 md:grid-cols-[45fr_55fr] md:items-start md:gap-[clamp(2rem,5vw,5rem)]">
@@ -106,22 +109,26 @@ export default function WhoWeAre() {
               decoding="async"
               className="story-photo mx-auto block h-auto max-h-[85svh] w-auto max-w-full"
             />
-            <div>
+            {/* Owner's FigCraft design (2026-12-04): the trophy photo is a little wider than the text
+                (48ch vs 46ch) and sits at the bottom of the column, level with the bottom of the shirt photo. */}
+            <div className="max-w-[48ch] text-lead md:flex md:flex-col md:self-stretch">
               {/* Last two sentences are from the owner's Sunday Socials proposal PDF (2026-10-28). */}
-              <p className="max-w-[46ch] text-lead leading-relaxed">
+              <p className="max-w-[46ch] leading-relaxed md:mb-8">
                 We build the space where players shine, get recognised and grow, in a community that goes well beyond casual play. Through tournaments, collaborations and digital content, football culture and brands meet here. What we build is never just a single event or a standard watch party, it is a deeply connected ecosystem for people who live and breathe the sport.
               </p>
-              {/* Owner, 2026-12-02: fill the empty space under the story with a second photo. */}
+              {/* Owner, 2026-12-02: fill the empty space under the story with a second photo.
+                  Owner, 2026-12-04: smaller and a better fit: same width as the text above; story-celebration.webp is
+                  moment-celebration.webp with the 51 pure-black rows over the tent removed (nothing else cut). */}
               <img
-                src="/home/moment-celebration.webp"
-                srcSet={phoneSrcSet("/home/moment-celebration.webp")}
-                sizes="(min-width: 768px) 55vw, 100vw"
+                src="/who/story-celebration.webp"
+                srcSet={phoneSrcSet("/who/story-celebration.webp")}
+                sizes="(min-width: 768px) 40vw, 100vw"
                 alt="A winning team in medals lifts trophies and prize boxes overhead under a green tent at night"
                 width={1600}
-                height={1066}
+                height={1015}
                 loading="lazy"
                 decoding="async"
-                className="mt-8 block h-auto w-full"
+                className="mt-8 block h-auto w-full md:mt-auto"
               />
             </div>
           </div>

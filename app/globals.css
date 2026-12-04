@@ -34,11 +34,11 @@
   --color-ink: #171717; /* brand kit v3: Jet Black */
   --color-yellow: #ffea00; /* brand kit v3: Racing Yellow */
   --color-green: #ff3d00; /* brand kit v3: Turbo Orange (token name kept) */
-  /* Hyper Blue. Kit value #172bff (hue 235) sits on the screen's blue primary and reads purple on
-     real displays (owner, 2026-12-04); #0047ff (hue 223) reads blue and keeps bone text at 6.3:1. */
-  --color-blue: #0047ff;
+  /* Brand kit v3: Hyper Blue, the exact kit value (owner, 2026-12-04). Do not nudge it: the purple seen on
+     Anuda's laptop came from Chromium colour management there, not from this value. */
+  --color-blue: #172bff;
   --color-red: #e60046; /* brand kit v3: Power Red */
-  --color-teal: #0047ff; /* Hyper Blue, see --color-blue (token name kept) */
+  --color-teal: #172bff; /* brand kit v3: Hyper Blue (token name kept) */
   --color-muted: #a3a3a3; /* secondary text on ink */
   --color-label: #525252; /* micro-labels on bone */
   --color-night: #0a0a0a; /* night mode: near-black under Jet Black */
@@ -117,6 +117,7 @@
     font-family: var(--font-sans);
     -webkit-text-size-adjust: 100%;
   }
+
 
   :focus-visible {
     outline: 2px solid currentColor;

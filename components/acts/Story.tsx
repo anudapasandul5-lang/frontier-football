@@ -49,6 +49,9 @@ const paths = [
 
 const dots = ["text-green", "text-blue", "text-yellow"];
 const ghost = "btn inline-flex min-h-12 items-center border-2 border-bone px-6 font-display text-button font-bold uppercase hover:border-yellow hover:bg-yellow hover:text-ink";
+// Owner 2026-12-04: more Hyper Blue. Watch (the blue dot) fills blue on hover; bone on #172bff is 6.4:1.
+const ghostBlue = "btn inline-flex min-h-12 items-center border-2 border-bone px-6 font-display text-button font-bold uppercase hover:border-blue hover:bg-blue hover:text-bone";
+const ghosts = [ghost, ghostBlue, ghost];
 
 /* Each column is as wide as its photo's shape, so all three photos come out the
    same height: tops and bottoms line up with no crop (2026-11-30 polish; the
@@ -76,7 +79,7 @@ export function Paths() {
             <span className={dots[i]}>.</span>
           </h3>
           <p className="max-w-[38ch] text-base leading-snug text-bone/85 md:text-lg">{p.body}</p>
-          <a href={p.href} className={`${ghost} justify-self-start`}>
+          <a href={p.href} className={`${ghosts[i]} justify-self-start`}>
             <Roll>{p.cta}</Roll>
           </a>
         </li>
@@ -112,7 +115,7 @@ export function Ways() {
 
 /* A breath between Milestones and Partners: three words, as big as the page
    allows, in the story colours. Watch uses a lighter
-   Hyper Blue: #172bff on night is 2.66:1, under the 3:1 large-text floor; #3373ff (Hyper Blue nudged toward azure so it reads blue, not purple; owner 2026-12-04) is 4.7:1. */
+   Hyper Blue: #172bff on night is 2.66:1, under the 3:1 large-text floor; owner asked for exact #172bff anyway (2026-12-04). */
 export function Manifesto() {
   return (
     <section aria-labelledby="manifesto-heading" data-tone="bone" className={`canvas-night ${pad} pt-[clamp(5rem,18vh,12rem)] pb-[clamp(3rem,10vh,7rem)]`}>
@@ -121,7 +124,7 @@ export function Manifesto() {
         // Owner, 2026-11-30: three words, after the Pinterest "Play. Compete. Connect." pins;
         // the long line was already in Who We Are.
         text="Play. Watch. Partner."
-        accents={{ play: "text-green", watch: "text-[#3373ff]", partner: "text-yellow" }}
+        accents={{ play: "text-green", watch: "text-blue", partner: "text-yellow" }}
       />
     </section>
   );

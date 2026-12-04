@@ -29,7 +29,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${social.name} (opens in a new tab)`}
-                  className="flex size-11 items-center justify-center rounded-full border-2 border-current transition-colors hover:border-yellow hover:bg-yellow hover:text-ink"
+                  className="flex size-11 items-center justify-center rounded-full border-2 border-current transition-colors hover:border-blue hover:bg-blue hover:text-bone"
                 >
                   <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5 fill-current">
                     <path d={brandIcons[social.name!]} />
