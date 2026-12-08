@@ -14,7 +14,8 @@ import { Menu } from "@/components/primitives/Menu";
 export function Nav({ crestPriority = false }: { crestPriority?: boolean }) {
   const instagram = outboundLinks(parseContent(raw)).find((link) => link.name === "Instagram");
   return (
-    <header className="site-header pointer-events-none px-[clamp(0.5rem,1.5vw,1.5rem)] pt-2 text-bone">
+    // Side and top padding live in .site-header (globals.css) so they can include the safe-area insets.
+    <header className="site-header pointer-events-none text-bone">
       {/* Floating glass pill like FLOST8's nav, keeping Frontier's sizes and layout (owner, 2026-12-02); it spans the screen with a small gap at each side, no width cap (owner, 2026-12-02).
           pt-2 + h-[4.5rem] = 80px, so every hero's h-20 spacer and scroll-mt-24 still clear it. */}
       <div className="pointer-events-auto relative flex h-[4.5rem] w-full items-center justify-between gap-6 rounded-full bg-night/60 pr-3 pl-4 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08),0_10px_34px_-14px_rgba(0,0,0,0.6)] backdrop-blur-xl backdrop-saturate-150 lg:pr-8">

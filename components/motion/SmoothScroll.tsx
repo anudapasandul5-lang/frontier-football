@@ -22,8 +22,8 @@ export function SmoothScroll() {
       // off and then crawled the last stretch.
       const lenis = new Lenis({
         autoRaf: false,
-        // Softer glide (owner, 2026-11-27: "one smooth scroll"); Lenis default is 0.1; 0.09 and the pin scrub of 0.3 keep the pin from lagging.
-        lerp: 0.09,
+        // A light glide (owner, 2026-11-27: "one smooth scroll"). 0.09 trailed the wheel and read as lag (2026-12-07).
+        lerp: 0.14,
         anchors: { duration: 1.6, easing: (t) => (t < 0.5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2) },
       });
       const tick = (time: number) => lenis.raf(time * 1000);

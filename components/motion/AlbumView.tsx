@@ -18,7 +18,7 @@ import {
 } from "@/lib/album-data";
 
 // Square icon buttons on the dark lightbox; 48px keeps them thumb-sized.
-const button = "flex size-12 cursor-pointer items-center justify-center border border-bone/40 font-display text-2xl leading-none text-bone transition-colors hover:border-blue hover:bg-blue";
+const button = "press flex size-12 cursor-pointer items-center justify-center border border-bone/40 font-display text-2xl leading-none text-bone transition-[color,background-color,border-color,scale] duration-150 hover:border-blue hover:bg-blue";
 
 type Credit = ReturnType<typeof albumCredit>;
 type Story = NonNullable<ReturnType<typeof albumStory>>;
@@ -101,7 +101,7 @@ function Justified({ tiles, rowHeight, onOpen, labelFor }: { tiles: Tile[]; rowH
         const weight = t.width / t.height;
         return (
           <li key={t.key} style={{ flexGrow: weight, flexBasis: `calc(${weight} * var(--row-h))` }}>
-            <button type="button" aria-label={labelFor(i)} onClick={(e) => onOpen(i, e.currentTarget)} className="group block w-full cursor-pointer overflow-hidden bg-bone/5">
+            <button type="button" aria-label={labelFor(i)} onClick={(e) => onOpen(i, e.currentTarget)} className="press group block w-full cursor-pointer overflow-hidden bg-bone/5">
               <img
                 src={t.src}
                 data-src={t.lazySrc}
@@ -279,7 +279,11 @@ type Slide = { src: string; alt: string };
    focus goes back to the tile that opened it. */
 function Lightbox({ items, children }: { items: Slide[]; children: (open: (i: number, opener: HTMLElement) => void) => ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const swipe = useRef<number | null>(null);
+  // Touch drag: where and when the finger landed, and the photo being dragged.
+  const swipe = useRef<{ x: number; t: number; id: number } | null>(null);
+  const photo = useRef<HTMLImageElement>(null);
+  // A drag that ends over the backdrop also fires a click there; that must not close it.
+  const dragged = useRef(false);
   // An album page holds two lightboxes (Highlights and All), so the label id
   // must be unique per instance.
   const titleId = useId();
@@ -320,16 +324,44 @@ function Lightbox({ items, children }: { items: Slide[]; children: (open: (i: nu
         aria-labelledby={titleId}
         onClose={onClose}
         onKeyDown={onKeyDown}
-        onClick={(event) => event.target === event.currentTarget && dialog.current?.close()}
-        onPointerDown={(e) => (swipe.current = e.clientX)}
-        onPointerUp={(e) => {
-          const start = swipe.current;
-          swipe.current = null;
-          if (start === null || e.pointerType === "mouse") return;
-          const dx = e.clientX - start;
-          if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+        onClick={(event) => {
+          if (dragged.current) {
+            dragged.current = false;
+            return;
+          }
+          if (event.target === event.currentTarget) dialog.current?.close();
         }}
-        className="fixed inset-0 m-0 hidden size-full max-h-none max-w-none touch-pan-y grid-rows-[auto_minmax(0,1fr)_auto] gap-4 border-0 bg-night/96 p-4 text-bone open:grid backdrop:bg-transparent sm:p-6"
+        // Mobile native (2026-12-04): the photo follows the finger, a quick flick (over
+        // 0.11 px/ms) steps even when short, a slow drag needs 50px, anything else springs
+        // back in 200ms ease-out. One finger only; touch-pan-y keeps vertical for the browser.
+        onPointerDown={(e) => {
+          if (e.pointerType === "mouse" || swipe.current) return;
+          swipe.current = { x: e.clientX, t: e.timeStamp, id: e.pointerId };
+          if (photo.current) photo.current.style.transition = "none";
+        }}
+        onPointerMove={(e) => {
+          const s = swipe.current;
+          if (!s || e.pointerId !== s.id || !photo.current) return;
+          photo.current.style.translate = `${e.clientX - s.x}px 0`;
+        }}
+        onPointerUp={(e) => {
+          const s = swipe.current;
+          if (!s || e.pointerId !== s.id) return;
+          swipe.current = null;
+          const dx = e.clientX - s.x;
+          dragged.current = Math.abs(dx) > 10;
+          const fast = Math.abs(dx) / Math.max(1, e.timeStamp - s.t) > 0.11 && Math.abs(dx) > 12;
+          if (items.length > 1 && (fast || Math.abs(dx) > 50)) step(dx < 0 ? 1 : -1);
+          else if (photo.current) {
+            photo.current.style.transition = "translate 200ms var(--ease-out)";
+            photo.current.style.translate = "0 0";
+          }
+        }}
+        onPointerCancel={() => {
+          swipe.current = null;
+          if (photo.current) photo.current.style.translate = "0 0";
+        }}
+        className="fixed inset-0 m-0 hidden size-full max-h-none max-w-none touch-pan-y grid-rows-[auto_minmax(0,1fr)_auto] gap-4 overscroll-contain border-0 bg-night/96 p-4 pt-[max(1rem,env(safe-area-inset-top,0px))] pb-[max(1rem,env(safe-area-inset-bottom,0px))] text-bone open:grid backdrop:bg-transparent sm:p-6 sm:pt-[max(1.5rem,env(safe-area-inset-top,0px))] sm:pb-[max(1.5rem,env(safe-area-inset-bottom,0px))]"
       >
         <h2 id={titleId} className="sr-only">
           Gallery
@@ -348,6 +380,7 @@ function Lightbox({ items, children }: { items: Slide[]; children: (open: (i: nu
         <div className="pointer-events-none grid min-h-0 grid-rows-[minmax(0,1fr)] place-items-center">
           {item ? (
             <img
+              ref={photo}
               key={item.src}
               src={item.src}
               alt={item.alt || "A Frontier photograph."}

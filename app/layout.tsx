@@ -38,7 +38,15 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#171717" };
+// viewport-fit=cover lets the page paint under the notch and home bar; the header, menu,
+// footer and photo viewer pad themselves back with env(safe-area-inset-*) (globals.css).
+// resizes-content: the Android keyboard shrinks the layout instead of covering it.
+// The site has one dark scheme, so one theme-color matches the top of every page.
+export const viewport: Viewport = {
+  themeColor: "#171717",
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
+};
 
 // Compares a word set in the display stack with the same word in the fallback stack.
 // Different widths mean Akira is the face in use.
@@ -48,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning className={`${serif.variable} ${sans.variable} ${bricolage.variable}`}>
       <head>
-        <link rel="preload" href="/fonts/akira-expanded-demo.otf" as="font" type="font/otf" crossOrigin="anonymous" />
+        {/* Akira is inlined in globals.css (2026-12-04), so it needs no preload. */}
         <link rel="preload" href="/fonts/inter-vf.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body>

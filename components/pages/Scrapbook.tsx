@@ -70,7 +70,7 @@ export function Scrapbook({ data }: { data: Content }) {
             {credit ? <small className="mt-2 block text-xs text-bone/50">Photo: {credit}</small> : null}
           </div>
         </>;
-        const tile = "group relative block h-full overflow-hidden rounded-[var(--radius-photo)] bg-ink text-bone focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-yellow";
+        const tile = "press group relative block h-full overflow-hidden rounded-[var(--radius-photo)] bg-ink text-bone focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-yellow";
         return (
           <li key={name} className={`scrapbook-reveal ${big ? "md:col-start-1 md:row-span-2 md:row-start-1" : tall ? "md:col-start-2 md:row-span-2 md:row-start-1" : ""}`}>
             {href ? <Link href={href} className={tile}>{body}</Link> : <div className={tile}>{body}</div>}

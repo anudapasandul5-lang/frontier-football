@@ -46,7 +46,7 @@ function ReelRow({ frames, drift, lead = false }: { frames: ReelFrame[]; drift: 
           return f.albumId ? (
             // No prefetch: a prefetched album page brings its full-size hero
             // as a high-priority preload (~400KB), racing the reel on a phone.
-            <Link key={key} href={`/albums/${f.albumId}`} prefetch={false} aria-hidden={copy ? true : undefined} tabIndex={copy ? -1 : undefined} className="photo-frame block shrink-0 overflow-hidden">
+            <Link key={key} href={`/albums/${f.albumId}`} prefetch={false} aria-hidden={copy ? true : undefined} tabIndex={copy ? -1 : undefined} className="press photo-frame block shrink-0 overflow-hidden">
               {img}
             </Link>
           ) : (
@@ -158,7 +158,7 @@ function AlbumCards({ albums }: { albums: StoryAlbum[] }) {
               href={album.pending ? undefined! : `/albums/${album.id}`}
               // Text on the photo, at the foot (owner, 2026-10-29; 2026-12-01: "put the text
               // back on the photo"). 4:5 matches the season covers, so no ball is cropped off.
-              className={`photo-frame group relative flex aspect-[4/5] flex-col justify-end overflow-hidden ${pic ? "text-bone" : "bg-yellow text-ink"}`}
+              className={`press photo-frame group relative flex aspect-[4/5] flex-col justify-end overflow-hidden ${pic ? "text-bone" : "bg-yellow text-ink"}`}
             >
               {cover ? (
                 <Cover album={album} className={`absolute inset-0 size-full bg-night ${coverFit}`} />

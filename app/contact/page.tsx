@@ -115,7 +115,7 @@ export default function Contact() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Frontier Football on ${link.name} (opens in a new tab)`}
-                        className="group flex h-14 items-center gap-3 rounded-full border-2 border-ink px-5 transition-colors hover:border-blue hover:bg-blue hover:text-bone"
+                        className="press group flex h-14 items-center gap-3 rounded-full border-2 border-ink px-5 transition-[color,background-color,border-color,scale] hover:border-blue hover:bg-blue hover:text-bone"
                       >
                         {icon ? (
                           <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6 fill-current">

@@ -20,7 +20,11 @@ export function WhoWeAre() {
       aria-labelledby="who-heading"
       data-tone="bone"
       data-chapter="Who we are"
-      className="canvas-night relative px-[clamp(1rem,2.5vw,3rem)] pt-[max(calc(5rem+1.5rem),12svh)] pb-[clamp(1.75rem,5vh,3rem)] md:h-svh md:overflow-hidden md:p-0"
+      // Phone top padding 24px (owner, 2026-12-04: less space under the hero buttons; it was
+      // 104px, header clearance this section does not need since the photo follows the hero).
+      // Phone bottom padding up from 43px to ~96px (owner, 2026-12-04: the paragraph and
+      // MILESTONES read as one block), so the break to Milestones is ~140px.
+      className="canvas-night relative px-[clamp(1rem,2.5vw,3rem)] pt-6 pb-[clamp(4.5rem,12vh,6rem)] md:h-svh md:overflow-hidden md:p-0"
     >
       {/* Desktop: the 2026-10-29 fade layout back (owner, 2026-11-28). The whole
           photo sits right at full height and its own shape, never cropped, its

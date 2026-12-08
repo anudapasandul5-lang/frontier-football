@@ -15,7 +15,7 @@ const email = data.contact.email;
 
 export function Footer() {
   return (
-    <footer className="bg-night text-bone pt-[clamp(2rem,6vh,4rem)] pb-10">
+    <footer className="bg-night text-bone pt-[clamp(2rem,6vh,4rem)] pb-[max(2.5rem,calc(env(safe-area-inset-bottom,0px)+1rem))]">
       <div className="frame">
         <div className="grid items-center gap-6 border-t border-current/25 pt-8 text-sm text-current sm:grid-cols-[1fr_auto_1fr]">
           <a href="/" aria-label="Frontier Football, home" className="justify-self-center sm:justify-self-start">
@@ -29,7 +29,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${social.name} (opens in a new tab)`}
-                  className="flex size-11 items-center justify-center rounded-full border-2 border-current transition-colors hover:border-blue hover:bg-blue hover:text-bone"
+                  className="press flex size-11 items-center justify-center rounded-full border-2 border-current transition-[color,background-color,border-color,scale] hover:border-blue hover:bg-blue hover:text-bone"
                 >
                   <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5 fill-current">
                     <path d={brandIcons[social.name!]} />
