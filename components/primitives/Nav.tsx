@@ -18,15 +18,23 @@ export function Nav({ crestPriority = false }: { crestPriority?: boolean }) {
     <header className="site-header pointer-events-none text-bone">
       {/* Floating glass pill like FLOST8's nav, keeping Frontier's sizes and layout (owner, 2026-12-02); it spans the screen with a small gap at each side, no width cap (owner, 2026-12-02).
           pt-2 + h-[4.5rem] = 80px, so every hero's h-20 spacer and scroll-mt-24 still clear it. */}
-      <div className="pointer-events-auto relative flex h-[4.5rem] w-full items-center justify-between gap-6 rounded-full bg-night/60 pr-3 pl-4 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08),0_10px_34px_-14px_rgba(0,0,0,0.6)] backdrop-blur-xl backdrop-saturate-150 lg:pr-8">
-        <a href="/" className="block shrink-0" aria-label="Frontier Football, home">
+      <div className="site-header__bar pointer-events-auto relative flex h-[4.5rem] w-full items-center justify-between gap-6 rounded-full bg-night/60 pr-3 pl-4 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08),0_10px_34px_-14px_rgba(0,0,0,0.6)] backdrop-blur-xl backdrop-saturate-150 transition-[background-color,color,box-shadow] duration-500 lg:pr-8">
+        <a href="/" className="relative block shrink-0" aria-label="Frontier Football, home">
           <img
             src="/brand/lockup-yellow-sm.webp"
             alt=""
             width={256}
             height={249}
-            className="h-14 w-auto"
+            className="site-header__logo--dark h-14 w-auto transition-opacity duration-300"
             fetchPriority={crestPriority ? "high" : undefined}
+          />
+          <img
+            src="/brand/lockup-black.webp"
+            alt=""
+            width={256}
+            height={249}
+            aria-hidden="true"
+            className="site-header__logo--light pointer-events-none absolute inset-0 h-14 w-auto opacity-0 transition-opacity duration-300"
           />
         </a>
         <Menu instagram={instagram?.url ? { url: instagram.url, handle: instagram.handle ?? "" } : null} />

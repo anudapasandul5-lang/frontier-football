@@ -10,6 +10,8 @@ const SCAN = ["app", "components", "lib"];
 const HERO_FILES = new Set([
   "components/motion/HeroVideo.tsx",
   "components/motion/HeroArena.tsx",
+  // Home hero photo backdrop (slideshow fills the screen; owner approved the crop 2026-12-10).
+  "components/motion/HeroBackdrop.tsx",
   "components/pages/PageHero.tsx",
   "lib/og.tsx",
   // Owner exception (2026-11-28): gallery album cards fill edge to edge like the old Vercel site.
