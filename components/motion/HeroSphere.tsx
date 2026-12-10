@@ -162,7 +162,7 @@ export function HeroSphere({
       id="hero"
       data-tone="bone"
       data-chapter="Home"
-      className="relative isolate flex min-h-svh w-full flex-col overflow-hidden bg-black text-bone"
+      className={`relative isolate flex min-h-svh w-full flex-col overflow-hidden text-bone ${staticLogo ? "bg-night" : "bg-black"}`}
     >
       {/* Subtle studio mood wash only when a photo is zoomed in (pure #000000 at rest) */}
       <div

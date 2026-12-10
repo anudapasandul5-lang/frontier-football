@@ -69,14 +69,16 @@ export function CourtScene() {
       const court = new THREE.Group();
       scene.add(court);
 
-      // Bone lines at 55%, the halfway line and goals in Frontier yellow.
+      // Bone lines at 55%, halfway line in Racing Yellow, goals in Turbo Orange.
       const bone = new LineMaterial({ color: 0xffffff, linewidth: 1.6, transparent: true, opacity: 0.55 });
-      const yellow = new LineMaterial({ color: 0xffea00, linewidth: 2.4 });
+      const yellow = new LineMaterial({ color: 0xffea00, linewidth: 2.4, transparent: true, opacity: 1 });
+      const orange = new LineMaterial({ color: 0xff3d00, linewidth: 2.4, transparent: true, opacity: 1 });
       const lines = courtLines();
       const meshes = lines.map((line) => {
         const geometry = new LineGeometry();
         geometry.setPositions(line.points.flat());
-        const mesh = new Line2(geometry, line.accent ? yellow : bone);
+        const mat = line.id.startsWith("goal-") ? orange : line.accent ? yellow : bone;
+        const mesh = new Line2(geometry, mat);
         court.add(mesh);
         return mesh;
       });
@@ -92,8 +94,17 @@ export function CourtScene() {
 
       const still = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-      const draw = (p: number, px = 0, py = 0) => {
-        const counts = drawnSegments(lines, still.matches ? 1 : Math.min(1, p * 1.7));
+      const draw = (p: number, exit = 1, px = 0, py = 0) => {
+        // Ease the court in clear of the Who We Are -> Milestones seam, and gently
+        // fade it back into night as Milestones' bottom edge rises past Play/Watch/Partner.
+        const entry = still.matches ? 1 : smooth(Math.min(1, Math.max(0, (p - 0.02) / 0.16)));
+        const visibility = entry * (still.matches ? 1 : exit);
+        const drawP = still.matches ? 1 : Math.min(1, Math.max(0, (p - 0.04) / 0.58));
+        dotMaterial.opacity = 0.22 * visibility;
+        bone.opacity = 0.55 * visibility;
+        yellow.opacity = visibility;
+        orange.opacity = visibility;
+        const counts = drawnSegments(lines, drawP);
         meshes.forEach((mesh, i) => {
           mesh.geometry.instanceCount = counts[i];
           mesh.visible = counts[i] > 0;
@@ -114,17 +125,26 @@ export function CourtScene() {
         return r.height > 0 ? Math.max(0, Math.min(1, (window.innerHeight - r.top) / r.height)) : 0;
       };
 
+      const exitFade = () => {
+        // 1 while Milestones fills the screen; fades smoothly to 0 as its bottom
+        // rises through the viewport so the court dissolves into night before Ways.
+        const r = section.getBoundingClientRect();
+        const ratio = window.innerHeight > 0 ? r.bottom / window.innerHeight : 1;
+        return smooth(Math.min(1, Math.max(0, (ratio - 0.25) / 0.65)));
+      };
+
       const resize = () => {
         const { clientWidth: w, clientHeight: h } = el;
         if (!w || !h) return;
         renderer.setSize(w, h, false);
         bone.resolution.set(w, h);
         yellow.resolution.set(w, h);
+        orange.resolution.set(w, h);
         camera.aspect = w / h;
         // Keep the whole court in frame on a tall phone.
         camera.fov = w / h < 0.8 ? 58 : 38;
         camera.updateProjectionMatrix();
-        draw(progress());
+        draw(progress(), exitFade());
       };
       const ro = new ResizeObserver(resize);
       ro.observe(el);
@@ -140,14 +160,16 @@ export function CourtScene() {
 
       let raf = 0;
       let shown = 0;
+      let shownExit = 1;
       let visible = false;
       const tick = () => {
         // Ease the scroll value so a fling reads as the pen speeding up, not
         // a jump cut.
         shown += (progress() - shown) * 0.12;
+        shownExit += (exitFade() - shownExit) * 0.12;
         pointer.x += (target.x - pointer.x) * 0.05;
         pointer.y += (target.y - pointer.y) * 0.05;
-        draw(shown, pointer.x, pointer.y);
+        draw(shown, shownExit, pointer.x, pointer.y);
         raf = requestAnimationFrame(tick);
       };
       const sync = () => {
@@ -155,8 +177,9 @@ export function CourtScene() {
         raf = 0;
         if (visible && !document.hidden && !still.matches) {
           shown = progress();
+          shownExit = exitFade();
           raf = requestAnimationFrame(tick);
-        } else draw(progress());
+        } else draw(progress(), exitFade());
       };
       const io = new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
@@ -176,6 +199,7 @@ export function CourtScene() {
         meshes.forEach((m) => m.geometry.dispose());
         bone.dispose();
         yellow.dispose();
+        orange.dispose();
         dotGeometry.dispose();
         dotMaterial.dispose();
         renderer.dispose();

@@ -19,8 +19,8 @@ export function MotionGate() {
       disconnect?.();
       if (query.matches) {
         document.documentElement.dataset.motion = "on";
-        // main[data-still] (Home): only the hero and Milestones reveal; the rest stays as set.
-        disconnect = wireReveal(document.querySelectorAll("[data-reveal]:not(main[data-still] > :not(#hero, #numbers) *)"));
+        // main[data-still] (Home): Hero, Who We Are, and Milestones reveal; the rest stays as set.
+        disconnect = wireReveal(document.querySelectorAll("[data-reveal]:not(main[data-still] > :not(#hero, #who-we-are, #numbers) *)"));
       } else {
         delete document.documentElement.dataset.motion;
         document.querySelectorAll(".is-pre").forEach((el) => el.classList.remove("is-pre"));

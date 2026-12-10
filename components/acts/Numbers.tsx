@@ -21,8 +21,8 @@ import { CourtScene } from "@/components/motion/CourtScene";
 /* The brand colour each stat bar used to carry now colours the figure itself
    (owner plan, 2026-10-28: the counters and the bars under the numbers are gone). */
 // Hyper Blue on night is 2.7:1, under the 3:1 large-text floor, so the third figure is bone.
-// Owner, 2026-12-02: every figure yellow.
-const figureColours = ["text-yellow"];
+// Alternating Racing Yellow and Turbo Orange (token "green") across the four figures.
+const figureColours = ["text-yellow", "text-green"];
 
 export function Numbers() {
   const data = parseContent(raw);
@@ -36,17 +36,27 @@ export function Numbers() {
           it never paints over the next act. */}
       {/* data-blend-fade: CanvasBlend fades this layer out while the colours
           blend into Competitions, so its cut at the section end never shows (2026-11-27). */}
-      <div aria-hidden="true" data-blend-fade className="sticky top-0 -mb-[100svh] h-svh overflow-hidden">
+      <div aria-hidden="true" data-blend-fade className="sticky top-0 z-0 -mb-[100svh] h-svh overflow-hidden">
         <CourtScene />
-        {/* Keeps the figures readable where the lines run behind them. */}
-        <span className="absolute inset-y-0 left-0 w-full bg-night/35 md:w-[60%]" />
+        {/* Feathered horizontal readability scrim (no hard vertical edge across the court). */}
+        <span className="absolute inset-0 bg-night/30 md:bg-[linear-gradient(to_right,rgba(10,10,10,0.52)_0%,rgba(10,10,10,0.38)_40%,rgba(10,10,10,0.12)_64%,transparent_82%)]" />
+        {/* Top eased night dissolve so the WebGL court and dot grid emerge seamlessly out of Who We Are. */}
+        <span className="absolute inset-x-0 top-0 h-[20svh] bg-[linear-gradient(to_bottom,#0a0a0a_0%,rgba(10,10,10,0.88)_22%,rgba(10,10,10,0.5)_52%,rgba(10,10,10,0.14)_80%,transparent_100%)] md:h-[26svh]" />
+        {/* Bottom viewport dissolve inside the sticky layer. */}
+        <span className="absolute inset-x-0 bottom-0 h-[20svh] bg-[linear-gradient(to_bottom,transparent_0%,rgba(10,10,10,0.14)_22%,rgba(10,10,10,0.5)_52%,rgba(10,10,10,0.86)_78%,#0a0a0a_100%)] md:h-[24svh]" />
       </div>
 
-      <div className="relative">
-        {/* Content height, small top pad: the Moment pin already lets go on
-            a screen of dark, and a centred 70svh block doubled it (UX audit
-            2026-10-27). */}
-        <div className="flex flex-col gap-[clamp(2rem,7vh,4rem)] px-[clamp(1rem,2.5vw,3rem)] pt-[clamp(2rem,5vh,3rem)] pb-[clamp(2.5rem,7vh,4.5rem)]">
+      {/* Section-anchored bottom night dissolve: sits at the real bottom edge of #numbers
+          above the sticky court (z-0) and below the figures (z-2), so overflow-clip never
+          chops the WebGL court lines along a hard horizontal line above Play / Watch / Partner. */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[24svh] bg-[linear-gradient(to_bottom,transparent_0%,rgba(10,10,10,0.16)_20%,rgba(10,10,10,0.54)_50%,rgba(10,10,10,0.88)_76%,#0a0a0a_100%)] md:h-[32svh]"
+      />
+
+      <div className="relative z-[2]">
+        {/* Compact top padding so Milestones follows Who We Are's dissolved edge without a dead black band. */}
+        <div className="flex flex-col gap-[clamp(2rem,7vh,4rem)] px-[clamp(1rem,2.5vw,3rem)] pt-[clamp(2rem,6vh,4.5rem)] pb-[clamp(2.5rem,7vh,4.5rem)]">
           {/* One long word ("Milestones.") fills the row on its own, so the
               paragraph sits under it; side by side it ran into the copy. */}
           {/* Starts on the tick rule's edge, the logo's margin (owner, 2026-11-27;
@@ -55,22 +65,28 @@ export function Numbers() {
             <SplitReveal
               id="numbers-heading"
               lines={["Milestones."]}
+              stopClass="text-green"
               className="font-display text-display-l leading-[0.86] font-bold uppercase"
             />
             <div className="flex max-w-[44ch] flex-col gap-4">
               {/* "As of" date label removed (owner, 2026-12-01: "remove"); asOf stays in content.js. */}
-              <p className="text-lead leading-relaxed text-bone">
+              <p
+                data-reveal
+                style={{ "--reveal-delay": "120ms" } as React.CSSProperties}
+                className="fade-up text-lead leading-relaxed text-bone"
+              >
                 {raw.milestones}
               </p>
             </div>
           </div>
         </div>
 
-        <dl>
+        <dl className="pb-[clamp(2.5rem,8vh,5rem)]">
           {all.map((s, i) => (
             <div
               key={s.label}
-              className={`frame flex min-h-[28svh] flex-col justify-center gap-4 max-md:min-h-0 max-md:py-10 ${i % 2 ? "md:items-end md:text-right" : ""}`}
+              data-reveal
+              className={`fade-up frame flex min-h-[28svh] flex-col justify-center gap-4 max-md:min-h-0 max-md:py-10 ${i % 2 ? "md:items-end md:text-right" : ""}`}
             >
                 <dt className="font-display text-[calc(clamp(2rem,4.5vw,4.5rem)*0.6)] leading-[0.9] font-bold uppercase">
                   {s.label}
