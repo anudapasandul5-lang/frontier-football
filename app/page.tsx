@@ -5,7 +5,6 @@ import { Partners } from "@/components/acts/Partners";
 import { Ways } from "@/components/acts/Story";
 import { WhoWeAre } from "@/components/acts/WhoWeAre";
 import { Interactions } from "@/components/motion/Interactions";
-import { Intro } from "@/components/motion/Intro";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Footer } from "@/components/primitives/Footer";
 import { Nav } from "@/components/primitives/Nav";
@@ -16,8 +15,7 @@ import { Nav } from "@/components/primitives/Nav";
 export default function Home() {
   return (
     <>
-      {/* Loading screen until the 3D hero draws, so the still ball never sits frozen (owner, 2026-12-02). */}
-      <Intro />
+      {/* No loading screen (2026-12-21 request: "remove the loading screen"). Intro.tsx stays for the lab pages. */}
       <SmoothScroll />
       <Nav crestPriority />
       {/* data-still: Hero, Who We Are, and Milestones animate softly on Home;
