@@ -23,7 +23,7 @@ const h2 = "font-display text-title leading-[0.9] font-bold uppercase";
 function PitchLines() {
   const line = { pathLength: 1, className: "pitch-line" };
   return (
-    <svg aria-hidden="true" viewBox="0 0 1000 1400" preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[2000px] w-screen -translate-x-1/2 -translate-y-1/2 fill-none stroke-blue/[0.35] [stroke-width:3]">
+    <svg aria-hidden="true" viewBox="0 0 1000 1400" preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[2000px] w-screen -translate-x-1/2 -translate-y-1/2 fill-none stroke-bone/[0.24] [stroke-width:3]">
       <rect {...line} x="40" y="40" width="920" height="1320" />
       <path {...line} d="M40 700H960" />
       <circle {...line} cx="500" cy="700" r="150" />

@@ -69,15 +69,15 @@ export function CourtScene() {
       const court = new THREE.Group();
       scene.add(court);
 
-      // Bone lines at 55%, halfway line in Racing Yellow, goals in Turbo Orange.
+      // Bone lines at 55%, halfway line in Racing Yellow, goals in crisp white (owner, 2026-12-21: no orange on Home).
       const bone = new LineMaterial({ color: 0xffffff, linewidth: 1.6, transparent: true, opacity: 0.55 });
       const yellow = new LineMaterial({ color: 0xffea00, linewidth: 2.4, transparent: true, opacity: 1 });
-      const orange = new LineMaterial({ color: 0xff3d00, linewidth: 2.4, transparent: true, opacity: 1 });
+      const goal = new LineMaterial({ color: 0xffffff, linewidth: 2.2, transparent: true, opacity: 0.85 });
       const lines = courtLines();
       const meshes = lines.map((line) => {
         const geometry = new LineGeometry();
         geometry.setPositions(line.points.flat());
-        const mat = line.id.startsWith("goal-") ? orange : line.accent ? yellow : bone;
+        const mat = line.id.startsWith("goal-") ? goal : line.accent ? yellow : bone;
         const mesh = new Line2(geometry, mat);
         court.add(mesh);
         return mesh;
@@ -103,7 +103,7 @@ export function CourtScene() {
         dotMaterial.opacity = 0.22 * visibility;
         bone.opacity = 0.55 * visibility;
         yellow.opacity = visibility;
-        orange.opacity = visibility;
+        goal.opacity = 0.85 * visibility;
         const counts = drawnSegments(lines, drawP);
         meshes.forEach((mesh, i) => {
           mesh.geometry.instanceCount = counts[i];
@@ -139,7 +139,7 @@ export function CourtScene() {
         renderer.setSize(w, h, false);
         bone.resolution.set(w, h);
         yellow.resolution.set(w, h);
-        orange.resolution.set(w, h);
+        goal.resolution.set(w, h);
         camera.aspect = w / h;
         // Keep the whole court in frame on a tall phone.
         camera.fov = w / h < 0.8 ? 58 : 38;
@@ -199,7 +199,7 @@ export function CourtScene() {
         meshes.forEach((m) => m.geometry.dispose());
         bone.dispose();
         yellow.dispose();
-        orange.dispose();
+        goal.dispose();
         dotGeometry.dispose();
         dotMaterial.dispose();
         renderer.dispose();

@@ -39,13 +39,13 @@ export function Menu({ instagram }: { instagram: { url: string; handle: string }
   return (
     <div ref={root} className="flex items-center gap-[clamp(1rem,2vw,2rem)]" onKeyDown={closeOnEscape}>
       <nav aria-label="Main" className="max-lg:hidden">
-        <ul className="flex items-center gap-[clamp(0.9rem,1.6vw,1.75rem)]">
+        <ul className="flex items-center gap-[clamp(0.85rem,1.4vw,1.4rem)]">
           {pages.map((p) => (
             <li key={p.href}>
               <a
                 href={p.href}
                 aria-current={current(p.href)}
-                className="flex min-h-11 items-center font-display text-[0.95rem] font-medium whitespace-nowrap transition-colors duration-150 hover:text-yellow aria-[current=page]:text-yellow"
+                className="flex min-h-11 items-center font-display text-[0.84rem] font-normal whitespace-nowrap transition-colors duration-150 [font-synthesis:none] hover:text-yellow aria-[current=page]:text-yellow"
               >
                 {p.label}
               </a>
@@ -59,7 +59,7 @@ export function Menu({ instagram }: { instagram: { url: string; handle: string }
         aria-expanded={open}
         aria-controls="site-menu"
         onClick={() => setOpen(!open)}
-        className="btn inline-flex min-h-11 cursor-pointer items-center border-2 border-yellow px-4 font-display text-button font-bold text-yellow uppercase lg:hidden"
+        className="btn inline-flex min-h-11 cursor-pointer items-center border-2 border-yellow px-4 font-display text-[0.8rem] font-normal text-yellow uppercase [font-synthesis:none] lg:hidden"
       >
         {open ? "Close" : "Menu"}
       </button>

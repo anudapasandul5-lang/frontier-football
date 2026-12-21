@@ -59,11 +59,9 @@ export function WhoWeAre() {
       <div className="relative z-[2] mt-[clamp(1rem,3.5vw,2rem)] px-[clamp(1rem,2.5vw,3rem)] md:absolute md:inset-x-0 md:top-0 md:mt-0 md:pt-[max(calc(5rem+1.5rem),30svh)]">
         <SplitReveal
           id="who-heading"
-          // No-break space after "A": at 768px the narrow column left "A" alone on the first line (2026-12-04).
-          lines={["A platform for Sri\u00a0Lanka’s football community."]}
-          // Owner, 2026-12-02: bigger. Owner, 2026-12-10: white and yellow only (Sri Lanka yellow).
+          lines={["A\u00a0platform\u00a0for", "Sri\u00a0Lanka’s", "football", "community."]}
           wordClass={{ "Sri\u00a0Lanka’s": "text-yellow" }}
-          className="max-w-[18ch] font-display text-title leading-[0.88] font-bold text-balance uppercase md:max-w-[44vw] md:text-[clamp(2.5rem,4.4vw,4.75rem)]"
+          className="max-w-[18ch] font-display text-[clamp(1.35rem,6vw,2.15rem)] leading-[0.92] font-normal uppercase [font-synthesis:none] md:max-w-[44vw] md:text-[clamp(1.75rem,2.9vw,3.1rem)]"
         />
         {/* Gap grows with the heading (20px on phones, ~32px at 1920) instead of a flat 20px (2026-12-04). */}
         <p

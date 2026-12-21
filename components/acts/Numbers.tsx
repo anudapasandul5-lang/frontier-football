@@ -20,9 +20,9 @@ import { CourtScene } from "@/components/motion/CourtScene";
 
 /* The brand colour each stat bar used to carry now colours the figure itself
    (owner plan, 2026-10-28: the counters and the bars under the numbers are gone). */
-// Hyper Blue on night is 2.7:1, under the 3:1 large-text floor, so the third figure is bone.
-// Alternating Racing Yellow and Turbo Orange (token "green") across the four figures.
-const figureColours = ["text-yellow", "text-green"];
+// Home palette cleanup (owner, 2026-12-21): black, white, Racing Yellow + subtle Hyper Blue only (no orange/red).
+// Alternating Racing Yellow and crisp white across the figures (both >16:1 on #0a0a0a).
+const figureColours = ["text-yellow", "text-bone"];
 
 export function Numbers() {
   const data = parseContent(raw);
@@ -65,8 +65,8 @@ export function Numbers() {
             <SplitReveal
               id="numbers-heading"
               lines={["Milestones."]}
-              stopClass="text-green"
-              className="font-display text-display-l leading-[0.86] font-bold uppercase"
+              stopClass="text-yellow"
+              className="font-display text-display-l leading-[0.86] font-normal uppercase [font-synthesis:none]"
             />
             <div className="flex max-w-[44ch] flex-col gap-4">
               {/* "As of" date label removed (owner, 2026-12-01: "remove"); asOf stays in content.js. */}

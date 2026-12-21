@@ -47,7 +47,8 @@ const paths = [
   },
 ];
 
-const dots = ["text-green", "text-blue", "text-yellow"];
+// Home palette cleanup (owner, 2026-12-21): Racing Yellow + subtle Hyper Blue only (no Turbo Orange).
+const dots = ["text-yellow", "text-blue", "text-yellow"];
 const ghost = "btn inline-flex min-h-12 items-center border-2 border-bone px-6 font-display text-button font-bold uppercase hover:border-yellow hover:bg-yellow hover:text-ink";
 // Owner 2026-12-04: more Hyper Blue. Watch (the blue dot) fills blue on hover; bone on #172bff is 6.4:1.
 const ghostBlue = "btn inline-flex min-h-12 items-center border-2 border-bone px-6 font-display text-button font-bold uppercase hover:border-blue hover:bg-blue hover:text-bone";
@@ -124,7 +125,7 @@ export function Manifesto() {
         // Owner, 2026-11-30: three words, after the Pinterest "Play. Compete. Connect." pins;
         // the long line was already in Who We Are.
         text="Play. Watch. Partner."
-        accents={{ play: "text-green", watch: "text-blue", partner: "text-yellow" }}
+        accents={{ play: "text-bone", watch: "text-blue", partner: "text-yellow" }}
       />
     </section>
   );
