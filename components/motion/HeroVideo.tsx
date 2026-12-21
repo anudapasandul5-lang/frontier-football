@@ -82,26 +82,37 @@ export function HeroVideo() {
     };
   }, []);
 
-  // Play when hero is in view, pause when scrolled away to save GPU/battery.
+  // Play when hero is in view and tab is visible; pause offscreen or in background
+  // tabs to save GPU/battery, and resume cleanly on return.
   useEffect(() => {
     if (!source) return;
     const video = videoRef.current;
     const wrap = wrapRef.current;
     if (!video || !wrap) return;
 
+    let inView = true;
+    const syncPlayback = () => {
+      if (inView && !document.hidden) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    };
+
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry?.isIntersecting) {
-          video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
+        inView = Boolean(entry?.isIntersecting);
+        syncPlayback();
       },
       { threshold: 0.05 },
     );
     io.observe(wrap);
-    video.play().catch(() => {});
-    return () => io.disconnect();
+    document.addEventListener("visibilitychange", syncPlayback);
+    syncPlayback();
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", syncPlayback);
+    };
   }, [source]);
 
   return (
@@ -126,7 +137,7 @@ export function HeroVideo() {
           loop
           muted
           playsInline
-          preload="none"
+          preload="auto"
           aria-hidden="true"
           tabIndex={-1}
           width={1600}
