@@ -3,15 +3,26 @@
 import { useEffect, useRef, useState } from "react";
 import { liftIntroAfter } from "@/lib/intro";
 
-/* Direction 3 "Mundial Film Title" (owner, 2026-12-21): high-contrast monochrome
+type Clip = { src: string; type: string };
+
+/* 4K encodes of the owner's master (2026-12-22), unsharpened. The browser takes
+   the first type it can decode: 10-bit HEVC, else H.264. The master itself is
+   not shipped: at 113 MB it is over GitHub's 100 MB file limit. */
+const DESKTOP_CLIPS: Clip[] = [
+  { src: "/hero/landscape-desktop-hevc.mp4", type: 'video/mp4; codecs="hvc1.2.4.L153.90"' },
+  { src: "/hero/landscape-desktop.mp4", type: "video/mp4" },
+];
+const PHONE_CLIPS: Clip[] = [{ src: "/hero/landscape-phone.mp4", type: "video/mp4" }];
+
+/* Direction 3 "Mundial Film Title" (owner, 2026-12-21): full-colour
    match film behind the centered hero title. The LCP poster paints first (and
    stays static for JS-off and prefers-reduced-motion). Desktop loads the loop
-   on idle; phones start the light portrait/480p encode on first interaction so
+   on idle; phones start the lighter 1080p encode on first interaction so
    Chrome never promotes a late video frame to LCP. Playback pauses offscreen. */
 export function HeroVideo() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [source, setSource] = useState<string>();
+  const [clips, setClips] = useState<Clip[]>();
   const [playing, setPlaying] = useState(false);
 
   // Lift the Home loading screen once the hero has hydrated (never before INTRO_MIN_MS).
@@ -36,24 +47,24 @@ export function HeroVideo() {
     const startPhone = () => {
       if (reduced.matches || !phone.matches) return;
       removeInteractionListeners();
-      setSource("/hero/landscape-phone.mp4");
+      setClips(PHONE_CLIPS);
     };
     const startDesktop = () => {
       if (reduced.matches || phone.matches) return;
       if ("requestIdleCallback" in window) {
         idle = window.requestIdleCallback(
-          () => !reduced.matches && !phone.matches && setSource("/hero/landscape-desktop.mp4"),
+          () => !reduced.matches && !phone.matches && setClips(DESKTOP_CLIPS),
           { timeout: 1200 },
         );
       } else {
         timer = globalThis.setTimeout(
-          () => !reduced.matches && !phone.matches && setSource("/hero/landscape-desktop.mp4"),
+          () => !reduced.matches && !phone.matches && setClips(DESKTOP_CLIPS),
           0,
         );
       }
     };
     const arm = () => {
-      setSource(undefined);
+      setClips(undefined);
       setPlaying(false);
       removeInteractionListeners();
       if (reduced.matches) return;
@@ -85,7 +96,7 @@ export function HeroVideo() {
   // Play when hero is in view and tab is visible; pause offscreen or in background
   // tabs to save GPU/battery, and resume cleanly on return.
   useEffect(() => {
-    if (!source) return;
+    if (!clips) return;
     const video = videoRef.current;
     const wrap = wrapRef.current;
     if (!video || !wrap) return;
@@ -113,7 +124,7 @@ export function HeroVideo() {
       io.disconnect();
       document.removeEventListener("visibilitychange", syncPlayback);
     };
-  }, [source]);
+  }, [clips]);
 
   return (
     <div ref={wrapRef} aria-hidden="true" className="absolute inset-0 z-0 overflow-hidden bg-night">
@@ -130,7 +141,7 @@ export function HeroVideo() {
           className="absolute inset-0 size-full object-cover object-[50%_28%] contrast-[1.08] brightness-[0.84] saturate-[1.08]"
         />
       </picture>
-      {source ? (
+      {clips ? (
         <video
           ref={videoRef}
           autoPlay
@@ -147,7 +158,9 @@ export function HeroVideo() {
             playing ? "opacity-100" : "opacity-0"
           }`}
         >
-          <source src={source} type="video/mp4" />
+          {clips.map((clip) => (
+            <source key={clip.src} src={clip.src} type={clip.type} />
+          ))}
         </video>
       ) : null}
     </div>
