@@ -62,11 +62,6 @@ export default function Collaborate() {
                 </div>
               ))}
             </dl>
-            {figures[0]?.asOf ? (
-              <p className="micro mt-10 text-bone/70">
-                Frontier&rsquo;s own figures, as of {new Date(figures[0].asOf).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}.
-              </p>
-            ) : null}
           </div>
         </section>
       ) : null}
@@ -164,7 +159,7 @@ export default function Collaborate() {
               <br />
               to us.
             </p>
-            <p className="mt-6 max-w-[46ch] text-lead-l leading-[1.4]">We are open to new or interesting opportunities.</p>
+            <p className="mt-6 max-w-[46ch] text-lead leading-[1.4]">We are open to new or interesting opportunities.</p>
             <ContactRoutes only="partner" heading="Talk to us" />
           </div>
           <div className="relative mx-auto w-full max-w-[40rem] md:mx-0">

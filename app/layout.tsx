@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Geist, Instrument_Serif } from "next/font/google";
 import { MotionGate } from "@/components/motion/MotionGate";
 import { siteDescription } from "@/lib/og";
 import "./globals.css";
+import { siteUrl } from "@/lib/site-url";
 
 const serif = Instrument_Serif({
   weight: "400",
@@ -18,15 +19,9 @@ const sans = Geist({ subsets: ["latin"], variable: "--font-geist" });
 // unused axis materially reduces the preloaded variable font.
 const bricolage = Bricolage_Grotesque({ subsets: ["latin"], axes: ["wdth"], variable: "--font-bricolage" });
 
-/* Link previews need absolute image URLs. Vercel names the deployment at
-   build time: production uses the project domain, a preview uses its own URL
-   so its cards can be checked before release. Anything else (local builds)
-   falls back to the production domain. */
-const host =
-  process.env.VERCEL_ENV === "preview" ? process.env.VERCEL_URL : process.env.VERCEL_PROJECT_PRODUCTION_URL;
-
 export const metadata: Metadata = {
-  metadataBase: new URL(`https://${host ?? "frontier-football.vercel.app"}`),
+  // Link previews need absolute image URLs.
+  metadataBase: new URL(siteUrl),
   title: { default: "Frontier Football", template: "%s - Frontier Football" },
   description: siteDescription,
   icons: { icon: "/favicon.png" },

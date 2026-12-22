@@ -4,7 +4,12 @@
     { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/about.html", "destination": "/who-we-are", "permanent": true },
     { "source": "/about", "destination": "/who-we-are", "permanent": true },
-    { "source": "/:page(album|collaborate|contact|events|gallery)\\.html", "destination": "/:page", "permanent": true }
+    { "source": "/:page(album|collaborate|contact|events|gallery)\\.html", "destination": "/:page", "permanent": true },
+    { "source": "/lab/:path*", "destination": "/", "permanent": false },
+    { "source": "/styleguide/:path*", "destination": "/", "permanent": false },
+    { "source": "/research/:path*", "destination": "/", "permanent": false },
+    { "source": "/brand-fonts-demo/:path*", "destination": "/", "permanent": false },
+    { "source": "/:draft(lab|styleguide|research|brand-fonts-demo).txt", "destination": "/", "permanent": false }
   ],
   "headers": [
     { "source": "/(.*)opengraph-image", "headers": [{ "key": "Content-Type", "value": "image/jpeg" }] }

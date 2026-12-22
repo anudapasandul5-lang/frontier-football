@@ -46,7 +46,7 @@ export function PastActivities() {
   );
 }
 
-function Row({ activity, i }: { activity: { name: string; note: string | null }; i: number }) {
+function Row({ activity, i }: { activity: { name: string }; i: number }) {
   return (
     <>
       <span className="micro tabular-nums group-hover:text-bone/70 group-focus-visible:text-bone/70">{String(i + 1).padStart(2, "0")}</span>
@@ -54,7 +54,6 @@ function Row({ activity, i }: { activity: { name: string; note: string | null };
         <span className="block font-display text-display-m leading-none font-bold uppercase transition-transform duration-300 group-hover:translate-x-2">
           {activity.name}
         </span>
-        {activity.note ? <span className="micro mt-2 block group-hover:text-bone/70">{activity.note}</span> : null}
       </span>
     </>
   );

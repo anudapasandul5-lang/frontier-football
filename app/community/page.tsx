@@ -200,7 +200,7 @@ export default function CommunityPage() {
               Socials.
             </h2>
             {/* Same line as the home page's Sunday Socials block (Closing.tsx). */}
-            <p className="mt-6 max-w-[46ch] text-lead-l leading-[1.4]">
+            <p className="mt-6 max-w-[46ch] text-lead leading-[1.4]">
               Sunday Socials are planned for later. Teams and solo players can message us now to hear first when they open.
             </p>
             {details.length > 0 ? (

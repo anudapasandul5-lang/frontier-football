@@ -17,6 +17,20 @@ describe("Who We Are scrapbook", () => {
     expect(html).toContain("Milinda Deshan / ThePapare");
   });
 
+  it("sets every tile title at one size", () => {
+    const html = renderToStaticMarkup(<Scrapbook data={parseContent(raw)} />);
+    const sizes = [...html.matchAll(/<strong class="([^"]*)"/g)].map((match) => match[1].match(/(?:\S+:)?text-\[[^\]]+\]/g)?.join(" "));
+    expect(sizes).toHaveLength(4);
+    expect(sizes[0]).toBeDefined();
+    expect(new Set(sizes).size).toBe(1);
+  });
+
+  // Owner, 2026-12-22: no facts line under a tile name.
+  it("prints no season count or venue on the tiles", () => {
+    const html = renderToStaticMarkup(<Scrapbook data={parseContent(raw)} />);
+    expect(html).not.toMatch(/\d+ seasons|Athlete 360/);
+  });
+
   it("does not render invented photos or dead links for missing event data", () => {
     const html = renderToStaticMarkup(<Scrapbook data={parseContent({})} />);
     expect(html).not.toContain("<img");
@@ -33,6 +47,13 @@ describe("4 x 4 Series archive", () => {
     const links = [...html.matchAll(/href="\/albums\/szn-(\d)"/g)].map((match) => Number(match[1]));
     expect(links).toEqual([1, 2, 3, 4, 5, 6]);
     expect(data.seasons.map((season) => season.season)).toEqual(before);
+  });
+
+  // Owner, 2026-12-22: no venue name under any season or competition.
+  it("shows no venue name from the facts file", () => {
+    const data = parseContent(raw);
+    expect([...data.seasons, ...data.competitions].map((event) => event.venue).filter(Boolean)).toEqual([]);
+    expect(renderToStaticMarkup(<SeriesSeasons seasons={data.seasons} />)).not.toContain("Athlete 360");
   });
 
   it("shows confirmed facts and hides unknown champions, dates and photos", () => {

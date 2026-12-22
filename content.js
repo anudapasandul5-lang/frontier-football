@@ -107,8 +107,8 @@ export default {
       // The venues came from the owner on 2026-09-03: every season of the 4x4
       // Series was played at Athlete 360 and Division 0 was at Pixels N Pints. The watch parties are still blank -
       // nobody has said which venue hosted which night.
+      // Owner, 2026-12-22: show no venue names, so the venue lines of seasons and competitions are gone.
       date: "TODO",
-      venue: "Athlete 360",
       // Link to this season's full photo folder on Google Drive. Paste the
       // folder's share link here and a card for SZN 6 appears on the photos
       // page with a working button. Leave it as "TODO" and the card still shows,
@@ -131,7 +131,6 @@ export default {
       photoCredit: "ThePapare",
       photoAlt: "Players raise the trophy together after 4 x 4 Series SZN 5; photograph by ThePapare",
       date: "TODO",
-      venue: "Athlete 360",
       // Link to this season's full photo folder on Google Drive. Paste the
       // folder's share link here and a card for SZN 5 appears on the photos
       // page with a working button. Leave it as "TODO" and the card still shows,
@@ -152,7 +151,6 @@ export default {
       photo: "/champions/szn-4.webp",
       photoAlt: "Panthera FC players raise the trophy together after 4 x 4 Series SZN 4",
       date: "TODO",
-      venue: "Athlete 360",
       // Link to this season's full photo folder on Google Drive. Paste the
       // folder's share link here and a card for SZN 4 appears on the photos
       // page with a working button. Leave it as "TODO" and the card still shows,
@@ -173,7 +171,6 @@ export default {
       photo: "/champions/szn-3.webp",
       photoAlt: "Ramadan FC with medals and the 4 x 4 Series SZN 3 trophy",
       date: "TODO",
-      venue: "Athlete 360",
       // Link to this season's full photo folder on Google Drive. Paste the
       // folder's share link here and a card for SZN 3 appears on the photos
       // page with a working button. Leave it as "TODO" and the card still shows,
@@ -202,7 +199,6 @@ export default {
       widePhoto: "/champions/szn-2-wide.webp",
       photoAlt: "Players pose with the 4 x 4 Series Champions trophy at SZN 2",
       date: "TODO",
-      venue: "Athlete 360",
       // Link to this season's full photo folder on Google Drive. Paste the
       // folder's share link here and a card for SZN 2 appears on the photos
       // page with a working button. Leave it as "TODO" and the card still shows,
@@ -225,7 +221,6 @@ export default {
       photo: "/champions/szn-1.webp",
       photoAlt: "Gaurav, number 8, and a player in white go up for a header at 4 x 4 Series SZN 1",
       date: "TODO",
-      venue: "Athlete 360",
       // Link to this season's full photo folder on Google Drive. Paste the
       // folder's share link here and a card for SZN 1 appears on the photos
       // page with a working button. Leave it as "TODO" and the card still shows,
@@ -288,8 +283,8 @@ export default {
       photoAlt: "Galacticos FC players hold the Frontier Turf Wars trophy",
       // Source: Frontier's own Turf Wars poster (Instagram cache, 2026-09-22):
       // "Club Fusion, Boralesgamuwa, July 26th 2025".
-      date: "26 July 2025",
-      venue: "Club Fusion",
+      // Owner, 2026-12-22: do not show this date.
+      date: "TODO",
       driveFolder: "TODO",
     },
     {
@@ -313,7 +308,6 @@ export default {
       widePhoto: "/champions/division-0-wide.webp",
       photoAlt: "The Division 0 winner holds the trophy beside a Frontier screen at Pixels N Pints",
       date: "TODO",
-      venue: "Pixels N Pints",
       // Link to the full photo folder for Division 0 on Google Drive.
       // Paste the folder's share link here. Leave it as "TODO" and the card
       // still shows, saying the photos are on the way.

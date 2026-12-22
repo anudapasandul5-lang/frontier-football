@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { landOnHash } from "@/lib/land-on-hash";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -36,7 +37,16 @@ export function SmoothScroll() {
         lenis.destroy();
       };
     });
-    return () => mm.revert();
+    // After load and ScrollTrigger's refresh: a #section address must still land there.
+    let timer: number | undefined;
+    const land = () => { timer = window.setTimeout(() => landOnHash(window), 100); };
+    if (document.readyState === "complete") land();
+    else window.addEventListener("load", land, { once: true });
+    return () => {
+      window.removeEventListener("load", land);
+      window.clearTimeout(timer);
+      mm.revert();
+    };
   }, []);
   return null;
 }

@@ -34,15 +34,6 @@ export function runPins(data: Content) {
   return pins.map((pin) => ({ ...pin, photo: pin.item?.photo ? { ...pin.item, ...runPhotos[pin.name] } : null }));
 }
 
-/* Confirmed facts only: parseContent drops every TODO field, so an unknown
-   date, venue or champion simply does not print. */
-function runFacts(name: string, data: Content) {
-  if (name === "4 x 4 Series") return { line: [data.seasons.length ? `${data.seasons.length} seasons` : null, data.seasons[0]?.venue], champion: null };
-  if (name === "Watch Parties") return { line: [data.watchAlongs.length ? `${data.watchAlongs.length} match nights` : null], champion: null };
-  const c = data.competitions.find((item) => item.name === name);
-  return { line: [c?.note, c?.venue, c?.date], champion: c?.champion ?? null };
-}
-
 /* The run so far as a photo grid (Thariq feedback round, 2026-12-01: "change
    it completely to something else, not this board thing"; Anuda picked take F
    on /lab/run). 4 x 4 Series and Watch Parties are two same-size tall tiles,
@@ -56,17 +47,14 @@ export function Scrapbook({ data }: { data: Content }) {
       {pins.map(({ name, item, href, photo }) => {
         const big = name === "4 x 4 Series";
         const tall = name in TALL;
-        const facts = runFacts(name, data);
-        const line = facts.line.filter(Boolean).join(" · ");
         const credit = item && "photoCredit" in item ? item.photoCredit : null;
         const body = <>
           {photo ? <PinPhoto item={photo} name={name} tall={tall} /> : null}
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night via-night/70 to-transparent p-5 pt-16">
-            <strong className={`flex items-baseline justify-between gap-3 font-display leading-[0.9] font-bold uppercase ${tall ? "text-[clamp(1.5rem,2.2vw,2.25rem)]" : "text-[clamp(1.25rem,1.6vw,1.75rem)]"}`}>
+            {/* Every tile title is one size (Thariq voice note, 2026-12-22: the text sizes are wrong). */}
+            <strong className="flex items-baseline justify-between gap-3 font-display text-[1.5rem] leading-[0.9] font-bold uppercase md:text-[clamp(1.25rem,2.2vw,2.25rem)]">
               {name}{href ? <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span> : null}
             </strong>
-            {big && line ? <p className="mt-3 text-base text-bone/70">{line}</p> : null}
-            {big && facts.champion ? <p className="mt-1"><span className="micro text-yellow">Champion</span> <span className="font-semibold">{facts.champion}</span></p> : null}
             {credit ? <small className="mt-2 block text-xs text-bone/50">Photo: {credit}</small> : null}
           </div>
         </>;

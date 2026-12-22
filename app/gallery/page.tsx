@@ -9,6 +9,7 @@ import { coverFor, reel, type ReelFrame } from "@/lib/highlights";
 import { NextPage } from "@/components/pages/NextPage";
 import { PageShell } from "@/components/pages/PageShell";
 import { SplitReveal } from "@/components/primitives/SplitReveal";import { phoneSrcSet } from "@/lib/phone-image";
+import { stageLines } from "@/lib/stage-lines";
 
 export const metadata: Metadata = { title: "Gallery" };
 
@@ -182,7 +183,7 @@ function AlbumCards({ albums }: { albums: StoryAlbum[] }) {
                       const name = (album.short ?? album.title).replace(/ (\d+)$/, " $1");
                       const cut = name.indexOf(": ");
                       // Names with no stage (Ground 0, Turf Wars, Division 0) are yellow whole (owner, 2026-12-02); not on a yellow card.
-                      return cut < 0 ? <span className={pic ? "text-yellow" : ""}>{name}</span> : (<><span className="block text-yellow">{name.slice(0, cut)}</span>{name.slice(cut + 2)}</>);
+                      return cut < 0 ? <span className={pic ? "text-yellow" : ""}>{name}</span> : (<><span className="block whitespace-pre-line text-yellow">{stageLines(name.slice(0, cut))}</span>{name.slice(cut + 2)}</>);
                     })()}
                   </span>
                   {album.pending ? null : <span aria-hidden="true" className="ml-auto text-[0.8em] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>}
