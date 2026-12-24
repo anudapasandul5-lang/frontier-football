@@ -4,8 +4,8 @@ import { SplitReveal } from "@/components/primitives/SplitReveal";
 /* Act 9. The home page ends on a choice: the Sunday League line (moved here
    from Who We Are by the owner, 2026-11-27) and a way to get in touch. The
    league is planned, not open; the copy says so. The team photo is a stand-in
-   until the owner adds the final one; its ThePapare watermark stays, so the
-   credit is printed. It shows whole, never cropped. */
+   until the owner adds the final one; its ThePapare credit is in
+   the alt text, not printed (Anuda, 2026-12-24). It shows whole, never cropped. */
 const TEAM = { src: "/home/community-team.webp", w: 1280, h: 853 };
 
 const button = "btn flex min-h-12 items-center px-8 font-display text-button font-bold uppercase";
@@ -19,14 +19,13 @@ function TeamPhoto() {
         // No smaller copies (owner, 2026-11-28): the original is only 1280px, so the
         // 1200px copy looked soft. Every screen gets the full file, encoded at q95.
         src={TEAM.src}
-        alt="Six smiling players in matching black and gold kits, with their goalkeeper in teal, line up on the pitch"
+        alt="Six smiling players in matching black and gold kits, with their goalkeeper in teal, line up on the pitch; photograph by ThePapare"
         width={TEAM.w}
         height={TEAM.h}
         loading="lazy"
         decoding="async"
         className="block h-auto w-full object-contain"
       />
-      <figcaption className="absolute top-0 right-0 z-10 bg-ink px-3 py-1.5 text-xs text-bone">Photo: ThePapare</figcaption>
     </figure>
   );
 }

@@ -28,7 +28,7 @@ export function PastActivities() {
               >
                 <Row activity={activity} i={i} />
                 <span className="micro flex min-h-11 items-center group-hover:text-yellow">
-                  Photos <span aria-hidden="true" className="ml-2 text-lg">&rarr;</span>
+                  Photos <span aria-hidden="true" className="text-yellow ml-2 text-lg">&rarr;</span>
                   <span className="sr-only"> of {activity.name}</span>
                 </span>
               </a>

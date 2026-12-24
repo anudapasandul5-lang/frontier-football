@@ -33,13 +33,12 @@ export function AlbumHead({ title, count, credit, story, id }: { title: string; 
           {story?.note ? <p className="mt-6 max-w-[38ch] text-xl">{story.note}</p> : null}
           {story?.champion ? <p className="mt-5 text-xl">Champion: <strong>{story.champion}</strong></p> : null}
           {story?.date || story?.venue ? <p className="micro mt-5">{[story.date, story.venue].filter(Boolean).join(" / ")}</p> : null}
-          {story ? <a href="#album-photos" className="micro mt-10 w-fit border-b border-bone pb-1">Explore the photographs ↓</a> : null}
+          {story ? <a href="#album-photos" className="micro mt-10 w-fit border-b border-bone pb-1">Explore the photographs <span aria-hidden="true" className="text-yellow">↓</span></a> : null}
         </div>
         {story?.photo ? (
           <ViewTransition name={`album-cover-${id}`} share="album-cover" default="none">
             <figure className="relative h-[55svh] min-h-[350px] overflow-hidden md:h-full">
               <img src={story.photo} alt={story.photoAlt ?? title} className="size-full bg-night object-contain" fetchPriority="high" />
-              {story.photoCredit ? <figcaption className="absolute bottom-0 left-0 bg-ink px-4 py-2 text-xs text-bone">Photo: {story.photoCredit}</figcaption> : null}
             </figure>
           </ViewTransition>
         ) : null}
@@ -50,18 +49,11 @@ export function AlbumHead({ title, count, credit, story, id }: { title: string; 
           {count.toLocaleString("en")} photographs.
         </p>
       ) : null}
-      {credit?.credit ? (
+      {credit?.source ? (
         <p className="mt-2 text-bone/75">
-          {credit.credit}.
-          {credit.source ? (
-            <>
-              {" "}
-              <a href={credit.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-yellow">
-                See the full set on ThePapare
-              </a>
-              .
-            </>
-          ) : null}
+          <a href={credit.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-yellow">
+            See the full set on ThePapare
+          </a>
         </p>
       ) : null}
       <a href="/gallery" className="micro mt-5 inline-flex min-h-11 items-center border-b border-bone hover:text-yellow">
@@ -240,17 +232,11 @@ export function AlbumView({ id, head = true, highlights = [] }: { id: string | n
           <h2 id="all-heading" className="font-display text-display-l leading-[0.9] font-bold uppercase">
             All {items.length.toLocaleString("en")}
           </h2>
-          {!head && credit.credit ? (
+          {!head && credit.source ? (
             <p className="micro">
-              {credit.credit}
-              {credit.source ? (
-                <>
-                  {" · "}
-                  <a href={credit.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-yellow">
-                    Full set on ThePapare
-                  </a>
-                </>
-              ) : null}
+              <a href={credit.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-yellow">
+                Full set on ThePapare
+              </a>
             </p>
           ) : null}
         </div>
@@ -391,10 +377,10 @@ function Lightbox({ items, children }: { items: Slide[]; children: (open: (i: nu
           ) : null}
         </div>
         <div className="flex justify-center gap-3">
-          <button type="button" aria-label="Previous photo" className={button} onClick={() => step(-1)}>
+          <button type="button" aria-label="Previous photo" className={`${button} text-yellow!`} onClick={() => step(-1)}>
             ←
           </button>
-          <button type="button" aria-label="Next photo" className={button} onClick={() => step(1)}>
+          <button type="button" aria-label="Next photo" className={`${button} text-yellow!`} onClick={() => step(1)}>
             →
           </button>
         </div>

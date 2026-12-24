@@ -176,8 +176,9 @@ function AlbumCards({ albums }: { albums: StoryAlbum[] }) {
               {pic ? <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night via-night/60 to-transparent" /> : null}
               <div className="relative flex flex-col gap-1 p-3 sm:p-5">
                 {/* Every card title is one size (Thariq round, 2026-12-21: "can we please have all the text in the same size"). */}
-                <h3 className={`flex flex-wrap items-end justify-between gap-2 font-display ${album.id.startsWith("szn-") ? "text-yellow" : ""} ${CARD_TITLE_SIZE} leading-[0.95] font-bold uppercase [text-wrap:balance]`}>
-                  <span>
+                {/* The arrow stays on the title's last line, at the right, on every card (Anuda, 2026-12-24). */}
+                <h3 className={`flex items-end justify-between gap-2 font-display ${album.id.startsWith("szn-") ? "text-yellow" : ""} ${CARD_TITLE_SIZE} leading-[0.95] font-bold uppercase [text-wrap:balance]`}>
+                  <span className="min-w-0">
                     {(() => {
                       // "World Cup Semi-final: Spain vs France": the stage before the colon in yellow (owner, 2026-12-02).
                       // A trailing number stays on its word, so "Ground 0" never wraps to "Ground / 0" on a phone (owner, 2026-12-02).
@@ -187,7 +188,7 @@ function AlbumCards({ albums }: { albums: StoryAlbum[] }) {
                       return cut < 0 ? <span className={pic ? "text-yellow" : ""}>{name}</span> : (<><span className="block whitespace-pre-line text-yellow">{stageLines(name.slice(0, cut))}</span>{name.slice(cut + 2)}</>);
                     })()}
                   </span>
-                  {album.pending ? null : <span aria-hidden="true" className="ml-auto text-[0.8em] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>}
+                  {album.pending ? null : <span aria-hidden="true" className={`shrink-0 text-[0.8em] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${pic ? "text-yellow" : ""}`}>↗</span>}
                 </h3>
                 {album.champion ? (
                   <p className="text-xs leading-tight opacity-85 sm:text-base">

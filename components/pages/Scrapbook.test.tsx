@@ -14,7 +14,9 @@ describe("Who We Are scrapbook", () => {
     expect(html).toContain('href="/albums/frontier-futsal"');
     expect(html).toContain('href="/albums/division-0"');
     expect(html).toContain('href="/gallery#watch-parties"');
-    expect(html).toContain("Milinda Deshan / ThePapare");
+    // No printed photo labels (Anuda, 2026-12-24); the credit is in the alt text.
+    expect(html).not.toContain("Photo: ");
+    expect(html).toContain("photograph by Milinda Deshan for ThePapare");
   });
 
   it("sets every tile title at one size", () => {

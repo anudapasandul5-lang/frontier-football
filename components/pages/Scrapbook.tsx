@@ -7,10 +7,10 @@ type Photo = { photo: string | null; photoAlt: string | null; photoCredit?: stri
 type Album = { albumId: string | null; driveFolder: string | null };
 const albumHref = (item?: Album) => item?.albumId ? `/albums/${encodeURIComponent(item.albumId)}` : item?.driveFolder;
 
-/* Timeline photos are cropped for the frame's 1.6:1 shape. Ground 0 prints
-   its photo credit; Division 0 uses the owner's selected event photo. */
+/* Timeline photos are cropped for the frame's 1.6:1 shape. Ground 0 names
+   its photographer in the alt text; Division 0 uses the owner's selected event photo. */
 const runPhotos: Record<string, { photo: string; photoAlt: string }> = {
-  "Ground 0": { photo: "/pages/run-ground-zero-dribble.webp", photoAlt: "Number 27, in a white headband, dribbles the ball at Ground 0; photograph by ThePapare" },
+  "Ground 0": { photo: "/pages/run-ground-zero-dribble.webp", photoAlt: "Number 27, in a white headband, dribbles the ball at Ground 0; photograph by Milinda Deshan for ThePapare" },
   "Turf Wars": { photo: "/pages/run-turf-wars.webp", photoAlt: "Turf Wars players and organisers together with a trophy at Club Fusion" },
   "4 x 4 Series": { photo: "/pages/gallery-szn-1.webp", photoAlt: "Gaurav, number 8, and a player in white go up for a header at 4 x 4 Series SZN 1" },
   "Watch Parties": { photo: "/pages/run-watch-wide.webp", photoAlt: "A young supporter throws both arms up and shouts at the Norway v England watch party" },
@@ -47,15 +47,13 @@ export function Scrapbook({ data }: { data: Content }) {
       {pins.map(({ name, item, href, photo }) => {
         const big = name === "4 x 4 Series";
         const tall = name in TALL;
-        const credit = item && "photoCredit" in item ? item.photoCredit : null;
         const body = <>
           {photo ? <PinPhoto item={photo} name={name} tall={tall} /> : null}
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night via-night/70 to-transparent p-5 pt-16">
             {/* Every tile title is one size (Thariq voice note, 2026-12-22: the text sizes are wrong). */}
             <strong className="flex items-baseline justify-between gap-3 font-display text-[1.5rem] leading-[0.9] font-bold uppercase md:text-[clamp(1.25rem,2.2vw,2.25rem)]">
-              {name}{href ? <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span> : null}
+              {name}{href ? <span aria-hidden="true" className="inline-block text-yellow transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span> : null}
             </strong>
-            {credit ? <small className="mt-2 block text-xs text-bone/50">Photo: {credit}</small> : null}
           </div>
         </>;
         const tile = "press group relative block h-full overflow-hidden rounded-[var(--radius-photo)] bg-ink text-bone focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-yellow";
@@ -100,7 +98,7 @@ export function SeriesSeasons({ seasons }: { seasons: Content["seasons"] }) {
           sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw"
           alt={season.photoAlt ?? `4 x 4 Series Season ${season.season}`} width={600} height={430} loading="lazy" decoding="async" /> : null}
         <div className={styles.seasonDetails}>
-          <h2 className="font-display">Season {season.season}{href ? <span aria-hidden="true">↗</span> : null}</h2>
+          <h2 className="font-display">Season {season.season}{href ? <span aria-hidden="true" className="text-yellow">↗</span> : null}</h2>
           {season.date ? <p>{season.date}</p> : null}
           {season.venue ? <p>{season.venue}</p> : null}
           {season.champion ? <p className={styles.champion}><span className="micro">Champion</span><strong>{season.champion}</strong></p> : null}

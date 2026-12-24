@@ -246,7 +246,7 @@ export default {
       // `npm run albums:papare -- frontier-futsal`. They are watermarked, so
       // the album credits "Photos: ThePapare". The owner picked one for the
       // gallery card, one for the Who We Are tile and one for the top of the
-      // album page (2026-12-24). The album page prints photoCredit below.
+      // album page (2026-12-24).
       albumId: "frontier-futsal",
       // true = it ran before the 4x4 Series, so it comes first in the gallery
       // tabs and on the About page's timeline.

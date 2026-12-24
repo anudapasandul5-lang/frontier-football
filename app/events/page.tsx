@@ -108,7 +108,6 @@ export default function EventsPage() {
                         </svg>
                       </div>
                     )}
-                    {row.photoCredit ? <p className="mt-1 pl-2 text-xs text-bone/75">Photo: {row.photoCredit}</p> : null}
                   </div>
                   <div className="col-span-2 min-w-0 sm:col-span-1">
                     {/* The number sits over the name, not on the photo (jury 2026-11-27). */}
@@ -131,7 +130,7 @@ export default function EventsPage() {
                       href={row.photos}
                       className="group/btn inline-flex min-h-11 w-fit self-end items-center gap-2 rounded-full md:self-center border border-bone/40 px-4 font-display text-sm uppercase transition-[color,background-color,border-color,transform] duration-200 ease-[var(--ease-out)] hover:border-yellow hover:bg-yellow hover:text-ink active:scale-[0.97] sm:col-start-2 md:col-start-4 md:justify-self-end"
                     >
-                      Photos <span aria-hidden="true" className="transition-transform duration-200 ease-[var(--ease-out)] group-hover/btn:translate-x-1">&rarr;</span>
+                      Photos <span aria-hidden="true" className="text-yellow group-hover/btn:text-ink transition-transform duration-200 ease-[var(--ease-out)] group-hover/btn:translate-x-1">&rarr;</span>
                       <span className="sr-only">, {row.name}</span>
                     </a>
                   ) : (

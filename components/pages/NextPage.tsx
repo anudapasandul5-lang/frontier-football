@@ -15,7 +15,7 @@ export function NextPage({ current }: { current: string }) {
         <span className="sr-only">Next:</span>
         <span className="flex items-end justify-between gap-6 font-display text-title leading-[0.85] font-bold uppercase">
           <Roll>{next.label}</Roll>
-          <span aria-hidden="true" className="shrink-0 transition-transform duration-300 group-hover:translate-x-3">
+          <span aria-hidden="true" className="text-yellow shrink-0 transition-transform duration-300 group-hover:translate-x-3">
             &rarr;
           </span>
         </span>

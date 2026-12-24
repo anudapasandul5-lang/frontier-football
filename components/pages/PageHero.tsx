@@ -40,7 +40,7 @@ export function PageHero({
   chapter: string;
   eyebrow?: string;
   lines: string[];
-  photo: { src: string; alt: string; position?: string; credit?: string };
+  photo: { src: string; alt: string; position?: string };
   children?: ReactNode;
   actions?: ReactNode;
   /* Shared-element name: an album hero morphs from the gallery band that
@@ -84,7 +84,6 @@ export function PageHero({
               decoding="async"
               className="block h-auto w-full"
             />
-            {photo.credit ? <figcaption className="micro mt-2 text-bone/75">Photo: {photo.credit}</figcaption> : null}
           </figure>
         </div>
       </section>
@@ -132,7 +131,6 @@ export function PageHero({
         {/* Extra shade where the headline and paragraph sit, so the copy reads over busy, bright photos (jury 2026-11-27). */}
         {brand ? null : <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_15%_70%,rgb(10_10_10/0.6),transparent)]" />}
       </div> : null}
-      {photo.credit ? <p className={`micro absolute top-24 right-4 z-10 bg-ink px-3 py-2 text-bone ${phoneBelow ? "max-md:top-auto max-md:bottom-4" : ""}`}>Photo: {photo.credit}</p> : null}
 
       {/* Photo-page headlines sit at the owner's lower marked line; Contact keeps its brand layout. */}
       {/* One alignment rule (Thariq round, 2026-12-01): on desktop every page's

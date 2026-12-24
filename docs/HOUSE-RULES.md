@@ -169,7 +169,8 @@ video (24s, trophy table); `driveFolder` is still `TODO`. Its watermarked
 ThePapare photographs stay in the credited album. Frontier Futsal Tournament
 uses an already-imported ThePapare photograph as its cover by owner decision
 on 2026-09-23: keep the Milinda Deshan/ThePapare watermark fully visible and
-show the photographer credit beside it.
+name the photographer in the alt text. Printed "Photo: ..." labels were removed
+from every page (Anuda, 2026-12-24).
 
 **SZN 5's champions post is not ours.** `025-DZsCdd6is2X.jpg` carries a
 "©Ashan Senevirath… www.thepapare.com" watermark across the team. Cropping it

@@ -61,13 +61,13 @@ export function Hero() {
           </a>
           <a href="/collaborate" className={`${pillGhostDesktop} max-sm:hidden`}>
             <Roll>Collaborate</Roll>
-            <span aria-hidden="true" className="text-base leading-none tracking-normal">
+            <span aria-hidden="true" className="text-base text-yellow leading-none tracking-normal">
               →
             </span>
           </a>
           <a href="/collaborate" className={`${linkGhostMobile} sm:hidden`}>
             <span>Collaborate</span>
-            <span aria-hidden="true" className="text-base leading-none tracking-normal">
+            <span aria-hidden="true" className="text-base text-yellow leading-none tracking-normal">
               →
             </span>
           </a>

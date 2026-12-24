@@ -19,7 +19,7 @@ import { Roll } from "@/components/primitives/Roll";
    Plain server markup, CSS-only swap. No section heading (owner), only
    the micro-label. A competition deleted from content.js leaves the act. */
 type Tone = "blue" | "teal" | "green" | "red" | "yellow";
-type Shot = { src: string; alt: string; credit?: string; focus?: string };
+type Shot = { src: string; alt: string; focus?: string };
 type Row = { tone: Tone; name: string; photo: Shot | null };
 
 /* Every event photo shows whole, at its full quality: object-contain on black,
@@ -44,13 +44,11 @@ export function Competitions() {
   const turfWars = competition("Turf Wars");
 
   const rows: Row[] = [];
-  // Owner-approved 2026-09-23 (HOUSE-RULES section 7, content.js): this
-  // ThePapare frame carries its own watermark, so its credit shows on the row.
   if (tournament?.photo)
     rows.push({
       tone: "blue",
       name: tournament.name!,
-      photo: { src: tournament.photo, alt: tournament.photoAlt ?? "", credit: tournament.photoCredit ?? undefined },
+      photo: { src: tournament.photo, alt: tournament.photoAlt ?? "" },
     });
   if (turfWars?.photo)
     rows.push({
@@ -94,8 +92,6 @@ export function Competitions() {
       />
     );
   };
-  const credit = (r: Row) =>
-    r.photo?.credit ? <figcaption className="absolute top-0 right-0 z-10 bg-ink px-3 py-1.5 text-xs text-bone">Photo: {r.photo.credit}</figcaption> : null;
 
   return (
     <section id="competitions" data-tone="bone" data-chapter="Events" aria-labelledby="competitions-label" className="canvas-bone pt-[clamp(1rem,3vh,2rem)] pb-[clamp(2rem,5vh,3.5rem)]">
@@ -141,7 +137,6 @@ export function Competitions() {
                 {/* The frame hugs the whole photo: rounded, no black bars, nothing cropped (owner, 2026-11-27). */}
                 <figure className="comp__rowshot photo-frame relative overflow-hidden">
                   {shot(r, "100vw", "block h-auto w-full")}
-                  {credit(r)}
                 </figure>
               </li>
             ))}
@@ -150,10 +145,9 @@ export function Competitions() {
             {rows.map((r, i) => (
               <figure key={r.tone} data-i={i} aria-hidden="true" className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 ease-(--ease-out) first:opacity-100">
                 {/* The frame hugs the whole photo: rounded corners, no black bars,
-                    nothing cropped, the credit on its corner (owner, 2026-11-27). */}
+                    nothing cropped (owner, 2026-11-27). */}
                 <div className="photo-frame relative overflow-hidden">
                   {shot(r, "48vw", "block h-auto w-auto max-w-full max-h-[min(60svh,520px)]")}
-                  {credit(r)}
                 </div>
               </figure>
             ))}

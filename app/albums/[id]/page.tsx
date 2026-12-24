@@ -57,7 +57,6 @@ export default async function AlbumPage({ params }: { params: Promise<{ id: stri
             src: cover.src,
             alt: cover.alt,
             position: id === "szn-2" ? "center top" : id === "frontier-futsal" ? "60% top" : "center 35%",
-            credit: id === "szn-5" ? "Ashan Senevirathne / ThePapare" : albumStory(data, id)?.photoCredit ?? undefined,
           }}
           transition={cover.morph ? `album-cover-${album.id}` : undefined}
           actions={
@@ -82,7 +81,7 @@ export default async function AlbumPage({ params }: { params: Promise<{ id: stri
           <Link href={`/albums/${next.id}`} className="frame group flex flex-col gap-4 py-[clamp(2.5rem,8vh,5rem)]">
             <span className="flex items-end justify-between gap-6 font-display text-display-xl leading-[0.85] font-bold uppercase">
               <Roll>{next.short ?? next.title}</Roll>
-              <span aria-hidden="true" className="shrink-0 transition-transform duration-300 group-hover:translate-x-3">
+              <span aria-hidden="true" className="shrink-0 text-yellow transition-transform duration-300 group-hover:translate-x-3">
                 →
               </span>
             </span>
