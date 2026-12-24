@@ -1,5 +1,6 @@
 ﻿import fs from "node:fs";
 import path from "node:path";
+import sharp from "sharp";
 import { describe, it, expect } from "vitest";
 import { albumHero, coverFor, highlights, reel } from "./highlights";
 
@@ -36,13 +37,20 @@ describe("highlights", () => {
 });
 
 describe("coverFor", () => {
+  it("uses the picked cover on every card, each a committed 4:5 file", async () => {
+    for (const id of ["szn-1", "szn-2", "szn-3", "szn-4", "szn-5", "szn-6", "frontier-futsal", "division-0", "wa-final-esp-arg", "wa-semi-eng-arg", "wa-semi-esp-fra", "wa-norway-england", "wa-ucl-final-night"]) {
+      const src = coverFor({ id, champion: null, photo: null, photoAlt: null })!.src;
+      expect(src, id).toBe(id === "szn-1" ? "/pages/gallery-szn-1.webp" : `/pages/gallery-cover-${id}.webp`);
+      const { width, height } = await sharp(path.join(process.cwd(), "public", src)).metadata();
+      expect(width! / height!, id).toBeCloseTo(0.8, 2);
+    }
+  });
   it("keeps the winners photo when a champion is recorded", () => {
-    expect(coverFor({ id: "division-0", champion: "Yashen Caldera", photo: "/champions/division-0.webp", photoAlt: "x" })?.src).toBe("/champions/division-0.webp");
+    expect(coverFor({ id: "division-0", champion: "Yashen Caldera", photo: "/champions/division-0.webp", photoAlt: "x" }, "full")?.src).toBe("/champions/division-0.webp");
   });
   it("uses the lead highlight when no champion is recorded", () => {
     const album = { id: "wa-final-esp-arg", champion: null, photo: "/champions/wa-final-esp-arg.webp", photoAlt: "x" };
     expect(coverFor(album, "full")?.src).toBe(highlights["wa-final-esp-arg"][0].src);
-    expect(coverFor(album)?.src).toBe("/gallery/cover/wa-final-esp-arg.webp");
   });
   it("gives an owner-picked card cover to the card only, never the hero", () => {
     const album = { id: "szn-1", champion: "Ramadan FC", photo: "/champions/szn-1.webp", photoAlt: "x" };
@@ -61,13 +69,18 @@ describe("albumHero", () => {
     const szn5 = { ...base, id: "szn-5", treatment: "type" as const, inset: "/gallery/szn-5-hero.webp", photoAlt: "SZN 5 trophies" };
     expect(albumHero(szn5)).toMatchObject({ src: "/pages/gallery-szn-5-strike.webp", morph: false });
   });
-  it("never leads with a watermarked album frame", () => {
-    const futsal = { ...base, id: "frontier-futsal", treatment: "type" as const, inset: "/albums/frontier-futsal/a.webp" };
-    expect(albumHero(futsal).src).toBe("/heroes/gallery.webp");
+  it("leads Ground 0 with the owner's trophy photo, credited in the alt", () => {
+    const futsal = { ...base, id: "frontier-futsal", treatment: "photo" as const, inset: null, champion: "Clowns FC", photo: "/champions/ground-zero.webp", photoAlt: "x" };
+    expect(albumHero(futsal)).toMatchObject({ src: "/heroes/album-ground-0.webp", morph: false });
+    expect(albumHero(futsal).alt).toContain("ThePapare");
   });
-  it("keeps the clean cover, with the card morph, for a photo album", () => {
+  it("never leads with a watermarked album frame the owner did not pick", () => {
+    const other = { ...base, id: "no-owner-pick", treatment: "type" as const, inset: "/albums/no-owner-pick/a.webp" };
+    expect(albumHero(other).src).toBe("/heroes/gallery.webp");
+  });
+  it("keeps the clean winners photo for a photo album, without a morph when the card differs", () => {
     const d0 = { ...base, id: "division-0", treatment: "photo" as const, inset: null, champion: "Yashen Caldera", photo: "/champions/division-0.webp", photoAlt: "x" };
-    expect(albumHero(d0)).toEqual({ src: "/champions/division-0.webp", alt: "x", morph: true });
+    expect(albumHero(d0)).toEqual({ src: "/champions/division-0.webp", alt: "x", morph: false });
   });
   it("uses the lead highlight when there is no clean frame", () => {
     const wa = { ...base, id: "szn-3", treatment: "type" as const, inset: null };

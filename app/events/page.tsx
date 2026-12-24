@@ -29,7 +29,8 @@ export default function EventsPage() {
         <PageHero
           chapter="Tournaments"
           lines={["Where champions", "are made."]} // was "Join the action." (owner, 2026-12-02)
-          photo={{ src: "/heroes/events-penalty.webp", alt: "A player steps up to take a penalty as the goalkeeper waits on the line", position: "52% 75%" }}
+          photo={{ src: "/heroes/events-trophy-lift.webp", alt: "Ramadan FC lift the trophy and shout together after winning 4 x 4 Series SZN 6", position: "52% 26%" }}
+          phoneBelow // Thariq, 2026-12-24
           paragraphClassName="lg:-translate-y-[3px]"
         >
           {/* One short paragraph, worded from the Sunday Socials proposal deck
@@ -42,9 +43,11 @@ export default function EventsPage() {
         photos={[
           // Owner swapped in DSC_0940 for events-reignite-shot (2026-12-02).
           { src: "/pages/events-szn3-four.webp", alt: "Four players stand side by side on the pitch at 4 x 4 Series SZN 3, the goalkeeper holding the ball and smiling" },
-          { src: "/pages/events-sideline.webp", alt: "A player in white walks beside the blue pitch net as spectators watch; Reignite photograph", zoom: 1.2 },
+          // Both cut in close: "too much space, position properly" (Thariq, 2026-12-24).
+          // The crowd behind the net stays in the picture (owner, 2026-12-24).
+          { src: "/pages/events-sideline-crowd.webp", alt: "A player in white celebrates towards the crowd behind the blue pitch net; Reignite photograph" },
           // Owner swapped in DSC_2452 for events-day-match (2026-12-02).
-          { src: "/pages/events-dharani-shot.webp", alt: "Dharani, number 5, winds up to strike the ball on the floodlit pitch as the goalkeeper watches" },
+          { src: "/pages/events-dharani-tight.webp", alt: "Dharani, number 5, winds up to strike the ball on the floodlit pitch as the goalkeeper watches" },
         ]}
       />
 

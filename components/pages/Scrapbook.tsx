@@ -12,7 +12,7 @@ const albumHref = (item?: Album) => item?.albumId ? `/albums/${encodeURIComponen
 const runPhotos: Record<string, { photo: string; photoAlt: string }> = {
   "Ground 0": { photo: "/pages/run-ground-zero.webp", photoAlt: "Two players race for the ball in a women's match at Ground 0; photograph by ThePapare" },
   "Turf Wars": { photo: "/pages/run-turf-wars.webp", photoAlt: "Turf Wars players and organisers together with a trophy at Club Fusion" },
-  "4 x 4 Series": { photo: "/pages/run-4x4.webp", photoAlt: "SZN 6 runners-up with their medals and the trophy" },
+  "4 x 4 Series": { photo: "/pages/gallery-szn-1.webp", photoAlt: "Gaurav, number 8, and a player in white go up for a header at 4 x 4 Series SZN 1" },
   "Watch Parties": { photo: "/pages/run-watch-wide.webp", photoAlt: "A young supporter throws both arms up and shouts at the Norway v England watch party" },
   "Division 0": { photo: "/pages/run-division-0.webp", photoAlt: "Two players with controllers face a football video game screen at Division 0" },
 };
@@ -70,9 +70,10 @@ export function Scrapbook({ data }: { data: Content }) {
 }
 
 // Tall tiles swap in a portrait photo from md up (0.74-0.8 wide), so it fills the
-// tall tile nearly edge to edge uncropped. One alt covers both photos of each tile.
-const TALL: Record<string, { src: string; alt: string }> = {
-  "4 x 4 Series": { src: "/pages/gallery-szn-6.webp", alt: "Players on the turf at 4 x 4 Series SZN 6" },
+// tall tile nearly edge to edge uncropped. `portrait` keeps that photo on phones too. One alt covers both.
+const TALL: Record<string, { src: string; alt: string; portrait?: boolean }> = {
+  // Anuda, 2026-12-24: the SZN 1 header, portrait on phones too.
+  "4 x 4 Series": { src: "/pages/gallery-szn-1.webp", alt: "Gaurav, number 8, and a player in white go up for a header at 4 x 4 Series SZN 1", portrait: true },
   // Owner pick 2026-12-04 (option 3 of 6): run-watch-tall/-wide are crops of champions/wa-norway-england.webp.
   "Watch Parties": { src: "/pages/run-watch-tall.webp", alt: "A young supporter throws both arms up and shouts at the Norway v England watch party" },
 };
@@ -81,8 +82,8 @@ function PinPhoto({ item, name, tall = false }: { item: Photo; name: string; tal
   if (tall) return <picture>
     <source media="(min-width: 768px)" srcSet={TALL[name].src} />
     <img src={item.photo!} srcSet={phoneSrcSet(item.photo!)} sizes="100vw" alt={TALL[name].alt}
-      width={1200} height={750} loading="lazy" decoding="async"
-      className="block aspect-[1.6] w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none md:absolute md:inset-0 md:aspect-auto md:h-full" />
+      width={1200} height={TALL[name].portrait ? 1500 : 750} loading="lazy" decoding="async"
+      className={`block ${TALL[name].portrait ? "aspect-[0.8]" : "aspect-[1.6]"} w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none md:absolute md:inset-0 md:aspect-auto md:h-full`} />
   </picture>;
   return <img src={item.photo!} srcSet={item.photoCredit ? undefined : phoneSrcSet(item.photo!)}
     sizes="(max-width: 767px) 100vw, 25vw" alt={item.photoAlt ?? name}

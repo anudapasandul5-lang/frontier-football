@@ -65,19 +65,27 @@ function Reel() {
   return (
     <>
     <section data-tone="bone" data-chapter="Gallery" aria-labelledby="page-heading" className="canvas-night relative isolate flex min-h-svh flex-col gap-[clamp(1rem,3svh,2rem)] overflow-hidden pt-4 pb-6">
-      {/* Owner-picked watch-party group selfie, 2026-12-01. */}
-      <img
-        src="/heroes/gallery-selfie.webp"
-        srcSet={phoneSrcSet("/heroes/gallery-selfie.webp")}
-        sizes="(max-width: 767px) 150svh, 100vw"
-        alt="A fan holds a phone showing a group selfie at a Frontier watch party at Main Sports Bar"
-        width={2400}
-        height={1602}
-        fetchPriority="high"
-        decoding="async"
-        className="absolute inset-0 -z-10 size-full object-cover object-center max-md:object-[35%_center]"
-      />
-      <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/40 to-night/20" />
+      {/* Owner-picked watch-party group selfie, 2026-12-01. Cut so the phone sits above the title and the face mostly leaves the frame (Thariq, 2026-12-24). */}
+      {/* From md up the phone sits right of the words. The left quarter is added (Anuda,
+          2026-12-24: no black area): blurred bar, the watch and wrist edge, and the outer edge of the far-left
+          finger. The picture on the phone screen has AI-added detail. The rest is the real photo. The picture is absolute so it takes no flex gap above the title. */}
+      <picture className="absolute inset-0 -z-10">
+        <source media="(min-width: 768px)" srcSet={phoneSrcSet("/heroes/gallery-selfie-wide.webp")} sizes="max(100vw, 131svh)" width={2612} height={2003} />
+        <img
+          src="/heroes/gallery-selfie-phone.webp"
+          srcSet={phoneSrcSet("/heroes/gallery-selfie-phone.webp")}
+          sizes="150svh"
+          alt="A fan holds a phone showing a group selfie at a Frontier watch party at Main Sports Bar"
+          width={2560}
+          height={2393}
+          fetchPriority="high"
+          decoding="async"
+          className="size-full object-cover object-[80%_57%] max-md:object-[30%_center]"
+        />
+      </picture>
+      {/* Dark only where the words sit, so the photo stays clear (Anuda, 2026-12-24). */}
+      <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-night/90 via-night/15 to-transparent" />
+      <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(10_10_10/0.7)_25%,transparent_42%)] md:bg-[radial-gradient(ellipse_50%_45%_at_12%_85%,rgb(10_10_10/0.65),transparent)]" />
       <div aria-hidden="true" className="h-20 shrink-0" />
       {/* Title and paragraph match PageHero exactly (Thariq round, 2026-12-01:
           one alignment rule): same headline size, same left edge, same start
@@ -132,11 +140,6 @@ function Cover({ album, className }: { album: StoryAlbum; className: string }) {
    grid, name and arrow, the champion under it. An album whose own frames are
    watermarked shows its clean Frontier photo if it has one; with none it is a
    yellow card carrying just the name. */
-const cardPositions: Record<string, string> = {
-  "szn-2": "object-bottom",
-  "wa-semi-eng-arg": "object-[40%_center]",
-};
-
 // One title size for every album card. On a phone it stays small enough that
 // "Ground 0" fits one line and "Argentina" fits the card in a two-column grid.
 const CARD_TITLE_SIZE = "text-[clamp(0.8rem,3.8vw,0.95rem)] sm:text-[clamp(1.25rem,2.2vw,2.25rem)]";
@@ -151,10 +154,8 @@ function AlbumCards({ albums }: { albums: StoryAlbum[] }) {
         const picked = coverFor(album);
         const cover = album.treatment === "photo" || picked?.src.startsWith("/pages/gallery-") ? picked : null;
         const pic = cover?.src ?? album.inset;
-        const coverFit = album.id === "szn-3"
-          ? "object-cover object-center"
-          // SZN 5 and 6 fill the card like SZN 1-4 (owner, 2026-12-02: "make this image fit properly, same with season 6").
-          : `object-cover ${cardPositions[album.id] ?? "object-[50%_30%]"} transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]`;
+        // Every cover is cut to the card's 4:5, so it sits centred (Thariq, 2026-12-24).
+        const coverFit = "object-cover object-center transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]";
         // A pending album has no page yet: same card, not a link.
         const Card = album.pending ? "div" : Link;
         return (

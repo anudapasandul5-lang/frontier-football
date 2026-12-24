@@ -51,10 +51,12 @@ export default async function AlbumPage({ params }: { params: Promise<{ id: stri
           chapter={album.short ?? album.title}
           lines={lines}
           layout={id === "szn-5" ? "split" : undefined}
+          phoneBelow={id === "frontier-futsal"} // a group photo: no words over faces on a phone (Anuda, 2026-12-24)
+          clear={id === "frontier-futsal"} // the hall is dark already
           photo={{
             src: cover.src,
             alt: cover.alt,
-            position: id === "szn-2" ? "center top" : "center 35%",
+            position: id === "szn-2" ? "center top" : id === "frontier-futsal" ? "60% top" : "center 35%",
             credit: id === "szn-5" ? "Ashan Senevirathne / ThePapare" : albumStory(data, id)?.photoCredit ?? undefined,
           }}
           transition={cover.morph ? `album-cover-${album.id}` : undefined}

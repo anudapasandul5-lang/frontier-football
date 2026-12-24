@@ -127,7 +127,7 @@ export default {
       goldenBoot: "TODO",
       goldenGlove: "TODO",
       // Photos-only selection, 2026-10-14: credited SZN5 trophy photograph.
-      photo: "/gallery/szn-5-hero.webp",
+      photo: "/champions/szn-5.webp", // cut in from the left (Thariq, 2026-12-24)
       photoCredit: "ThePapare",
       photoAlt: "Players raise the trophy together after 4 x 4 Series SZN 5; photograph by ThePapare",
       date: "TODO",
@@ -148,8 +148,8 @@ export default {
       runnerUp: "TODO",
       goldenBoot: "TODO",
       goldenGlove: "TODO",
-      photo: "/champions/szn-4.webp",
-      photoAlt: "Panthera FC players raise the trophy together after 4 x 4 Series SZN 4",
+      photo: "/champions/szn-4-lift.webp", // Thariq asked for a better photo, 2026-12-24
+      photoAlt: "Panthera FC players lift the trophy and cheer after 4 x 4 Series SZN 4",
       date: "TODO",
       // Link to this season's full photo folder on Google Drive. Paste the
       // folder's share link here and a card for SZN 4 appears on the photos
@@ -242,8 +242,9 @@ export default {
       name: "Ground 0",
       // The photos are ThePapare's (album 10932), imported with
       // `npm run albums:papare -- frontier-futsal`. They are watermarked, so
-      // the album credits "Photos: ThePapare" and they are never used as a
-      // hero or a card picture.
+      // the album credits "Photos: ThePapare". The owner picked one for the
+      // gallery card, one for the Who We Are tile and one for the top of the
+      // album page (2026-12-24). The album page prints photoCredit below.
       albumId: "frontier-futsal",
       // true = it ran before the 4x4 Series, so it comes first in the gallery
       // tabs and on the About page's timeline.
@@ -947,8 +948,8 @@ export default {
       {
         title: "Branding opportunities",
         body: "Put your name on the night, on site and online. Your name can sit beside ours on the event poster and the announcement posts.",
-        photo: "/pages/collab-partner-can.webp",
-        alt: "Hype cans beside Frontier and Main Sports Bar cards at the UCL final watch party",
+        photo: "/pages/collab-products.webp",
+        alt: "NMX whey protein, Iodex sprays and Hype Bam cans on a table at 4 x 4 Series SZN 5; photograph by Ashan Senevirathne for ThePapare",
       },
     ],
   },

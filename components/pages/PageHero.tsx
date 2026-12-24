@@ -27,7 +27,14 @@ export function PageHero({
   layout = "full",
   accent = "yellow",
   brand = false,
+  phoneBelow = false,
+  clear = false,
 }: {
+  /* Group photos: on a phone the photo sits under the words, not behind them, so no
+     headline covers a face (2026-12-24). From md up nothing changes. */
+  phoneBelow?: boolean;
+  /* A lighter shade, for a photo that is dark already (2026-12-24). */
+  clear?: boolean;
   brand?: boolean;
   accent?: keyof typeof accents;
   chapter: string;
@@ -111,7 +118,7 @@ export function PageHero({
       className={`${brand ? "bg-ink text-yellow" : "canvas-night"} relative isolate flex min-h-svh flex-col overflow-hidden`}
     >
       <div aria-hidden="true" className="h-20 shrink-0" />
-      {!brand ? <div className="absolute inset-0 -z-10 overflow-hidden">
+      {!brand ? <div className={`absolute inset-0 -z-10 overflow-hidden ${phoneBelow ? "max-md:top-auto max-md:h-[50svh]" : ""}`}>
         {transition ? (
           <ViewTransition name={transition} share="album-cover" default="none">
             {image}
@@ -120,11 +127,12 @@ export function PageHero({
           image
         )}
         {/* Lighter than before (2026-11-27): dark only where the words sit. */}
-        {brand ? null : <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-night/85 via-night/35 to-transparent" />}
+        {brand ? null : <span aria-hidden="true" className={`absolute inset-0 bg-gradient-to-t to-transparent ${clear ? "from-night/80 via-night/5 via-55%" : "from-night/85 via-night/35"}`} />}
+        {phoneBelow ? <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-night to-transparent md:hidden" /> : null}
         {/* Extra shade where the headline and paragraph sit, so the copy reads over busy, bright photos (jury 2026-11-27). */}
         {brand ? null : <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_15%_70%,rgb(10_10_10/0.6),transparent)]" />}
       </div> : null}
-      {photo.credit ? <p className="micro absolute top-24 right-4 z-10 bg-ink px-3 py-2 text-bone">Photo: {photo.credit}</p> : null}
+      {photo.credit ? <p className={`micro absolute top-24 right-4 z-10 bg-ink px-3 py-2 text-bone ${phoneBelow ? "max-md:top-auto max-md:bottom-4" : ""}`}>Photo: {photo.credit}</p> : null}
 
       {/* Photo-page headlines sit at the owner's lower marked line; Contact keeps its brand layout. */}
       {/* One alignment rule (Thariq round, 2026-12-01): on desktop every page's

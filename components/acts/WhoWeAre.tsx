@@ -24,13 +24,13 @@ export function WhoWeAre() {
       // Tight, cohesive rhythm on both desktop and mobile: photo bleeds full width on
       // phones with top/bottom night dissolves so it melts cleanly out of Hero and into
       // the copy below (never overlapping players).
-      className="canvas-night relative overflow-hidden pt-2 pb-[clamp(2.5rem,7vh,4.5rem)] md:h-svh md:p-0"
+      className="canvas-night relative overflow-hidden pt-2 pb-[clamp(2.5rem,7vh,4.5rem)] md:h-[94svh] md:p-0"
     >
-      {/* Desktop: whole photo right-aligned at full height, left edge masked into night,
+      {/* Desktop: photo right-aligned, moved up so its top 9svh is cut, left edge masked into night,
           top & bottom edges dissolved into night so there is no horizontal cut from Hero
           or into Milestones. Phone: full-bleed uncropped photo with matching top & bottom
           feathered night dissolves. */}
-      <div className="relative overflow-hidden md:absolute md:inset-y-0 md:right-0">
+      <div className="relative overflow-hidden md:absolute md:-top-[9svh] md:right-0 md:h-[94svh]">
         <img
           data-reveal
           src={STILL.src}
@@ -47,12 +47,13 @@ export function WhoWeAre() {
         {/* Top eased night dissolve: photo emerges smoothly out of Hero's bottom fade. */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[26%] bg-[linear-gradient(to_bottom,#0a0a0a_0%,rgba(10,10,10,0.84)_24%,rgba(10,10,10,0.46)_54%,rgba(10,10,10,0.12)_80%,transparent_100%)] md:h-[26svh]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[26%] bg-[linear-gradient(to_bottom,#0a0a0a_0%,rgba(10,10,10,0.84)_24%,rgba(10,10,10,0.46)_54%,rgba(10,10,10,0.12)_80%,transparent_100%)] md:h-[19svh]"
         />
-        {/* Bottom eased night dissolve: photo melts smoothly into night before Milestones. */}
+        {/* Bottom night dissolve, kept short so the ball and boots stay in view; the photo also
+            sits higher on desktop, the player's head just under the menu (Thariq and Anuda, 2026-12-24). */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[32%] bg-[linear-gradient(to_bottom,transparent_0%,rgba(10,10,10,0.14)_22%,rgba(10,10,10,0.5)_52%,rgba(10,10,10,0.86)_78%,#0a0a0a_100%)] md:h-[28svh]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[11%] bg-[linear-gradient(to_bottom,transparent_0%,rgba(10,10,10,0.08)_35%,rgba(10,10,10,0.35)_65%,rgba(10,10,10,0.75)_85%,#0a0a0a_100%)]"
         />
       </div>
       {/* Text starts about a third down on desktop, level with the pitch, never under the 5rem floating header. */}

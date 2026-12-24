@@ -10,7 +10,8 @@
  * Every frame is watermarked. The manifest says so, and carries the
  * "Photos: ThePapare" credit and a link to ThePapare's full set.
  *
- * Curation is a human step. The run downloads the whole album into a cache,
+ * Both albums carry every photo ThePapare has (Thariq, 2026-12-24); the pick
+ * files simply list them all. Curation, when wanted, is a human step. The run downloads the whole album into a cache,
  * then imports only the names in scripts/papare-picks/<id>.json. With no pick
  * file it stops after the download so the contact-sheet skill can be run over
  * the cache and the picks written.

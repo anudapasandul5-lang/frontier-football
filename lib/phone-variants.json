@@ -1,4 +1,299 @@
 {
+  "/champions/division-0-wide.webp": [
+    800,
+    1200,
+    1872
+  ],
+  "/champions/division-0.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/champions/ground-zero.webp": [
+    800,
+    1200,
+    1280
+  ],
+  "/champions/szn-1.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/champions/szn-2-wide.webp": [
+    800,
+    1200,
+    1872
+  ],
+  "/champions/szn-2.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/champions/szn-3.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/champions/szn-4-lift.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/champions/szn-4.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/champions/szn-5.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/champions/szn-6.webp": [
+    800,
+    1200,
+    2400
+  ],
+  "/champions/turf-wars-champions-wide.webp": [
+    800,
+    1200,
+    1872
+  ],
+  "/champions/turf-wars-champions.webp": [
+    800,
+    1200,
+    1344
+  ],
+  "/champions/turf-wars.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/champions/wa-final-esp-arg.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/champions/wa-norway-england.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/champions/wa-semi-eng-arg.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/champions/wa-semi-esp-fra.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/champions/wa-ucl-final-night.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/faces-final-group.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/faces-final-pair.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/faces-szn2-team.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/faces-szn3-medals.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/faces-szn3-team.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/faces-ucl-crowd.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/faces-ucl-friends.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/owner-3962.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/owner-4011.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/owner-4014.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/owner-9085.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/wp-01.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/wp-02.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/wp-03.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/wp-04.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/wp-05.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/wp-07.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/wp-08.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/wp-09.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/wp-10.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/wp-11.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/wp-12.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/wp-13.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/wp-14.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/wp-15.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/wp-16.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/wp-17.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/wp-18.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/wp-19.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/wp-20.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/wp-21.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/wp-22.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/wp-23.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/wp-25.webp": [
+    800,
+    1200,
+    1535
+  ],
+  "/community/wp-26.webp": [
+    800,
+    1200,
+    1448
+  ],
+  "/community/wp-27.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/wp-28.webp": [
+    800,
+    1200,
+    1280
+  ],
+  "/community/wp-29.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/wp-30.webp": [
+    800,
+    1200,
+    1600
+  ],
+  "/community/wp-31.webp": [
+    800,
+    1200,
+    1600
+  ],
   "/heroes/album-spain-france-friends.webp": [
     800,
     1200,
@@ -54,6 +349,11 @@
     1200,
     2400
   ],
+  "/heroes/events-trophy-lift.webp": [
+    800,
+    1200,
+    2400
+  ],
   "/heroes/events.webp": [
     800,
     1200,
@@ -64,6 +364,16 @@
     1200,
     2400
   ],
+  "/heroes/gallery-selfie-phone.webp": [
+    800,
+    1200,
+    2560
+  ],
+  "/heroes/gallery-selfie-wide.webp": [
+    800,
+    1200,
+    2612
+  ],
   "/heroes/gallery-selfie.webp": [
     800,
     1200,
@@ -73,6 +383,11 @@
     800,
     1200,
     2400
+  ],
+  "/heroes/who-crew.webp": [
+    800,
+    1200,
+    2560
   ],
   "/heroes/who-friends.webp": [
     800,
@@ -234,6 +549,11 @@
     1200,
     1600
   ],
+  "/pages/collab-products.webp": [
+    800,
+    1200,
+    1220
+  ],
   "/pages/collab-talk.webp": [
     800,
     1200,
@@ -298,6 +618,11 @@
     1200,
     1600
   ],
+  "/pages/events-dharani-tight.webp": [
+    800,
+    1200,
+    1800
+  ],
   "/pages/events-keeper.webp": [
     800,
     1200,
@@ -307,6 +632,11 @@
     800,
     1200,
     2400
+  ],
+  "/pages/events-sideline-crowd.webp": [
+    800,
+    1200,
+    1415
   ],
   "/pages/events-sideline.webp": [
     800,
@@ -322,6 +652,56 @@
     800,
     1200,
     1600
+  ],
+  "/pages/gallery-cover-division-0.webp": [
+    800,
+    1120
+  ],
+  "/pages/gallery-cover-frontier-futsal.webp": [
+    800,
+    1120
+  ],
+  "/pages/gallery-cover-szn-2.webp": [
+    800,
+    1120
+  ],
+  "/pages/gallery-cover-szn-3.webp": [
+    800,
+    1120
+  ],
+  "/pages/gallery-cover-szn-4.webp": [
+    800,
+    1120
+  ],
+  "/pages/gallery-cover-szn-5.webp": [
+    800,
+    1200,
+    1276
+  ],
+  "/pages/gallery-cover-szn-6.webp": [
+    800,
+    1200,
+    1400
+  ],
+  "/pages/gallery-cover-wa-final-esp-arg.webp": [
+    800,
+    1120
+  ],
+  "/pages/gallery-cover-wa-norway-england.webp": [
+    800,
+    1120
+  ],
+  "/pages/gallery-cover-wa-semi-eng-arg.webp": [
+    800,
+    1120
+  ],
+  "/pages/gallery-cover-wa-semi-esp-fra.webp": [
+    800,
+    1120
+  ],
+  "/pages/gallery-cover-wa-ucl-final-night.webp": [
+    800,
+    1120
   ],
   "/pages/gallery-england-argentina-fan.webp": [
     800,
@@ -553,91 +933,6 @@
     1200,
     1600
   ],
-  "/champions/division-0-wide.webp": [
-    800,
-    1200,
-    1872
-  ],
-  "/champions/division-0.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/champions/ground-zero.webp": [
-    800,
-    1200,
-    1280
-  ],
-  "/champions/szn-1.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/champions/szn-2-wide.webp": [
-    800,
-    1200,
-    1872
-  ],
-  "/champions/szn-2.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/champions/szn-3.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/champions/szn-4.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/champions/szn-6.webp": [
-    800,
-    1200,
-    2400
-  ],
-  "/champions/turf-wars-champions-wide.webp": [
-    800,
-    1200,
-    1872
-  ],
-  "/champions/turf-wars-champions.webp": [
-    800,
-    1200,
-    1344
-  ],
-  "/champions/turf-wars.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/champions/wa-final-esp-arg.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/champions/wa-norway-england.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/champions/wa-semi-eng-arg.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/champions/wa-semi-esp-fra.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/champions/wa-ucl-final-night.webp": [
-    800,
-    1200,
-    1600
-  ],
   "/who/crew-hypebam.webp": [
     800,
     1200,
@@ -687,202 +982,12 @@
     1200,
     1800
   ],
-  "/community/faces-final-group.webp": [
+  "/heroes/album-ground-0.webp": [
     800,
     1200,
-    1600
+    2560
   ],
-  "/community/faces-final-pair.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/faces-szn2-team.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/faces-szn3-medals.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/faces-szn3-team.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/faces-ucl-crowd.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/faces-ucl-friends.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/owner-3962.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/owner-4011.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/owner-4014.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/owner-9085.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/wp-01.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/wp-02.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/wp-03.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/wp-04.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/wp-05.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/wp-07.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/wp-08.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/wp-09.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/wp-10.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/wp-11.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/wp-12.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/wp-13.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/wp-14.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/wp-15.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/wp-16.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/wp-17.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/wp-18.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/wp-19.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/wp-20.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/wp-21.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/wp-22.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/wp-23.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/wp-25.webp": [
-    800,
-    1200,
-    1535
-  ],
-  "/community/wp-26.webp": [
-    800,
-    1200,
-    1448
-  ],
-  "/community/wp-27.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/wp-28.webp": [
-    800,
-    1200,
-    1280
-  ],
-  "/community/wp-29.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/wp-30.webp": [
-    800,
-    1200,
-    1600
-  ],
-  "/community/wp-31.webp": [
+  "/who/three-friends.webp": [
     800,
     1200,
     1600

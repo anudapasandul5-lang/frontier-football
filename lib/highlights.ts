@@ -470,34 +470,35 @@ export function coverFor(album: { id: string; champion: string | null; photo: st
    keep the season's winners photo from content.js (owner, 2026-10-28:
    DSC_1124 for the SZN 2 card). The two pictures differ, so no card morph. */
 const ownerCovers: Record<string, { src: string; alt: string }> = {
-  "wa-semi-eng-arg": { src: "/pages/gallery-england-argentina-fan.webp", alt: "A fan cheers with his arms raised in front of the big screen at the England v Argentina watch party" },
-  "wa-semi-esp-fra": { src: "/pages/gallery-spain-france-friends.webp", alt: "Two friends smile together, one giving a thumbs-up, at the Spain v France watch party" },
-  // Its own file, so the Events champions photo can change without it.
-  // Owner, 2026-12-02: back to the header photo (the _DSC4412 swap was reverted).
+  // Thariq's cover set (ops group, 2026-12-24), already cut to the 4:5 card. SZN 1 and Turf Wars stay as they were.
   "szn-1": { src: "/pages/gallery-szn-1.webp", alt: "Gaurav, number 8, and a player in white go up for a header at 4 x 4 Series SZN 1" },
-  // Portrait frames from each album, cropped 4:5 to clear the badges
-  // (owner, 2026-10-28: "find vertical thumbnails").
-  // Owner, 2026-12-01: DSC_1425, verified in the SZN 2 Drive album.
-  "szn-2": { src: "/pages/gallery-szn-2-penalty.webp", alt: "Harith, number 10, shoots towards goal at 4 x 4 Series SZN 2" },
-  // Owner supplied DSC_0929.
-  "szn-3": { src: "/pages/gallery-szn-3-shot.webp", alt: "Players in black shirts huddle beside the goal at 4 x 4 Series SZN 3" },
-  // Owner, 2026-10-29: DSC_2022, full height so the ball and keeper stay whole.
-  "szn-4": { src: "/pages/gallery-szn-4.webp", alt: "A player in red shoots at the goalkeeper at 4 x 4 Series SZN 4" },
-  // Owner supplied this photo for the card and album hero.
-  "szn-5": { src: "/pages/gallery-szn-5-strike.webp", alt: "A player in grey prepares to strike the ball. Photograph by Ashan Senevirathne for ThePapare." },
-  // Owner, 2026-11-02: ThePapare frame a7250da5 (Milinda Deshan), cropped 4:5
-  // from the top so the ball, feet and watermark stay whole.
-  "frontier-futsal": { src: "/pages/gallery-ground-zero.webp", alt: "A player in white stretches to win the ball from number 80 at Ground 0; photograph by Milinda Deshan for ThePapare" },
-  // Owner supplied DSC_8906.
-  "szn-6": { src: "/pages/gallery-szn-6-owner.webp", alt: "Players gather on the pitch under the floodlights at 4 x 4 Series SZN 6" },
-  "wa-ucl-final-night": { src: "/pages/gallery-ucl-final-night-4010.webp", alt: "Friends in Arsenal shirts smile for the camera at the Champions League final watch party" },
+  // Anuda's pick (2026-12-24), in place of Thariq's: ThePapare's frame 691e96ae. A thin dark line in their file is repaired here.
+  "frontier-futsal": { src: "/pages/gallery-cover-frontier-futsal.webp", alt: "Two players high-five on the pitch in front of the crowd at Ground 0; photograph by ThePapare" },
+  // His SZN 2 pick, but the frame is ThePapare's from SZN 5 (cda5ddf7), so the alt names no season.
+  "szn-2": { src: "/pages/gallery-cover-szn-2.webp", alt: "A player in white kneels on the turf to tie his boot; photograph by ThePapare" },
+  "szn-3": { src: "/pages/gallery-cover-szn-3.webp", alt: "A team huddles with arms round each other's shoulders at 4 x 4 Series SZN 3" },
+  "szn-4": { src: "/pages/gallery-cover-szn-4.webp", alt: "Kaveesha, number 9, raises a hand with his back to the camera at 4 x 4 Series SZN 4" },
+  // Anuda kept the earlier photo for SZN 5, zoomed out (2026-12-24). The strip of trees at the top
+  // and the grass at the bottom are added background; the players are the real photo.
+  "szn-5": { src: "/pages/gallery-cover-szn-5.webp", alt: "A player in grey prepares to strike the ball. Photograph by Ashan Senevirathne for ThePapare." },
+  // Not in his folder, but in his mock-up of the page: cut from the SZN 6 album's team line-up.
+  "szn-6": { src: "/pages/gallery-cover-szn-6.webp", alt: "Three Ramadan FC players stand with their arms folded at 4 x 4 Series SZN 6" },
+  "wa-final-esp-arg": { src: "/pages/gallery-cover-wa-final-esp-arg.webp", alt: "Friends hold up Argentina flags at the World Cup final watch party" },
+  "wa-semi-eng-arg": { src: "/pages/gallery-cover-wa-semi-eng-arg.webp", alt: "A fan claps in front of the big screen at the England v Argentina watch party" },
+  "wa-semi-esp-fra": { src: "/pages/gallery-cover-wa-semi-esp-fra.webp", alt: "A fan films the Spain v France watch party on her phone" },
+  "wa-norway-england": { src: "/pages/gallery-cover-wa-norway-england.webp", alt: "Fans jump up and cheer at the Norway v England watch party" },
+  "wa-ucl-final-night": { src: "/pages/gallery-cover-wa-ucl-final-night.webp", alt: "Two friends hug, one in an Arsenal shirt, at the Champions League final watch party" },
+  "division-0": { src: "/pages/gallery-cover-division-0.webp", alt: "A player with a controller watches the screen at Division 0" },
 };
 
 /* Album page heroes the owner picked, separate from the card and from the
    Events champions photo (owner, 2026-10-28: _DSC4295 for SZN 1, which has
    no winners photo). */
 const ownerHeroes: Record<string, { src: string; alt: string }> = {
-  "szn-5": ownerCovers["szn-5"],
+  // Anuda's pick (2026-12-24): ThePapare's frame 625d9559. The dark wall above the heads is added,
+  // so the menu does not cover a face; everything from the heads down is the real photo.
+  "frontier-futsal": { src: "/heroes/album-ground-0.webp", alt: "The Ground 0 champions receive the trophy at Club Fusion; photograph by ThePapare" },
+  "szn-5": { src: "/pages/gallery-szn-5-strike.webp", alt: "A player in grey prepares to strike the ball. Photograph by Ashan Senevirathne for ThePapare." },
   "wa-semi-esp-fra": { src: "/heroes/album-spain-france-friends.webp", alt: "Four friends smile with their arms around each other at the Spain v France watch party" },
   "szn-1": { src: "/heroes/album-szn-1.webp", alt: "A player in white heads the ball between players in red and black at 4 x 4 Series SZN 1" },
   "wa-ucl-final-night": { src: "/heroes/album-wa-ucl-final-night.webp", alt: "Fans jump up and cheer at the Champions League final watch party" },

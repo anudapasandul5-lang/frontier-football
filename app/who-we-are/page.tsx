@@ -43,7 +43,9 @@ export default function WhoWeAre() {
         <PageHero
           chapter="Who we are"
           lines={["Who we", "are."]}
-          photo={{ src: "/heroes/who-friends.webp", alt: "Four friends smile together around a table at a Frontier watch party", position: "center 40%" }}
+          photo={{ src: "/heroes/who-crew.webp", alt: "Five people in 4 x 4 Series shirts, one wearing a medal, pose under an orange Hype Bam tent", position: "48% 12%" }}
+          phoneBelow // Thariq, 2026-12-24
+          clear // Anuda, 2026-12-24: the photo looked dull under the usual shade
           paragraphClassName="lg:translate-y-[1px]"
         >
           {raw.aboutIntro.split(/(Colombo in 2024|Sri[ \u00a0]Lankan football)/).map((part, i) =>
@@ -56,7 +58,8 @@ export default function WhoWeAre() {
         photos={[
           { src: "/who/crew-rain.webp", alt: "Seven friends sit close and smile on a low wall in the rain, one holding a microphone" },
           { src: "/who/crew-trophies.webp", alt: "Seven people in Frontier and team shirts pose behind a gold trophy and boot awards on a table" },
-          { src: "/who/crew-hypebam.webp", alt: "Five people in 4 x 4 Series shirts, one wearing a medal, pose under an orange Hype Bam tent", zoom: 1.4 },
+          // The Hype Bam crew photo moved up to the hero; Anuda picked this one for its place (2026-12-24).
+          { src: "/who/three-friends.webp", alt: "Three friends stand arm in arm and smile at a Frontier watch party at Main Sports Bar" },
         ]}
       />
 
