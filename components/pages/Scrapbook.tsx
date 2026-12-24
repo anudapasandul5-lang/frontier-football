@@ -7,10 +7,10 @@ type Photo = { photo: string | null; photoAlt: string | null; photoCredit?: stri
 type Album = { albumId: string | null; driveFolder: string | null };
 const albumHref = (item?: Album) => item?.albumId ? `/albums/${encodeURIComponent(item.albumId)}` : item?.driveFolder;
 
-/* Timeline photos are cropped for the frame's 1.6:1 shape. Ground 0 keeps
-   its watermark whole; Division 0 uses the owner's selected event photo. */
+/* Timeline photos are cropped for the frame's 1.6:1 shape. Ground 0 prints
+   its photo credit; Division 0 uses the owner's selected event photo. */
 const runPhotos: Record<string, { photo: string; photoAlt: string }> = {
-  "Ground 0": { photo: "/pages/run-ground-zero.webp", photoAlt: "Two players race for the ball in a women's match at Ground 0; photograph by ThePapare" },
+  "Ground 0": { photo: "/pages/run-ground-zero-dribble.webp", photoAlt: "Number 27, in a white headband, dribbles the ball at Ground 0; photograph by ThePapare" },
   "Turf Wars": { photo: "/pages/run-turf-wars.webp", photoAlt: "Turf Wars players and organisers together with a trophy at Club Fusion" },
   "4 x 4 Series": { photo: "/pages/gallery-szn-1.webp", photoAlt: "Gaurav, number 8, and a player in white go up for a header at 4 x 4 Series SZN 1" },
   "Watch Parties": { photo: "/pages/run-watch-wide.webp", photoAlt: "A young supporter throws both arms up and shouts at the Norway v England watch party" },

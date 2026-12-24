@@ -96,6 +96,7 @@ export default {
       goldenGlove: "TODO",
       // Picture of the winning team. Lives in `public/champions/`.
       photo: "/champions/szn-6.webp",
+      widePhoto: "/champions/szn-6-close.webp", // cut in close for the Hall of Fame row (Thariq, 2026-12-24)
       // What the picture shows, read aloud to anyone using a screen reader.
       // Leave as "TODO" and a plain description is written for you.
       photoAlt: "The 4 x 4 Series SZN 6 champions lined up on the pitch beside the trophy.",
@@ -169,6 +170,7 @@ export default {
       goldenBoot: "TODO",
       goldenGlove: "TODO",
       photo: "/champions/szn-3.webp",
+      widePhoto: "/champions/szn-3-close.webp", // cut in close for the Hall of Fame row (Thariq, 2026-12-24)
       photoAlt: "Ramadan FC with medals and the 4 x 4 Series SZN 3 trophy",
       date: "TODO",
       // Link to this season's full photo folder on Google Drive. Paste the
@@ -196,7 +198,7 @@ export default {
       // 03 Group Photos, DSC_1827, 2026-10-20). The team is not named in the
       // photo. Champion from Arshad (WhatsApp, 2026-10-20): "szn 1-3 RFC".
       photo: "/champions/szn-2.webp",
-      widePhoto: "/champions/szn-2-wide.webp",
+      widePhoto: "/champions/szn-2-close.webp", // cut in close for the Hall of Fame row (Thariq, 2026-12-24)
       photoAlt: "Players pose with the 4 x 4 Series Champions trophy at SZN 2",
       date: "TODO",
       // Link to this season's full photo folder on Google Drive. Paste the
@@ -258,6 +260,7 @@ export default {
       // Deshan/ThePapare watermark and credit kept. Refreshed 2026-10-28 from
       // the owner's photo folder: the champions with the trophy.
       photo: "/champions/ground-zero.webp",
+      widePhoto: "/champions/ground-zero-close.webp", // cut in close for the Hall of Fame row (Thariq, 2026-12-24)
       photoAlt: "The Ground 0 champions hold the trophy at Club Fusion; photograph by ThePapare",
       photoCredit: "Milinda Deshan / ThePapare",
       date: "TODO",
@@ -280,7 +283,7 @@ export default {
       champion: "Galacticos FC",
       runnerUp: "TODO",
       photo: "/champions/turf-wars-champions.webp",
-      widePhoto: "/champions/turf-wars-champions-wide.webp",
+      widePhoto: "/champions/turf-wars-champions-close.webp", // cut in close for the Hall of Fame row (Thariq, 2026-12-24)
       photoAlt: "Galacticos FC players hold the Frontier Turf Wars trophy",
       // Source: Frontier's own Turf Wars poster (Instagram cache, 2026-09-22):
       // "Club Fusion, Boralesgamuwa, July 26th 2025".
@@ -306,7 +309,7 @@ export default {
       // The winner holding the trophy at Pixels N Pints (photo supplied by the
       // owner in chat, 2026-10-20).
       photo: "/champions/division-0.webp",
-      widePhoto: "/champions/division-0-wide.webp",
+      widePhoto: "/champions/division-0-close.webp", // cut in close for the Hall of Fame row (Thariq, 2026-12-24)
       photoAlt: "The Division 0 winner holds the trophy beside a Frontier screen at Pixels N Pints",
       date: "TODO",
       // Link to the full photo folder for Division 0 on Google Drive.

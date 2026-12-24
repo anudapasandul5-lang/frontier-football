@@ -43,8 +43,9 @@ export default function WhoWeAre() {
         <PageHero
           chapter="Who we are"
           lines={["Who we", "are."]}
-          photo={{ src: "/heroes/who-crew.webp", alt: "Five people in 4 x 4 Series shirts, one wearing a medal, pose under an orange Hype Bam tent", position: "48% 12%" }}
-          phoneBelow // Thariq, 2026-12-24
+          // Thariq, 2026-12-24: the crew behind the trophies is the cover.
+          photo={{ src: "/heroes/who-crew-ground-0.webp", alt: "Seven people smile behind a table of gold trophies at Ground 0; photograph by Milinda Deshan for ThePapare", position: "50% 40%" }}
+          phoneBelow="whole" // all seven faces on a phone
           clear // Anuda, 2026-12-24: the photo looked dull under the usual shade
           paragraphClassName="lg:translate-y-[1px]"
         >
@@ -56,10 +57,12 @@ export default function WhoWeAre() {
     >
       <PhotoStrip
         photos={[
-          { src: "/who/crew-rain.webp", alt: "Seven friends sit close and smile on a low wall in the rain, one holding a microphone" },
-          { src: "/who/crew-trophies.webp", alt: "Seven people in Frontier and team shirts pose behind a gold trophy and boot awards on a table" },
-          // The Hype Bam crew photo moved up to the hero; Anuda picked this one for its place (2026-12-24).
-          { src: "/who/three-friends.webp", alt: "Three friends stand arm in arm and smile at a Frontier watch party at Main Sports Bar" },
+          // All three are cut to 7:5 so they show at one size (Anuda, 2026-12-24).
+          { src: "/who/crew-rain-close.webp", alt: "Seven friends sit close and smile on a low wall in the rain, one holding a microphone" },
+          // The old cover, sides trimmed (Anuda, 2026-12-24).
+          { src: "/who/crew-tent-close.webp", alt: "Five people, four in 4 x 4 Series shirts and one with a medal, pose under an orange Hype Bam tent" },
+          // Sides trimmed, both corner logos removed (Anuda, 2026-12-24).
+          { src: "/who/three-friends-close.webp", alt: "Three friends stand arm in arm and smile at a Frontier watch party at Main Sports Bar" },
         ]}
       />
 

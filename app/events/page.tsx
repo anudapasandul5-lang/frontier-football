@@ -29,7 +29,7 @@ export default function EventsPage() {
         <PageHero
           chapter="Tournaments"
           lines={["Where champions", "are made."]} // was "Join the action." (owner, 2026-12-02)
-          photo={{ src: "/heroes/events-trophy-lift.webp", alt: "Ramadan FC lift the trophy and shout together after winning 4 x 4 Series SZN 6", position: "52% 26%" }}
+          photo={{ src: "/heroes/events-trophy-lift.webp", alt: "Ramadan FC lift the trophy and shout together after winning 4 x 4 Series SZN 6", position: "52% max(calc(70px - 13.7vw), 100%)" }} // up, about 70% of the trophy under the menu at any width (Thariq, 2026-12-24)
           phoneBelow // Thariq, 2026-12-24
           paragraphClassName="lg:-translate-y-[3px]"
         >
@@ -41,11 +41,11 @@ export default function EventsPage() {
     >
       <PhotoStrip
         photos={[
-          // Owner swapped in DSC_0940 for events-reignite-shot (2026-12-02).
-          { src: "/pages/events-szn3-four.webp", alt: "Four players stand side by side on the pitch at 4 x 4 Series SZN 3, the goalkeeper holding the ball and smiling" },
           // Both cut in close: "too much space, position properly" (Thariq, 2026-12-24).
           // The crowd behind the net stays in the picture (owner, 2026-12-24).
           { src: "/pages/events-sideline-crowd.webp", alt: "A player in white celebrates towards the crowd behind the blue pitch net; Reignite photograph" },
+          // Second, and cut in close (Thariq, 2026-12-24).
+          { src: "/pages/events-szn3-four-close.webp", alt: "Four players stand side by side on the pitch at 4 x 4 Series SZN 3, the goalkeeper holding the ball and smiling" },
           // Owner swapped in DSC_2452 for events-day-match (2026-12-02).
           { src: "/pages/events-dharani-tight.webp", alt: "Dharani, number 5, winds up to strike the ball on the floodlit pitch as the goalkeeper watches" },
         ]}
@@ -138,7 +138,7 @@ export default function EventsPage() {
                     // Same size as the button, so the Champion column lines up with
                     // the rows that have one (owner, 2026-10-28); shown, so the
                     // row's right edge is not a hole (jury 2026-11-27).
-                    <span className="inline-flex min-h-11 w-fit self-end items-center rounded-full border border-dashed border-bone/30 px-4 font-display text-sm text-bone/60 uppercase md:self-center sm:col-start-2 md:col-start-4 md:justify-self-end">
+                    <span className="inline-flex min-h-11 w-fit self-end items-center rounded-full border border-dashed border-bone/30 px-3 whitespace-nowrap font-display text-sm text-bone/60 uppercase md:self-center sm:col-start-2 md:col-start-4 md:justify-self-end">
                       No album
                     </span>
                   )}

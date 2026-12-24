@@ -475,12 +475,12 @@ const ownerCovers: Record<string, { src: string; alt: string }> = {
   // Anuda's pick (2026-12-24), in place of Thariq's: ThePapare's frame 691e96ae. A thin dark line in their file is repaired here.
   "frontier-futsal": { src: "/pages/gallery-cover-frontier-futsal.webp", alt: "Two players high-five on the pitch in front of the crowd at Ground 0; photograph by ThePapare" },
   // His SZN 2 pick, but the frame is ThePapare's from SZN 5 (cda5ddf7), so the alt names no season.
+  // SZN 2 to 6 are cut so every head starts about a fifth of the way down (Anuda, 2026-12-24). SZN 1 sits lower to keep the ball.
   "szn-2": { src: "/pages/gallery-cover-szn-2.webp", alt: "A player in white kneels on the turf to tie his boot; photograph by ThePapare" },
   "szn-3": { src: "/pages/gallery-cover-szn-3.webp", alt: "A team huddles with arms round each other's shoulders at 4 x 4 Series SZN 3" },
   "szn-4": { src: "/pages/gallery-cover-szn-4.webp", alt: "Kaveesha, number 9, raises a hand with his back to the camera at 4 x 4 Series SZN 4" },
-  // Anuda kept the earlier photo for SZN 5, zoomed out (2026-12-24). The strip of trees at the top
-  // and the grass at the bottom are added background; the players are the real photo.
-  "szn-5": { src: "/pages/gallery-cover-szn-5.webp", alt: "A player in grey prepares to strike the ball. Photograph by Ashan Senevirathne for ThePapare." },
+  // Thariq's cover-folder file "05 4x4 Season 5", put back by Anuda (2026-12-24, evening).
+  "szn-5": { src: "/pages/gallery-cover-szn-5.webp", alt: "A player in sports goggles and a purple Al Iman School shirt watches play at 4 x 4 Series SZN 5; photograph by ThePapare" },
   // Not in his folder, but in his mock-up of the page: cut from the SZN 6 album's team line-up.
   "szn-6": { src: "/pages/gallery-cover-szn-6.webp", alt: "Three Ramadan FC players stand with their arms folded at 4 x 4 Series SZN 6" },
   "wa-final-esp-arg": { src: "/pages/gallery-cover-wa-final-esp-arg.webp", alt: "Friends hold up Argentina flags at the World Cup final watch party" },

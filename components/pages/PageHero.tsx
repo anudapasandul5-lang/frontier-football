@@ -32,7 +32,7 @@ export function PageHero({
 }: {
   /* Group photos: on a phone the photo sits under the words, not behind them, so no
      headline covers a face (2026-12-24). From md up nothing changes. */
-  phoneBelow?: boolean;
+  phoneBelow?: boolean | "whole"; // "whole": the full 3:2 photo, for a wide group
   /* A lighter shade, for a photo that is dark already (2026-12-24). */
   clear?: boolean;
   brand?: boolean;
@@ -115,10 +115,10 @@ export function PageHero({
       data-tone="bone"
       data-chapter={chapter}
       aria-labelledby="page-heading"
-      className={`${brand ? "bg-ink text-yellow" : "canvas-night"} relative isolate flex min-h-svh flex-col overflow-hidden`}
+      className={`${brand ? "bg-ink text-yellow" : "canvas-night"} relative isolate flex min-h-svh flex-col overflow-hidden ${phoneBelow === "whole" ? "max-md:min-h-0 max-md:pb-[66.7vw]" : ""}`}
     >
       <div aria-hidden="true" className="h-20 shrink-0" />
-      {!brand ? <div className={`absolute inset-0 -z-10 overflow-hidden ${phoneBelow ? "max-md:top-auto max-md:h-[50svh]" : ""}`}>
+      {!brand ? <div className={`absolute inset-0 -z-10 overflow-hidden ${phoneBelow === "whole" ? "max-md:top-auto max-md:aspect-[3/2]" : phoneBelow ? "max-md:top-auto max-md:h-[50svh]" : ""}`}>
         {transition ? (
           <ViewTransition name={transition} share="album-cover" default="none">
             {image}
