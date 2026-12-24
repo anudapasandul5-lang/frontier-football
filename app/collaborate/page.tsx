@@ -37,7 +37,7 @@ export default function Collaborate() {
           accent="yellow"
           chapter="Collaborate"
           lines={["Partner with", "us"]}
-          photo={{ src: "/heroes/collaborate-crowd.webp", alt: "Football fans react to a match together in a packed sports bar", position: "center" }}
+          photo={{ src: "/heroes/collaborate-crowd.webp", alt: "Football fans react to a match together in a packed sports bar", position: "28% center" }}
         >
           Brands have shown up at Frontier tournaments, watch parties and Division 0. Here is who we reach and what a partner can do with us.
         </PageHero>
